@@ -1,0 +1,72 @@
+runtime:
+  experiment_name: "research_h1_capacity_7b"
+  output_dir: "/home/lthpc/student/xwb/VideoSymbolic/code/videosm/understanding/outputs"
+  cuda_visible_devices: "4"
+  resume: true
+
+research:
+  title: "H1.1 - 7B capacity discriminator"
+  hypothesis: "The chance-level 2B result is caused by insufficient temporal-binding capacity rather than an unobservable task."
+  prediction: "A capacity explanation predicts Qwen2.5-VL-7B improves clean behavioral accuracy by at least 10 percentage points over the 2B result (46.9%) and does not collapse to a constant spatial answer."
+  classification: "exploratory"
+  protocol: "Repeat the exact temporal-binding-v2 seed, frame rate, videos, prompts, RSA, sampled CMA, and small intervention used in the 2B pilot. Change only the model to Qwen2.5-VL-7B-Instruct. Strict intervention requires a correct baseline and an actual answer change."
+  interpretation_note: "If 7B remains near chance, simplify task observability before testing 32B. If 7B succeeds, deepen the scale/circuit hypothesis."
+
+reporting:
+  summary_dir: "/home/lthpc/student/xwb/VideoSymbolic/Summary"
+
+pipeline:
+  run_controlled_eval: true
+  run_rsa: true
+  run_cma: true
+  run_intervention: true
+  run_real_eval: false
+  run_pca: false
+  build_report: false
+
+model:
+  checkpoints_root: "/home/lthpc/student/xwb/Checkpoints"
+  models: ["qwen2_5_vl"]
+  dtype: "bfloat16"
+
+video:
+  fps: 2.0
+
+data:
+  controlled:
+    generator: "temporal_binding_v2"
+    seed: 20260818
+    width: 224
+    height: 224
+    fps: 4
+    num_frames: 16
+    num_groups: 16
+    marker_frames: 3
+    color_reveal_frame: 8
+    camera_modes: ["static", "pan", "jitter"]
+    colors: ["red", "blue", "green", "purple", "orange", "yellow"]
+    motion_templates: ["linear_h", "linear_v", "diagonal", "arc", "zigzag", "pause_then_move"]
+    motion_template_weights: [1, 1, 1, 1, 1, 1]
+
+evaluation:
+  max_new_tokens: 64
+  max_controlled_samples: -1
+
+rsa:
+  max_samples: -1
+
+cma:
+  max_samples: 6
+  max_layers: 8
+  max_heads: 8
+  head_stride: 1
+  top_k: 32
+  checkpoint_every_groups: 1
+
+intervention:
+  head_source_condition: "temporal_id_selection"
+  top_k: 4
+  alpha: 2.0
+  prototype_samples: 12
+  max_samples: 12
+
