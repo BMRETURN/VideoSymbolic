@@ -17,6 +17,9 @@
 - legacy temporal-order 的 12 个标签全部为 `no`，证明原数据的总准确率不能用于机制研究。
 - temporal-binding-v2 的 Qwen3-VL-2B pilot 为 15/32；位置任务恒定输出 `right`，严格 intervention 为 0/5，没有因果绑定证据。
 - 2B mention-token RSA 仍可解码 target ID (r=0.200, layer 5) 和 attribute (r=0.364, layer 5)，表明“表示中存在信息”与“模型使用信息完成任务”发生分离。
+- 同样本 Qwen2.5-VL-7B 为 19/32，比 2B 高 12.5pt，但配对 exact p≈0.29；这是容量信号而非确定结论。
+- 7B exploratory CMA 峰值呈 retrieval L12 → selection L19 → feature L27 的顺序；2B 没有稳定阶段顺序。这是当前最值得验证的机制候选。
+- 7B strict intervention 为 2/7，且只发生 left→right，显示答案方向偏置仍可能伪装成机制效果。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -24,6 +27,7 @@
 
 - “表现更好”与“机制更可靠”必须分开测量。论文主指标应是 held-out 因果干预相对负对照的增益，而不是只有准确率或 RSA 峰值。
 - 模型规模、Thinking 后训练和架构族提供三个自然干预轴，可检验绑定电路是否具有普遍性。
+- 初步结果提示规模可能不仅提高准确率，还使 retrieval-selection-feature 的层次组织变得清晰；但这种“机制相变”必须通过相同模型族、多个 seed 和全头对照验证。
 - WWW 适配要求真实 Web 多媒体内容场景；合成视频用于机制识别，TOC-Bench/NarrativeTrack 等真实数据用于外部效度。
 
 ## Lessons and Constraints
@@ -45,7 +49,8 @@
 - Instruct 与 Thinking 的视觉绑定电路是否相同，只在语言解码阶段分叉？
 - 受控任务识别的头能否预测并修复真实 Web 视频中的对象一致性错误？
 - 2B 的失败是模型容量/训练不足，还是 2 fps 采样没有稳定捕获目标标记？7B 同协议结果将区分两者。
+- 7B 的阶段顺序能否在 easy/hard 条件、Qwen3-VL-32B 及其他架构上复现？
 
 ## Optimization Trajectory
 
-H0 暴露评测缺陷。H1 的 2B discovery pilot 未发现可用绑定电路，并进一步修正了 intervention 指标。下一步是 7B 同协议容量判别实验。
+H0 暴露评测缺陷。H1 的 2B 没有绑定证据；7B 给出弱行为提升与阶段顺序候选。下一步先校准任务可观测性和答案方向偏置，再决定 32B 资源投入。

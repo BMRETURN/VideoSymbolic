@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 2
+  total_runs: 3
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -80,11 +80,20 @@ experiments:
       strict_intervention: "0/5"
       outcome: "no-binding-evidence-at-2b"
       interpretation: "RSA contains decodable target-ID signal, but behavior is at chance, spatial output is constant-right, and strict intervention produces no flips."
+    - run_id: "research_h1_capacity_7b_20260818_000031"
+      hypothesis: H1.1
+      model: "Qwen2.5-VL-7B-Instruct"
+      behavioral_accuracy: 0.59375
+      paired_vs_2b: "only_7b=6, only_2b=2, exact_p~=0.29"
+      strict_intervention: "2/7, both left-to-right"
+      candidate_stage_order: "retrieval L12 -> selection L19 -> feature L27"
+      outcome: "weak-capacity-signal-stage-order-candidate"
+      interpretation: "Meets the preregistered effect-size threshold but is underpowered and directionally biased; requires calibration, seeds, and controls."
 
 outer_loop:
-  cycle: 0
+  cycle: 1
   last_direction: deepen
-  last_reflection: "从一般时间信息流收缩到时间实体绑定电路，以避开 AAAI/ICLR 2026 已覆盖方向。"
+  last_reflection: "7B 相比 2B 有 +12.5pt 弱容量信号，并出现 retrieval-selection-feature 层次顺序；先做可观测性校准和方向对称负对照，再决定是否投入 32B 全扫描。"
 
 workspace:
   findings: "Summary/findings.md"

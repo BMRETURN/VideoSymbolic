@@ -13,3 +13,5 @@
 | 7 | 2026-08-17 | protocol | 实现 temporal-binding-v2：开头目标标记随后消失、后期颜色显露、反事实仅改变目标标记或颜色，并采用 lossless 编码与逐帧不变量测试。 |
 | 8 | 2026-08-17 | inner-loop | H1 2B pilot 完成：behavior 15/32，spatial 8/16，attribute 7/16；spatial 全部输出 right。RSA mention token 可解码 target ID (r=0.200) 和 attribute (r=0.364)。 |
 | 9 | 2026-08-17 | audit | legacy intervention 7/12 为伪 flip：patched 输出始终 right。严格要求 baseline 正确且输出实际改变后为 0/5。2B CMA 不构成绑定电路证据。方向：BROADEN 到 7B，以区分容量瓶颈与任务过难。 |
+| 10 | 2026-08-18 | inner-loop | H1.1 7B 完成：19/32，比同样本 2B 高 4 个；配对 only-7B=6、only-2B=2，exact p≈0.29。strict intervention 2/7，且均为 left→right。 |
+| 11 | 2026-08-18 | outer-loop | 7B CMA 峰值呈 retrieval L12 → selection L19 → feature L27 的阶段顺序，2B 未出现；将其作为规模诱导机制组织的候选发现。由于样本少且 right 偏置强，方向为 DEEPEN：先做 easy-condition 可观测性校准和对称负对照，再上 32B。 |
