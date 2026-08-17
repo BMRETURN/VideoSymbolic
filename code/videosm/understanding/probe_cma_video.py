@@ -62,11 +62,13 @@ def _save_ckpt(
     score_sum: np.ndarray,
     score_cnt: np.ndarray,
     failures: list[dict[str, Any]],
+    group_scores: list[dict[str, Any]],
     next_group_idx: int,
     num_input_groups: int,
 ) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     obj = {
+        "checkpoint_version": 2,
         "condition": condition,
         "next_group_idx": int(next_group_idx),
         "num_input_groups": int(num_input_groups),
@@ -75,6 +77,7 @@ def _save_ckpt(
         "score_sum": score_sum.tolist(),
         "score_cnt": score_cnt.tolist(),
         "failures": failures,
+        "group_scores": group_scores,
     }
     tmp = path.with_suffix(path.suffix + ".tmp")
     with tmp.open("w", encoding="utf-8") as f:
@@ -98,6 +101,8 @@ def _load_ckpt(
             obj = json.load(f)
         if not isinstance(obj, dict):
             return None
+        if int(obj.get("checkpoint_version", 1)) < 2:
+            return None
         if str(obj.get("condition", "")) != condition:
             return None
         if int(obj.get("num_input_groups", -1)) != int(num_input_groups):
@@ -116,12 +121,18 @@ def _load_ckpt(
         failures = obj.get("failures", [])
         if not isinstance(failures, list):
             failures = []
+        group_scores = obj.get("group_scores", [])
+        if not isinstance(group_scores, list):
+            return None
+        if len(group_scores) + len(failures) != int(obj.get("next_group_idx", 0)):
+            return None
 
         return {
             "next_group_idx": int(obj.get("next_group_idx", 0)),
             "score_sum": score_sum,
             "score_cnt": score_cnt,
             "failures": failures,
+            "group_scores": group_scores,
         }
     except Exception:
         return None
@@ -151,6 +162,7 @@ def run_cma_condition_video(
     score_sum = np.zeros((runner.num_layers, runner.num_heads), dtype=np.float64)
     score_cnt = np.zeros((runner.num_layers, runner.num_heads), dtype=np.int32)
     failures: list[dict[str, Any]] = []
+    group_scores: list[dict[str, Any]] = []
 
     ckpt_file = Path(checkpoint_path).resolve() if checkpoint_path else None
     next_group_idx = 0
@@ -169,6 +181,7 @@ def run_cma_condition_video(
             score_sum = loaded["score_sum"]
             score_cnt = loaded["score_cnt"]
             failures = loaded["failures"]
+            group_scores = loaded["group_scores"]
             next_group_idx = max(0, min(len(groups), int(loaded["next_group_idx"])))
             used_checkpoint = next_group_idx > 0
 
@@ -177,6 +190,7 @@ def run_cma_condition_video(
     for group_idx in range(next_group_idx, len(groups)):
         row = groups[group_idx]
         try:
+            per_group: list[dict[str, Any]] = []
             prompt = row[cfg["prompt_key"]]
             c1_inputs = runner.make_inputs(video_path=row["clean_video"], text_prompt=prompt, fps=fps)
             c2_inputs = runner.make_inputs(video_path=row[cfg["donor_video_key"]], text_prompt=prompt, fps=fps)
@@ -215,8 +229,10 @@ def run_cma_condition_video(
                         patch_vec=patch_vec,
                     )
                     s_val = float((logits[a1_star_id] - logits[a1_id]) - base_term)
+                    per_group.append({"layer": l, "head": h, "score": s_val})
                     score_sum[l, h] += s_val
                     score_cnt[l, h] += 1
+            group_scores.append({"group_id": row.get("group_id", ""), "scores": per_group})
         except Exception as exc:
             failures.append({"group_id": row.get("group_id", ""), "error": f"{type(exc).__name__}: {exc}"})
 
@@ -229,6 +245,7 @@ def run_cma_condition_video(
                 score_sum=score_sum,
                 score_cnt=score_cnt,
                 failures=failures,
+                group_scores=group_scores,
                 next_group_idx=group_idx + 1,
                 num_input_groups=len(groups),
             )
@@ -249,6 +266,7 @@ def run_cma_condition_video(
         "num_input_groups": len(groups),
         "num_failures": len(failures),
         "failures": failures[:100],
+        "group_scores": group_scores,
         "scores": score.tolist(),
         "counts": score_cnt.tolist(),
         "evaluated_layers": layer_indices,

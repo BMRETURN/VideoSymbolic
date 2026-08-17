@@ -15,7 +15,7 @@ if str(MODULE_DIR) not in sys.path:
 
 from data_binding_controlled import _prompts, generate_temporal_binding_dataset
 from eval_tasks import parse_answer_by_space
-from probe_cma_video import _index_subset
+from probe_cma_video import _index_subset, _load_ckpt, _save_ckpt
 
 
 def _decode(path: Path) -> np.ndarray:
@@ -35,6 +35,33 @@ class TemporalBindingDatasetTest(unittest.TestCase):
     def test_index_subset_spans_the_model(self) -> None:
         self.assertEqual(_index_subset(28, 4, 1), [0, 9, 18, 27])
         self.assertEqual(_index_subset(8, 8, 1), list(range(8)))
+
+    def test_cma_checkpoint_preserves_per_group_scores(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "cma.json"
+            score_sum = np.zeros((2, 2), dtype=np.float64)
+            score_cnt = np.ones((2, 2), dtype=np.int32)
+            group_scores = [
+                {
+                    "group_id": "g0",
+                    "scores": [{"layer": 0, "head": 0, "score": 0.1}],
+                }
+            ]
+            _save_ckpt(
+                path,
+                "feature_retrieval",
+                [0, 1],
+                [0, 1],
+                score_sum,
+                score_cnt,
+                [],
+                group_scores,
+                1,
+                2,
+            )
+            loaded = _load_ckpt(path, "feature_retrieval", [0, 1], [0, 1], 2, 2, 2)
+            self.assertIsNotNone(loaded)
+            self.assertEqual(loaded["group_scores"], group_scores)
 
     def test_neutral_prompt_is_marker_condition_invariant(self) -> None:
         self.assertEqual(_prompts(False, "neutral"), _prompts(True, "neutral"))
