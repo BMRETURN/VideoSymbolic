@@ -1,0 +1,46 @@
+runtime:
+  experiment_name: "research_h1_cma_transient"
+  output_dir: "/home/lthpc/student/xwb/VideoSymbolic/code/videosm/understanding/outputs"
+  cuda_visible_devices: "2"
+  resume: true
+research:
+  title: "H1.6a - Prompt-matched transient CMA screen"
+  hypothesis: "A transient target pointer weakens target-feature mediation after the pointer disappears."
+  prediction: "Feature-retrieval CMA is weaker or less organized than in the paired persistent arm."
+  classification: "exploratory mechanism screen"
+  protocol: "Screen 12 paired groups over eight uniformly spaced layers and heads in Qwen2.5-VL-7B."
+  interpretation_note: "Candidate localization only; require held-out causal controls before inference."
+reporting:
+  summary_dir: "/home/lthpc/student/xwb/VideoSymbolic/Summary"
+pipeline: {run_controlled_eval: true, run_rsa: false, run_cma: true, run_intervention: false, run_real_eval: false, run_pca: false, build_report: false}
+model:
+  checkpoints_root: "/home/lthpc/student/xwb/Checkpoints"
+  models: ["qwen2_5_vl"]
+  dtype: "bfloat16"
+video: {fps: 4.0}
+data:
+  controlled:
+    generator: "temporal_binding_v2"
+    seed: 20260821
+    width: 224
+    height: 224
+    fps: 4
+    num_frames: 16
+    num_groups: 16
+    marker_mode: "transient"
+    marker_frames: 4
+    prompt_style: "neutral"
+    color_reveal_frame: 10
+    occlusion_mode: "none"
+    camera_modes: ["static"]
+    colors: ["red", "blue", "green", "purple", "orange", "yellow"]
+    motion_templates: ["linear_h"]
+    motion_template_weights: [1]
+evaluation: {max_new_tokens: 64, max_controlled_samples: -1}
+cma:
+  max_samples: 12
+  max_layers: 8
+  max_heads: 8
+  head_stride: 1
+  top_k: 64
+  checkpoint_every_groups: 1
