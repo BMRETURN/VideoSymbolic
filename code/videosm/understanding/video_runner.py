@@ -15,6 +15,7 @@ class ModelSpec:
     key: str
     checkpoint_name: str
     family: str
+    thinking: bool = False
 
 
 MODEL_SPECS: dict[str, ModelSpec] = {
@@ -28,13 +29,13 @@ MODEL_SPECS: dict[str, ModelSpec] = {
         "qwen3_vl_2b_instruct", "Qwen3-VL-2B-Instruct", "qwen3_vl"
     ),
     "qwen3_vl_2b_thinking": ModelSpec(
-        "qwen3_vl_2b_thinking", "Qwen3-VL-2B-Thinking", "qwen3_vl"
+        "qwen3_vl_2b_thinking", "Qwen3-VL-2B-Thinking", "qwen3_vl", True
     ),
     "qwen3_vl_32b_instruct": ModelSpec(
         "qwen3_vl_32b_instruct", "Qwen3-VL-32B-Instruct", "qwen3_vl"
     ),
     "qwen3_vl_32b_thinking": ModelSpec(
-        "qwen3_vl_32b_thinking", "Qwen3-VL-32B-Thinking", "qwen3_vl"
+        "qwen3_vl_32b_thinking", "Qwen3-VL-32B-Thinking", "qwen3_vl", True
     ),
     "qwen3_5_9b": ModelSpec("qwen3_5_9b", "Qwen3.5-9B", "qwen3_5"),
 }

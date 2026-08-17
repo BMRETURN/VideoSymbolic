@@ -16,6 +16,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 from build_four_experiments_report import build_four_experiments_report
+from data_binding_controlled import generate_temporal_binding_dataset
 from data_controlled import generate_controlled_dataset
 from data_pca_video import generate_pca_mechanism_dataset, generate_pca_relative_absolute_dataset
 from data_real_mybenchmark import build_real_manifest
@@ -63,6 +64,12 @@ def write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
     with path.open("w", encoding="utf-8") as f:
         for row in rows:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def append_jsonl(path: Path, row: dict[str, Any]) -> None:
+    ensure_dir(path.parent)
+    with path.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
 def load_config(path: Path) -> dict[str, Any]:
@@ -229,10 +236,17 @@ def _prepare_shared_data(
             ctrl_summary = load_json(ctrl_summary_path)
         else:
             log("generating controlled videos + manifest ...")
-            ctrl_summary = generate_controlled_dataset(
-                output_dir=out_root / "data_controlled",
-                config=controlled_cfg,
-            )
+            generator = str(controlled_cfg.get("generator", "legacy")).strip()
+            if generator == "temporal_binding_v2":
+                ctrl_summary = generate_temporal_binding_dataset(
+                    output_dir=out_root / "data_controlled",
+                    config=controlled_cfg,
+                )
+            else:
+                ctrl_summary = generate_controlled_dataset(
+                    output_dir=out_root / "data_controlled",
+                    config=controlled_cfg,
+                )
             write_json(ctrl_summary_path, ctrl_summary)
         prepared["controlled_summary"] = ctrl_summary
     else:
@@ -401,9 +415,17 @@ def run_single_model(
         # Controlled task evaluation
         if pipeline["run_controlled_eval"]:
             max_ctrl = _limit(eval_cfg.get("max_controlled_samples", 48), default=48)
-            ctrl_rows: list[dict[str, Any]] = []
-            failures: list[dict[str, Any]] = []
+            prediction_path = model_out / "controlled_predictions.jsonl"
+            failure_path = model_out / "controlled_failures.json"
+            ctrl_rows = load_jsonl(prediction_path) if resume else []
+            if not resume:
+                write_jsonl(prediction_path, [])
+            completed_ids = {str(x.get("sample_id", "")) for x in ctrl_rows}
+            failure_obj = load_json(failure_path) if resume else {}
+            failures = failure_obj.get("rows", []) if isinstance(failure_obj.get("rows", []), list) else []
             for row in _take_rows(controlled_samples, max_ctrl):
+                if str(row.get("sample_id", "")) in completed_ids:
+                    continue
                 try:
                     pred = runner.generate(
                         video_path=row["video_path"],
@@ -411,8 +433,19 @@ def run_single_model(
                         fps=fps,
                         max_new_tokens=int(eval_cfg.get("max_new_tokens", 32)),
                     )
-                    parsed = parse_answer_by_space(pred, row.get("answer_space", []))
-                    ctrl_rows.append({**row, "prediction": pred, "parsed_answer": parsed})
+                    parsed = parse_answer_by_space(
+                        pred,
+                        row.get("answer_space", []),
+                        require_completed_thinking=runner.spec.thinking,
+                    )
+                    result_row = {
+                        **row,
+                        "prediction": pred,
+                        "parsed_answer": parsed,
+                        "thinking_completed": ("</think>" in pred) if runner.spec.thinking else None,
+                    }
+                    ctrl_rows.append(result_row)
+                    append_jsonl(prediction_path, result_row)
                 except Exception as exc:
                     failures.append(
                         {
@@ -420,8 +453,8 @@ def run_single_model(
                             "error": f"{type(exc).__name__}: {exc}",
                         }
                     )
-            write_jsonl(model_out / "controlled_predictions.jsonl", ctrl_rows)
-            write_json(model_out / "controlled_failures.json", failures)
+                    write_json(failure_path, {"rows": failures})
+            write_json(failure_path, {"rows": failures})
             controlled_eval = evaluate_controlled_predictions(ctrl_rows)
             write_json(model_out / "controlled_eval.json", controlled_eval)
             summary["controlled_eval"] = controlled_eval
@@ -430,7 +463,12 @@ def run_single_model(
 
         # RSA
         if pipeline["run_rsa"]:
-            rsa_samples = [x for x in controlled_samples if x.get("task_type") in {"spatial_tracking", "attribute_tracking"}]
+            rsa_samples = [
+                x
+                for x in controlled_samples
+                if x.get("task_type") in {"spatial_tracking", "attribute_tracking"}
+                and x.get("input_condition", "clean") == "clean"
+            ]
             rsa_res = run_video_rsa(
                 runner=runner,
                 samples=rsa_samples,
@@ -662,7 +700,10 @@ def _write_research_summary(
                 model=model_key,
                 status=item.get("status", "missing"),
                 acc=controlled.get("accuracy", "n/a"),
-                valid=controlled.get("num_valid", controlled.get("num_samples", "n/a")),
+                valid=controlled.get(
+                    "num_valid",
+                    controlled.get("num_samples", controlled.get("total", "n/a")),
+                ),
                 flip=intervention.get("flip_accuracy", "n/a"),
             )
         )

@@ -14,8 +14,18 @@ def normalize_text(text: str) -> str:
     return s
 
 
-def parse_answer_by_space(pred_text: str, answer_space: list[str]) -> str:
-    pred = normalize_text(pred_text)
+def parse_answer_by_space(
+    pred_text: str,
+    answer_space: list[str],
+    require_completed_thinking: bool = False,
+) -> str:
+    answer_text = pred_text
+    if require_completed_thinking:
+        if "</think>" not in pred_text:
+            return ""
+        answer_text = pred_text.rsplit("</think>", 1)[-1]
+
+    pred = normalize_text(answer_text)
     # First pass: exact token boundary.
     for c in answer_space:
         c_norm = c.strip().lower()
@@ -36,6 +46,7 @@ def evaluate_controlled_predictions(rows: list[dict[str, Any]]) -> dict[str, Any
     by_scenario = defaultdict(lambda: {"correct": 0, "total": 0})
     by_camera = defaultdict(lambda: {"correct": 0, "total": 0})
     by_occlusion = defaultdict(lambda: {"correct": 0, "total": 0})
+    by_input_condition = defaultdict(lambda: {"correct": 0, "total": 0})
 
     for row in rows:
         expected = str(row.get("expected_answer", "")).strip()
@@ -50,16 +61,19 @@ def evaluate_controlled_predictions(rows: list[dict[str, Any]]) -> dict[str, Any
         s = row.get("scenario_type", "unknown")
         c = row.get("camera_motion", "unknown")
         o = "occlusion" if bool(row.get("occlusion", False)) else "no_occlusion"
+        i = row.get("input_condition", "clean")
 
         by_task[t]["total"] += 1
         by_scenario[s]["total"] += 1
         by_camera[c]["total"] += 1
         by_occlusion[o]["total"] += 1
+        by_input_condition[i]["total"] += 1
         if ok:
             by_task[t]["correct"] += 1
             by_scenario[s]["correct"] += 1
             by_camera[c]["correct"] += 1
             by_occlusion[o]["correct"] += 1
+            by_input_condition[i]["correct"] += 1
 
     def to_acc_map(dct: dict[str, dict[str, int]]) -> dict[str, Any]:
         out = {}
@@ -79,6 +93,7 @@ def evaluate_controlled_predictions(rows: list[dict[str, Any]]) -> dict[str, Any
         "by_scenario_type": to_acc_map(by_scenario),
         "by_camera_motion": to_acc_map(by_camera),
         "by_occlusion": to_acc_map(by_occlusion),
+        "by_input_condition": to_acc_map(by_input_condition),
     }
 
 
@@ -125,4 +140,3 @@ def evaluate_real_predictions(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "by_split": to_acc_map(by_split),
         "by_type_id": to_acc_map(by_type),
     }
-

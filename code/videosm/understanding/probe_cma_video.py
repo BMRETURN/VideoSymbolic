@@ -45,7 +45,13 @@ def _index_subset(total: int, max_items: int | None, stride: int) -> list[int]:
     out = list(range(0, total, max(1, stride)))
     if max_items is None or max_items < 0:
         return out
-    return out[: max(0, int(max_items))]
+    limit = max(0, int(max_items))
+    if limit == 0:
+        return []
+    if len(out) <= limit:
+        return out
+    positions = np.linspace(0, len(out) - 1, num=limit)
+    return sorted({out[int(round(x))] for x in positions})
 
 
 def _save_ckpt(
