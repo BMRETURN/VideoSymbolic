@@ -20,6 +20,7 @@
 - 同样本 Qwen2.5-VL-7B 为 19/32，比 2B 高 12.5pt，但配对 exact p≈0.29；这是容量信号而非确定结论。
 - 7B exploratory CMA 峰值呈 retrieval L12 → selection L19 → feature L27 的顺序；2B 没有稳定阶段顺序。这是当前最值得验证的机制候选。
 - 7B strict intervention 为 2/7，且只发生 left→right，显示答案方向偏置仍可能伪装成机制效果。
+- easy observability 条件没有提高 7B（仍为 19/32），2B 反而降至 9/32；当前数据尚未建立可靠视觉 ceiling。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -50,7 +51,8 @@
 - 受控任务识别的头能否预测并修复真实 Web 视频中的对象一致性错误？
 - 2B 的失败是模型容量/训练不足，还是 2 fps 采样没有稳定捕获目标标记？7B 同协议结果将区分两者。
 - 7B 的阶段顺序能否在 easy/hard 条件、Qwen3-VL-32B 及其他架构上复现？
+- 模型是否理解“black ring marks target”这一视觉约定？永久标记上限实验将把 cue recognition 与 temporal memory 分离。
 
 ## Optimization Trajectory
 
-H0 暴露评测缺陷。H1 的 2B 没有绑定证据；7B 给出弱行为提升与阶段顺序候选。下一步先校准任务可观测性和答案方向偏置，再决定 32B 资源投入。
+H0 暴露评测缺陷。H1 的 2B 没有绑定证据；7B 有阶段顺序候选，但 easy 条件未建立 ceiling。下一步是永久标记视觉上限，32B 暂停。

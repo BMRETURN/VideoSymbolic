@@ -15,3 +15,5 @@
 | 9 | 2026-08-17 | audit | legacy intervention 7/12 为伪 flip：patched 输出始终 right。严格要求 baseline 正确且输出实际改变后为 0/5。2B CMA 不构成绑定电路证据。方向：BROADEN 到 7B，以区分容量瓶颈与任务过难。 |
 | 10 | 2026-08-18 | inner-loop | H1.1 7B 完成：19/32，比同样本 2B 高 4 个；配对 only-7B=6、only-2B=2，exact p≈0.29。strict intervention 2/7，且均为 left→right。 |
 | 11 | 2026-08-18 | outer-loop | 7B CMA 峰值呈 retrieval L12 → selection L19 → feature L27 的阶段顺序，2B 未出现；将其作为规模诱导机制组织的候选发现。由于样本少且 right 偏置强，方向为 DEEPEN：先做 easy-condition 可观测性校准和对称负对照，再上 32B。 |
+| 12 | 2026-08-18 | inner-loop | H1.2 easy observability：7B 仍为 19/32，2B 降至 9/32。4 fps、延长 marker、静态、无遮挡、线性运动均未建立 >70% ceiling。 |
+| 13 | 2026-08-18 | outer-loop | 可观测性判据失败，暂停 32B。下一步保留目标黑环到末帧，直接测 cue/prompt 视觉上限；只有 ceiling 足够高才恢复时间绑定机制实验。 |
