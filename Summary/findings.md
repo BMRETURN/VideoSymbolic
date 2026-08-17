@@ -31,6 +31,9 @@
 - persistent 条件的最大 CMA 改变出现在 `temporal_id_selection`：均值 -0.00285→0.01115、正效应头 28.1%→68.8%、top-8 均值 0.0124→0.0469，候选峰为 L19H23=0.1510。
 - `feature_retrieval` 只有较弱整体改变（均值 -0.00155→0.00187），但 persistent 条件的层均值在 L27 达峰。这生成了“中层身份选择门控→晚层特征读取”的两阶段候选机制，而不是预注册的单纯 feature-head 增益。
 - transient/persistent 的 selection 与 feature top-8 头集合 Jaccard 都仅 0.067，提示条件依赖路由或筛查噪声；独立 seed 和随机/错配 donor 对照前不能称为稳定电路。
+- NarrativeTrack 已完整获取并验证：1,006 QA、406 videos、SHA-256 与官方元数据一致、406/406 可由 PyAV 解码首帧。
+- H5.0 真实视频 smoke 在修复 torchvision 长视频解码失败后达到 20/20 完成和 20/20 可解析；Qwen2.5-VL-7B 为 7/20（35%），未超过混合题型的 37.5% 随机选择期望。
+- H5.0 中 action-change 与 ambiguity 均为 0/4，而 scene/existence 各 3/4；real distractor 4/16、synthetic 3/4。这与身份绑定/shortcut 假设方向一致，但样本极小且不平衡，只用于设计后续验证。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 

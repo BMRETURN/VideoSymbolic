@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 10
+  total_runs: 12
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -141,11 +141,27 @@ experiments:
       feature_peak_layer_mean: "L27=0.01172"
       outcome: "middle-selection-gate-candidate"
       interpretation: "Persistent pointer produces a large middle-layer selection shift and weaker late feature-readout shift; unstable top heads require held-out controls."
+    - run_id: "research_h5_narrativetrack_smoke_20260818_005837"
+      hypothesis: H5.0
+      model: "Qwen2.5-VL-7B-Instruct"
+      completed: "16/20"
+      outcome: "engineering-invalid-torchvision-decoder"
+      interpretation: "Four long videos failed before inference; partial accuracy is not a valid result."
+    - run_id: "research_h5_narrativetrack_smoke_20260818_010235"
+      hypothesis: H5.0
+      model: "Qwen2.5-VL-7B-Instruct"
+      completed: "20/20"
+      parse_rate: 1.0
+      behavioral_accuracy: 0.35
+      action_and_ambiguity: "0/8"
+      scene_and_existence: "6/8"
+      outcome: "external-validity-stack-ready"
+      interpretation: "Small smoke is near random-choice expectation; slice pattern motivates a larger controlled external-validity study."
 
 outer_loop:
-  cycle: 4
+  cycle: 5
   last_direction: deepen
-  last_reflection: "H1.6 复现行为效应，并生成 L19 identity-selection gate 到 L27 feature-readout 的两阶段候选；低头集合重合度要求 held-out seed 与严格负对照。"
+  last_reflection: "NarrativeTrack 链路完成并显示 action/ambiguity 方向性失败；需扩大样本并用受控 pointer 指标预测真实错误，才能建立 WWW 所需外部效度。"
 
 workspace:
   findings: "Summary/findings.md"

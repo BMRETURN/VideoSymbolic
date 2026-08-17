@@ -27,3 +27,10 @@ Validate the official NarrativeTrack acquisition, decoding, prompting, answer pa
 - This small run is an engineering and observability check, not a benchmark estimate.
 - Accuracy differences across dimensions are exploratory because each cell is tiny.
 - No link to the controlled identity-pointer circuit will be claimed until held-out causal scores or activation signatures predict real-video errors.
+
+## Execution notes
+
+- The first execution completed 16/20 items; four 124-170 second videos failed because Transformers 5.3 selected torchvision and exhausted FFmpeg scaling resources before temporal sampling.
+- Lowering OMP/MKL threads did not remove the failure.
+- The unified runner was changed to the installed PyAV backend, which samples during decoding. A checkpointed retry processed only the four failed items.
+- Final engineering criteria passed: 20/20 requested items completed, 20/20 outputs parsed, zero failures, and zero duplicate sample IDs.

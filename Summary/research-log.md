@@ -26,3 +26,8 @@
 | 20 | 2026-08-18 | protocol | 预注册 H1.6 paired CMA screen：7B、同 seed/轨迹/提示，12 groups，均匀 8 layers x 8 heads；声明本轮只做候选定位。 |
 | 21 | 2026-08-18 | inner-loop | H1.6 完成且零失败。behavior 再次为 attribute 8→15/16、spatial 8→8/16。persistent 的最大机制变化不是广泛 feature gain，而是 selection CMA 均值 -0.00285→0.01115、positive heads 28.1%→68.8%，峰值 L19H23=0.151。 |
 | 22 | 2026-08-18 | outer-loop | feature CMA 仅弱增益，但 persistent 层均值在 L27 达峰；生成“L19 identity selection gate → L27 feature readout”两阶段假设。因 top-head overlap 极低，方向为 DEEPEN：逐样本效应、held-out seed、局部密扫及随机/底部/错配 donor 对照。 |
+| 23 | 2026-08-18 | data | 从官方 Hugging Face 获取 NarrativeTrack。videos.tar=2,923,888,640 bytes，SHA-256 与元数据一致；406 MP4、1,006 QA、零缺失路径，PyAV 406/406 首帧解码通过。 |
+| 24 | 2026-08-18 | inner-loop | H5.0 首次 smoke 仅完成 16/20；四个长视频因 Transformers 5.3 强制 torchvision 全量解码而发生 FFmpeg scaling resource error。该 5/16 分数标记为工程无效。 |
+| 25 | 2026-08-18 | infrastructure | 真实评测改为逐样本 checkpoint/retry，统一 runner 改用 PyAV 采样解码；测试通过后仅重试四个失败样本。 |
+| 26 | 2026-08-18 | inner-loop | H5.0 recovery 达到 20/20 complete、20/20 parsed、0 failures。7B=7/20；action/ambiguity 0/8，scene/existence 6/8。仅作为可行性与方向信号。 |
+| 27 | 2026-08-18 | outer-loop | NarrativeTrack 可用且困难。下一步扩大 held-out 样本，并检验受控 identity-pointer 指标能否在控制 duration/format/complexity 后预测真实错误。 |
