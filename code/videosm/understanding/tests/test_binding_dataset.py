@@ -16,6 +16,7 @@ if str(MODULE_DIR) not in sys.path:
 from data_binding_controlled import _prompts, generate_temporal_binding_dataset
 from eval_tasks import parse_answer_by_space
 from probe_cma_video import _index_subset, _load_ckpt, _save_ckpt
+from video_runner import _fetch_videos_pyav
 
 
 def _decode(path: Path) -> np.ndarray:
@@ -96,6 +97,15 @@ class TemporalBindingDatasetTest(unittest.TestCase):
             self.assertFalse(np.array_equal(clean[6:], swap_feat[6:]))
             self.assertEqual(summary["label_distribution"]["target_id"], {"0": 1, "1": 1})
             self.assertEqual(summary["label_distribution"]["spatial"], {"left": 1, "right": 1})
+
+            sampled, metadata = _fetch_videos_pyav(
+                str(videos / "binding_0000_clean.mp4"),
+                sample_indices_fn=lambda metadata, **_: np.array(
+                    [0, metadata.total_num_frames - 1], dtype=int
+                ),
+            )
+            self.assertEqual(sampled.shape[0], 2)
+            self.assertEqual(len(metadata.frames_indices), 2)
 
 
 if __name__ == "__main__":

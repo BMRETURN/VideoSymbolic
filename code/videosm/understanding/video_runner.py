@@ -10,6 +10,16 @@ from typing import Any
 import numpy as np
 
 
+def _fetch_videos_pyav(video_url_or_urls: Any, sample_indices_fn: Any = None) -> Any:
+    """Mirror Transformers' fetch helper while selecting its installed PyAV backend."""
+    from transformers.video_utils import load_video
+
+    if isinstance(video_url_or_urls, list):
+        decoded = [_fetch_videos_pyav(x, sample_indices_fn=sample_indices_fn) for x in video_url_or_urls]
+        return list(zip(*decoded))
+    return load_video(video_url_or_urls, backend="pyav", sample_indices_fn=sample_indices_fn)
+
+
 @dataclass(frozen=True)
 class ModelSpec:
     key: str
@@ -139,6 +149,10 @@ class VideoModelRunner:
             )
         else:
             self.processor = AutoProcessor.from_pretrained(str(self.model_path))
+        # Transformers 5.3 otherwise hardcodes torchvision when torchcodec is absent.
+        # Its torchvision path decodes every frame before sampling and fails on some
+        # long NarrativeTrack clips; PyAV samples during decoding and is installed.
+        self.processor.video_processor.fetch_videos = _fetch_videos_pyav
         self.tokenizer = self.processor.tokenizer
         self.device = self._resolve_input_device(self.model, torch)
 
