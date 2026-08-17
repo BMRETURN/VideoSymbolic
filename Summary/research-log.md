@@ -19,3 +19,5 @@
 | 13 | 2026-08-18 | outer-loop | 可观测性判据失败，暂停 32B。下一步保留目标黑环到末帧，直接测 cue/prompt 视觉上限；只有 ceiling 足够高才恢复时间绑定机制实验。 |
 | 14 | 2026-08-18 | inner-loop | H1.3 persistent-marker ceiling：7B 29/32（attribute 16/16，spatial 13/16），2B 22/32。黑环 cue 与末帧属性/位置可观测。 |
 | 15 | 2026-08-18 | outer-loop | ceiling 建立。核心瓶颈与 marker 消失后的身份维持一致；由于 transient/persistent seed 不同，预注册同 seed 配对 ablation 后再量化 temporal memory gap。 |
+| 16 | 2026-08-18 | inner-loop | H1.4 同 seed 配对：2B 9→16/32，7B 19→26/32；两者 persistent-only=7、transient-only=0，exact p=0.0156。 |
+| 17 | 2026-08-18 | outer-loop | 效应全部来自 attribute：2B 1→8/16，7B 9→16/16；spatial 逐样本完全不变。候选结论为 temporal identity→feature binding 与 spatial answer selection 分离。因 prompt 文案不同，下一步做完全相同 prompt 复验。 |

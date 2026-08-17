@@ -22,6 +22,8 @@
 - 7B strict intervention 为 2/7，且只发生 left→right，显示答案方向偏置仍可能伪装成机制效果。
 - easy observability 条件没有提高 7B（仍为 19/32），2B 反而降至 9/32；当前数据尚未建立可靠视觉 ceiling。
 - persistent-marker ceiling 中 7B 达到 29/32（attribute 16/16），2B 为 22/32。视觉 cue 与任务本身可被识别，marker 消失后的身份维持成为主要候选瓶颈。
+- 同 seed 配对中，persistent marker 对两个模型都带来 +7/32，且 persistent-only=7、transient-only=0（exact p=0.0156）。
+- 配对提升全部来自 attribute binding：2B 1→8/16、7B 9→16/16；spatial correctness 完全不变。这支持 identity-to-feature retrieval 与 spatial selection 的功能分离。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -30,6 +32,7 @@
 - “表现更好”与“机制更可靠”必须分开测量。论文主指标应是 held-out 因果干预相对负对照的增益，而不是只有准确率或 RSA 峰值。
 - 模型规模、Thinking 后训练和架构族提供三个自然干预轴，可检验绑定电路是否具有普遍性。
 - 初步结果提示规模可能不仅提高准确率，还使 retrieval-selection-feature 的层次组织变得清晰；但这种“机制相变”必须通过相同模型族、多个 seed 和全头对照验证。
+- 持续可见的身份指针选择性恢复属性而非位置，提示 feature retrieval 依赖显式/持续身份索引，而 left-right 失败可能位于独立的空间选择或语言映射阶段。
 - WWW 适配要求真实 Web 多媒体内容场景；合成视频用于机制识别，TOC-Bench/NarrativeTrack 等真实数据用于外部效度。
 
 ## Lessons and Constraints
@@ -54,7 +57,8 @@
 - 7B 的阶段顺序能否在 easy/hard 条件、Qwen3-VL-32B 及其他架构上复现？
 - 模型是否理解“black ring marks target”这一视觉约定？永久标记上限实验将把 cue recognition 与 temporal memory 分离。
 - 同 seed 下移除末帧 marker 会造成多大的配对准确率下降，下降是否在 2B/7B 上具有尺度规律？
+- 使用完全相同中性 prompt 后，persistent marker 的 +7 attribute effect 是否仍复现？
 
 ## Optimization Trajectory
 
-H0 暴露评测缺陷。H1 已建立 7B 的 90.6% 永久标记 ceiling，并观察到 transient 条件显著更弱。下一步用同 seed 配对确认 temporal memory gap。
+H1 已得到首个统计显著候选：持续身份指针选择性修复 attribute binding（两个模型 exact p=0.0156），却不改变 spatial selection。下一步做 prompt-matched replication。

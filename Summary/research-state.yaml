@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 5
+  total_runs: 6
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -103,11 +103,21 @@ experiments:
       accuracy_7b: 0.90625
       outcome: "visual-ceiling-established"
       interpretation: "Persistent marker makes the task highly observable to 7B; transient-marker loss is consistent with a temporal identity-maintenance bottleneck."
+    - run_id: "research_h1_paired_marker_ablation_20260818_000903"
+      hypothesis: H1.4
+      models: "Qwen3-VL-2B-Instruct, Qwen2.5-VL-7B-Instruct"
+      paired_delta_both_models: "+7/32 (+21.9pt)"
+      attribute_persistent_only: 7
+      attribute_transient_only: 0
+      exact_p: 0.015625
+      spatial_delta: 0
+      outcome: "paired-feature-binding-gap-supported"
+      interpretation: "Persistent identity cue restores feature retrieval but not spatial selection; prompt-matched replication is required."
 
 outer_loop:
-  cycle: 1
+  cycle: 2
   last_direction: deepen
-  last_reflection: "永久标记使 7B 达到 90.6%，视觉 ceiling 已建立；下一步同 seed 配对估计 marker 消失造成的 temporal memory gap。"
+  last_reflection: "同 seed 配对显示 marker 持续存在只修复 attribute binding，不改变 spatial selection；以相同中性 prompt 复验该机制分离。"
 
 workspace:
   findings: "Summary/findings.md"
