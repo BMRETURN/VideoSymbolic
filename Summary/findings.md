@@ -1,0 +1,43 @@
+# Research Findings
+
+## Research Question
+
+视频语言模型是否通过内容无关的“时间实体索引”维持跨帧身份，并以阶段化电路将身份绑定到位置、属性和事件角色？
+
+## Current Understanding
+
+当前最有希望的论文故事不是再次证明 VideoLM 存在早期跨帧交互和中层视频-文本融合，而是解释模型如何解决更具体、更困难的动态绑定问题。图像 VLM 已被发现使用空间索引完成对象-属性绑定；视频模型则必须在遮挡、交叉、相机运动和状态变化中持续更新索引。2026 年的新基准已经证明“时间对象一致性”是现实缺陷，但尚未给出可干预的内部机制解释。
+
+项目现有框架已经具备 RSA、逐头 CMA、activation patching、干预和 PCA，但实验设计需要先修复提示词泄漏，并加入严格负对照和 held-out 验证。旧输出显示 Qwen2.5-VL-7B 与早期 Qwen3-VL 配置可以产生非零干预翻转率；这些数值尚不能支持机制结论，因为数据、模型路径和对照均未达到论文标准。
+
+## Key Results
+
+- 尚无经过新协议验证的正式结果。
+- 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
+- 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
+
+## Patterns and Insights
+
+- “表现更好”与“机制更可靠”必须分开测量。论文主指标应是 held-out 因果干预相对负对照的增益，而不是只有准确率或 RSA 峰值。
+- 模型规模、Thinking 后训练和架构族提供三个自然干预轴，可检验绑定电路是否具有普遍性。
+- WWW 适配要求真实 Web 多媒体内容场景；合成视频用于机制识别，TOC-Bench/NarrativeTrack 等真实数据用于外部效度。
+
+## Lessons and Constraints
+
+- 不得将原始 attribute prompt 的结果作为视觉属性绑定证据。
+- Thinking checkpoint 的 chat template 会在答案前生成 `<think>`，直接比较 prompt 最后一位置的答案 logit 不公平；需要定位 reasoning 后的答案位置或将 Thinking 仅用于行为分析。
+- 32B BF16 权重约 63GB，必须多卡加载；逐头全扫描成本很高，应先在 2B/7B 上发现候选，再在 32B 上做分层验证。
+- 因果头必须跨 seed、跨样本保持稳定，并胜过随机/底部头，否则只能称为探索性相关。
+
+## Open Questions
+
+- 时间实体索引是绝对帧位置、相对轨迹、对象中心表示，还是三者混合？
+- 遮挡失败发生在身份写入、跨帧更新、查询检索还是答案选择阶段？
+- Qwen3 的 Interleaved-MRoPE 和 text-timestamp alignment 是否改变索引形态？
+- Instruct 与 Thinking 的视觉绑定电路是否相同，只在语言解码阶段分叉？
+- 受控任务识别的头能否预测并修复真实 Web 视频中的对象一致性错误？
+
+## Optimization Trajectory
+
+尚未开始正式 run。H0 为工程/行为 smoke，H1 才是首个机制确认实验。
+

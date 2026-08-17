@@ -1,0 +1,82 @@
+project:
+  title: "Temporal Binding Circuits in Video Language Models"
+  question: "视频语言模型如何跨帧维持实体身份并将其与位置、属性和事件角色绑定，这些内部机制如何随架构、规模和推理模式变化？"
+  status: active
+  started: "2026-08-17"
+  target_venue: "The ACM Web Conference 2027"
+  abstract_deadline: "2026-10-11 AoE"
+  paper_deadline: "2026-10-18 AoE"
+  domain: "video-language model mechanistic interpretability"
+
+literature:
+  key_papers:
+    - id: assouel2025visualsymbolic
+      title: "Visual Symbolic Mechanisms: Emergent Symbol Processing in Vision Language Models"
+      relevance: "图像 VLM 的空间索引、特征绑定、CMA 和因果干预起点。"
+    - id: shi2025causality
+      title: "Causality Matters: How Temporal Information Emerges in Video Language Models"
+      relevance: "已覆盖通用时间信息的跨帧因果通路，不能把它当作本项目的新颖点。"
+    - id: kim2025mapflow
+      title: "Map the Flow: Revealing Hidden Pathways of Information in VideoLLMs"
+      relevance: "已覆盖 VideoLLM 的跨帧与视频到文本信息流及注意力边稀疏化。"
+    - id: chen2026tocbench
+      title: "TOC-Bench: A Temporal Object Consistency Benchmark for Video Large Language Models"
+      relevance: "提供真实对象一致性外部验证；本项目应解释其失败机制而非再造同类榜单。"
+  open_problems:
+    - "尚不清楚视频模型是否使用内容无关的时间实体索引完成跨帧绑定。"
+    - "尚缺少把实体一致性错误定位到具体层、头并通过干预修复的跨模型证据。"
+    - "准确率、可线性解码性与因果可操纵性是否随规模共同提升尚未被系统验证。"
+    - "Thinking 与 Instruct 模式是否改变视觉证据进入答案的机制，而非仅改变输出长度。"
+  evidence_gaps:
+    - "需要去除提示词标签泄漏与单帧捷径。"
+    - "需要随机头、底部头、错配 donor、无视频、逆序帧和静态帧负对照。"
+    - "需要至少一个真实 Web 视频数据集和至少三个架构族。"
+
+hypotheses:
+  - id: H0
+    statement: "本地 Qwen3-VL 2B Instruct/Thinking 能稳定运行，但 Thinking 不一定改善短答案实体绑定。"
+    status: active
+    priority: high
+  - id: H1
+    statement: "VideoLM 使用稀疏且阶段化的时间实体绑定电路，身份检索先于身份选择和属性提取。"
+    status: pending
+    priority: high
+  - id: H2
+    statement: "跨遮挡与交叉运动时，模型错误源于时间实体索引崩溃，而非末端语言解码失败。"
+    status: pending
+    priority: high
+  - id: H3
+    statement: "更大模型提高行为准确率，但绑定电路未必更稀疏、更稳定或更可干预。"
+    status: pending
+    priority: high
+  - id: H4
+    statement: "Thinking 模式会把答案形成推迟到更深层或生成阶段，但不会自动加强视觉身份绑定。"
+    status: pending
+    priority: medium
+  - id: H5
+    statement: "受控视频中识别的绑定电路可预测 TOC-Bench/NarrativeTrack 上的真实错误，并可训练时零成本修复一部分错误。"
+    status: pending
+    priority: high
+
+experiments:
+  primary_metrics:
+    - "held-out causal intervention flip/success rate"
+    - "top-head effect minus matched random-head effect"
+    - "cross-seed head-set stability (Jaccard and rank correlation)"
+    - "behavioral accuracy by shortcut-resistant condition"
+  total_runs: 0
+  trajectory: []
+
+outer_loop:
+  cycle: 0
+  last_direction: deepen
+  last_reflection: "从一般时间信息流收缩到时间实体绑定电路，以避开 AAAI/ICLR 2026 已覆盖方向。"
+
+workspace:
+  findings: "Summary/findings.md"
+  log: "Summary/research-log.md"
+  literature_dir: "Summary/literature/"
+  experiments_dir: "Summary/experiments/"
+  raw_outputs_dir: "code/videosm/understanding/outputs/"
+  checkpoints_dir: "/home/lthpc/student/xwb/Checkpoints"
+

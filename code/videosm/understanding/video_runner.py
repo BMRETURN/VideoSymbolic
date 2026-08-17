@@ -14,13 +14,29 @@ import numpy as np
 class ModelSpec:
     key: str
     checkpoint_name: str
+    family: str
 
 
 MODEL_SPECS: dict[str, ModelSpec] = {
-    "qwen2_vl": ModelSpec("qwen2_vl", "Qwen2-VL-7B-Instruct"),
-    "qwen2_5_vl": ModelSpec("qwen2_5_vl", "Qwen2.5-VL-7B-Instruct"),
-    "qwen3_vl": ModelSpec("qwen3_vl", "Qwen3-VL-4B-Instruct"),
-    "qwen3_5": ModelSpec("qwen3_5", "Qwen3.5-4B"),
+    # Backward-compatible keys used by the original project.
+    "qwen2_vl": ModelSpec("qwen2_vl", "Qwen2-VL-7B-Instruct", "qwen2_vl"),
+    "qwen2_5_vl": ModelSpec("qwen2_5_vl", "Qwen2.5-VL-7B-Instruct", "qwen2_5_vl"),
+    "qwen3_vl": ModelSpec("qwen3_vl", "Qwen3-VL-4B-Instruct", "qwen3_vl"),
+    "qwen3_5": ModelSpec("qwen3_5", "Qwen3.5-4B", "qwen3_5"),
+    # Checkpoints currently available in /home/lthpc/student/xwb/Checkpoints.
+    "qwen3_vl_2b_instruct": ModelSpec(
+        "qwen3_vl_2b_instruct", "Qwen3-VL-2B-Instruct", "qwen3_vl"
+    ),
+    "qwen3_vl_2b_thinking": ModelSpec(
+        "qwen3_vl_2b_thinking", "Qwen3-VL-2B-Thinking", "qwen3_vl"
+    ),
+    "qwen3_vl_32b_instruct": ModelSpec(
+        "qwen3_vl_32b_instruct", "Qwen3-VL-32B-Instruct", "qwen3_vl"
+    ),
+    "qwen3_vl_32b_thinking": ModelSpec(
+        "qwen3_vl_32b_thinking", "Qwen3-VL-32B-Thinking", "qwen3_vl"
+    ),
+    "qwen3_5_9b": ModelSpec("qwen3_5_9b", "Qwen3.5-9B", "qwen3_5"),
 }
 
 
@@ -89,7 +105,7 @@ class VideoModelRunner:
             "qwen3_5": Qwen3_5ForConditionalGeneration,
         }
         dtype = self._resolve_dtype(torch)
-        model_cls = model_cls_map[self.model_key]
+        model_cls = model_cls_map[self.spec.family]
         self.model = model_cls.from_pretrained(
             str(self.model_path),
             torch_dtype=dtype,
@@ -99,7 +115,7 @@ class VideoModelRunner:
             self.model = self.model.to("cpu")
         self.model.eval()
 
-        if self.model_key == "qwen2_5_vl":
+        if self.spec.family == "qwen2_5_vl":
             # transformers(5.3.0) in this env lacks Qwen2_5_VLImageProcessor,
             # so AutoProcessor.from_pretrained fails. Build processor manually.
             image_processor = Qwen2VLImageProcessor.from_pretrained(str(self.model_path), use_fast=False)

@@ -1,0 +1,11 @@
+# Research Log
+
+此文件按时间追加研究决策、实验过程和方向变化。每个正式实验另有独立 Markdown 总结。
+
+| # | Date | Type | Summary |
+|---:|---|---|---|
+| 1 | 2026-08-17 | bootstrap | 审计项目、权重和 8x RTX 4090 环境。发现本地具有 Qwen2.5-VL-7B、Qwen3-VL-2B/32B Instruct/Thinking、Qwen3.5-9B、LLaVA-NeXT-Video、Video-LLaVA、VideoLLaMA3 和 MiniCPM-V-4.5。 |
+| 2 | 2026-08-17 | literature | 确认一般时间信息流已被 Causality Matters (AAAI 2026) 和 Map the Flow (ICLR 2026) 系统研究；将主问题收缩为跨帧实体-属性绑定的因果电路。 |
+| 3 | 2026-08-17 | audit | 发现原 controlled attribute prompt 直接提供目标颜色，存在标签泄漏；旧 attribute RSA/CMA 只能作为工程结果，不能作为论文证据。 |
+| 4 | 2026-08-17 | protocol | 预注册 H0 行为与运行栈 smoke；H1 机制实验在去泄漏任务和负对照完成前禁止执行。 |
+

@@ -617,6 +617,79 @@ def _aggregate_all_model_summaries(out_root: Path, model_keys: list[str]) -> dic
     return out
 
 
+def _write_research_summary(
+    out_root: Path,
+    cfg: dict[str, Any],
+    model_keys: list[str],
+    all_summary: dict[str, Any],
+) -> Path | None:
+    summary_dir_value = str(cfg.get("reporting", {}).get("summary_dir", "")).strip()
+    if not summary_dir_value:
+        return None
+
+    summary_dir = Path(summary_dir_value).resolve()
+    ensure_dir(summary_dir)
+    research = cfg.get("research", {})
+    run_meta = load_json(out_root / "run_meta.json")
+    timestamp = int(run_meta.get("timestamp", time.time()))
+    started = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(timestamp))
+
+    lines = [
+        f"# {research.get('title', out_root.name)}",
+        "",
+        f"- Run ID: `{out_root.name}`",
+        f"- Started: `{started}`",
+        f"- Run root: `{out_root}`",
+        f"- Hypothesis: {research.get('hypothesis', 'Not specified')}",
+        f"- Prediction: {research.get('prediction', 'Not specified')}",
+        f"- Classification: `{research.get('classification', 'exploratory')}`",
+        "",
+        "## Process",
+        "",
+        str(research.get("protocol", "See the YAML config and run metadata.")),
+        "",
+        "## Results",
+        "",
+        "| Model | Status | Controlled accuracy | Valid controlled | Intervention flip |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for model_key in model_keys:
+        item = all_summary.get(model_key, {})
+        controlled = item.get("controlled_eval", {})
+        intervention = item.get("intervention", {})
+        lines.append(
+            "| {model} | {status} | {acc} | {valid} | {flip} |".format(
+                model=model_key,
+                status=item.get("status", "missing"),
+                acc=controlled.get("accuracy", "n/a"),
+                valid=controlled.get("num_valid", controlled.get("num_samples", "n/a")),
+                flip=intervention.get("flip_accuracy", "n/a"),
+            )
+        )
+
+    failed = [k for k, v in all_summary.items() if v.get("status") != "ok"]
+    lines.extend(
+        [
+            "",
+            "## Integrity Checks",
+            "",
+            f"- Requested models: `{', '.join(model_keys)}`",
+            f"- Completed summaries: `{len(all_summary)}/{len(model_keys)}`",
+            f"- Failed models: `{', '.join(failed) if failed else 'none'}`",
+            f"- Config snapshot: `{out_root / 'run_meta.json'}`",
+            f"- Raw aggregate: `{out_root / 'summary_all_models.json'}`",
+            "",
+            "## Interpretation",
+            "",
+            str(research.get("interpretation_note", "Pending outer-loop review.")),
+            "",
+        ]
+    )
+    summary_path = summary_dir / f"{out_root.name}.md"
+    summary_path.write_text("\n".join(lines), encoding="utf-8")
+    return summary_path
+
+
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Video symbolic mechanism exploration (understanding track)")
     p.add_argument("--config", type=str, required=True, help="Path to YAML config.")
@@ -716,6 +789,15 @@ def main() -> int:
         all_summary = _aggregate_all_model_summaries(out_root=out_root, model_keys=model_keys)
         write_json(out_root / "summary_all_models.json", all_summary)
         log(f"aggregated_models={list(all_summary.keys())}")
+
+        research_summary = _write_research_summary(
+            out_root=out_root,
+            cfg=cfg,
+            model_keys=model_keys,
+            all_summary=all_summary,
+        )
+        if research_summary is not None:
+            log(f"research summary generated: {research_summary}")
 
         if pipeline["build_report"]:
             try:

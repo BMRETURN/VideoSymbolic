@@ -1,0 +1,92 @@
+runtime:
+  experiment_name: "research_h1_binding_pilot"
+  output_dir: "/home/lthpc/student/xwb/VideoSymbolic/code/videosm/understanding/outputs"
+  cuda_visible_devices: "3"
+  resume: true
+
+research:
+  title: "H1 - Temporal entity-binding circuit pilot"
+  hypothesis: "Identity, position, and visual attributes are causally separable in a sparse set of attention heads, and identity-selection effects peak later than identity-retrieval effects."
+  prediction: "Condition-specific top heads exceed matched random-head controls and show retrieval-before-selection layer ordering across at least two model families."
+  classification: "confirmatory"
+  protocol: "Use the de-leaked controlled binding benchmark, scan all layers and heads, preregister retrieval/selection/feature contrasts, and compare top-head interventions against random, bottom-head, donor-shuffle, and no-video controls. Do not run this config until the de-leaked task and controls are implemented."
+  interpretation_note: "A causal claim requires held-out intervention success and negative controls, not CMA ranking alone."
+
+reporting:
+  summary_dir: "/home/lthpc/student/xwb/VideoSymbolic/Summary"
+
+pipeline:
+  run_controlled_eval: true
+  run_rsa: true
+  run_cma: true
+  run_intervention: true
+  run_real_eval: false
+  run_pca: true
+  run_pca_relative_absolute: true
+  build_report: true
+
+model:
+  checkpoints_root: "/home/lthpc/student/xwb/Checkpoints"
+  models: ["qwen2_5_vl", "qwen3_vl_2b_instruct"]
+  dtype: "bfloat16"
+
+video:
+  fps: 1.0
+
+data:
+  controlled:
+    seed: 20260818
+    width: 224
+    height: 224
+    fps: 6
+    num_frames: 16
+    num_groups_object: 24
+    num_groups_person: 24
+    camera_modes: ["static", "pan", "jitter"]
+    colors: ["red", "blue", "green", "purple", "orange", "yellow"]
+    motion_templates: ["linear_h", "linear_v", "diagonal", "arc", "zigzag", "pause_then_move"]
+    motion_template_weights: [1, 1, 1, 1, 1, 1]
+    balance_mode: "per_task_strict_50_50"
+  pca:
+    mechanism:
+      seed: 20260818
+      width: 224
+      height: 224
+      fps: 6
+      num_frames: 16
+      num_groups: 48
+      camera_modes: ["static", "pan", "jitter"]
+      colors: ["red", "blue", "green", "purple", "orange", "yellow"]
+    relative_absolute:
+      seed: 20260818
+      width: 392
+      height: 392
+      fps: 4
+      num_frames: 8
+      trials_per_condition: 18
+
+evaluation:
+  max_new_tokens: 64
+  max_controlled_samples: -1
+
+rsa:
+  max_samples: -1
+
+cma:
+  max_samples: -1
+  max_layers: -1
+  max_heads: -1
+  head_stride: 1
+  top_k: 64
+  checkpoint_every_groups: 4
+
+intervention:
+  head_source_condition: "temporal_id_selection"
+  top_k: 8
+  alpha: 2.0
+  prototype_samples: -1
+  max_samples: -1
+
+pca:
+  max_mechanism_samples: -1
+  max_relative_samples: -1

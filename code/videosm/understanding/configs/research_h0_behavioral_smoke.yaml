@@ -1,0 +1,53 @@
+runtime:
+  experiment_name: "research_h0_behavioral_smoke"
+  output_dir: "/home/lthpc/student/xwb/VideoSymbolic/code/videosm/understanding/outputs"
+  cuda_visible_devices: "2"
+  resume: true
+
+research:
+  title: "H0 - Qwen3-VL local behavioral readiness"
+  hypothesis: "The local 2B Instruct and Thinking checkpoints can process the controlled videos reproducibly, but Thinking may not improve short-answer temporal binding at this scale."
+  prediction: "Both checkpoints load without failures; per-task accuracy differs by at least one task, with no assumed winner."
+  classification: "exploratory"
+  protocol: "Generate 12 balanced controlled groups with a fixed seed. Evaluate every generated QA item with greedy decoding. This run validates the stack and estimates latency/failure modes; it is not paper evidence because the original attribute task leaks labels in the prompt."
+  interpretation_note: "Treat all attribute-tracking numbers as contaminated until the de-leaked benchmark is used."
+
+reporting:
+  summary_dir: "/home/lthpc/student/xwb/VideoSymbolic/Summary"
+
+pipeline:
+  run_controlled_eval: true
+  run_rsa: false
+  run_cma: false
+  run_intervention: false
+  run_real_eval: false
+  run_pca: false
+  build_report: false
+
+model:
+  checkpoints_root: "/home/lthpc/student/xwb/Checkpoints"
+  models: ["qwen3_vl_2b_instruct", "qwen3_vl_2b_thinking"]
+  dtype: "bfloat16"
+
+video:
+  fps: 1.0
+
+data:
+  controlled:
+    seed: 20260817
+    width: 224
+    height: 224
+    fps: 6
+    num_frames: 12
+    num_groups_object: 6
+    num_groups_person: 6
+    camera_modes: ["static", "pan", "jitter"]
+    colors: ["red", "blue", "green", "purple", "orange", "yellow"]
+    motion_templates: ["linear_h", "linear_v", "diagonal", "arc", "zigzag", "pause_then_move"]
+    motion_template_weights: [1, 1, 1, 1, 1, 1]
+    balance_mode: "per_task_strict_50_50"
+
+evaluation:
+  max_new_tokens: 256
+  max_controlled_samples: -1
+
