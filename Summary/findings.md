@@ -15,6 +15,8 @@
 - H0 支持本地 Qwen3-VL-2B Instruct/Thinking 的运行稳定性，但不支持二者能力排序。
 - H0 的 raw Thinking 61.9% 是无效估计：仅 6/42 reasoning 闭合，严格解析只有 5/42 可判定最终答案。
 - legacy temporal-order 的 12 个标签全部为 `no`，证明原数据的总准确率不能用于机制研究。
+- temporal-binding-v2 的 Qwen3-VL-2B pilot 为 15/32；位置任务恒定输出 `right`，严格 intervention 为 0/5，没有因果绑定证据。
+- 2B mention-token RSA 仍可解码 target ID (r=0.200, layer 5) 和 attribute (r=0.364, layer 5)，表明“表示中存在信息”与“模型使用信息完成任务”发生分离。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -33,6 +35,7 @@
 - 反事实视频必须使用 lossless 编码并做解码后逐帧相等性测试，否则压缩残差会污染 activation patching。
 - 32B BF16 权重约 63GB，必须多卡加载；逐头全扫描成本很高，应先在 2B/7B 上发现候选，再在 32B 上做分层验证。
 - 因果头必须跨 seed、跨样本保持稳定，并胜过随机/底部头，否则只能称为探索性相关。
+- Intervention success 必须要求 baseline 原标签正确且 patched 输出实际改变；只检查 patched 是否等于目标会把模型固有答案偏置误计为翻转。
 
 ## Open Questions
 
@@ -41,7 +44,8 @@
 - Qwen3 的 Interleaved-MRoPE 和 text-timestamp alignment 是否改变索引形态？
 - Instruct 与 Thinking 的视觉绑定电路是否相同，只在语言解码阶段分叉？
 - 受控任务识别的头能否预测并修复真实 Web 视频中的对象一致性错误？
+- 2B 的失败是模型容量/训练不足，还是 2 fps 采样没有稳定捕获目标标记？7B 同协议结果将区分两者。
 
 ## Optimization Trajectory
 
-H0 已完成并暴露四个评测缺陷：提示泄漏、Thinking 截断解析、标签失衡和长实验无逐样本 checkpoint。H1 才是首个机制确认实验。
+H0 暴露评测缺陷。H1 的 2B discovery pilot 未发现可用绑定电路，并进一步修正了 intervention 指标。下一步是 7B 同协议容量判别实验。

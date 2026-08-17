@@ -11,3 +11,5 @@
 | 5 | 2026-08-17 | inner-loop | H0 完成。Instruct raw 20/42，Thinking raw 26/42；两模型均无推理异常，但 Thinking 慢约 24 倍。 |
 | 6 | 2026-08-17 | audit | H0 raw Thinking 分数无效：仅 6/42 输出闭合 `</think>`，旧 parser 从未完成推理中抽取答案；全部 temporal 标签均为 no，attribute 又有提示泄漏。严格解析仅 5 个可判定最终答案。H0 能力比较记为 inconclusive。 |
 | 7 | 2026-08-17 | protocol | 实现 temporal-binding-v2：开头目标标记随后消失、后期颜色显露、反事实仅改变目标标记或颜色，并采用 lossless 编码与逐帧不变量测试。 |
+| 8 | 2026-08-17 | inner-loop | H1 2B pilot 完成：behavior 15/32，spatial 8/16，attribute 7/16；spatial 全部输出 right。RSA mention token 可解码 target ID (r=0.200) 和 attribute (r=0.364)。 |
+| 9 | 2026-08-17 | audit | legacy intervention 7/12 为伪 flip：patched 输出始终 right。严格要求 baseline 正确且输出实际改变后为 0/5。2B CMA 不构成绑定电路证据。方向：BROADEN 到 7B，以区分容量瓶颈与任务过难。 |

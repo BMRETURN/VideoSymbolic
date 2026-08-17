@@ -82,7 +82,9 @@ def run_intervention(
 
     rows: list[dict[str, Any]] = []
     succ = 0
-    valid = 0
+    attempted = 0
+    baseline_correct = 0
+    target_hits_all = 0
 
     for row in cma_groups[:max_samples]:
         base_label = str(row.get("a1_selection", "")).lower().strip()
@@ -91,7 +93,7 @@ def run_intervention(
             continue
         if base_label == flip_label:
             continue
-        valid += 1
+        attempted += 1
 
         try:
             prompt = row["prompt_selection"]
@@ -137,7 +139,10 @@ def run_intervention(
                     h.remove()
 
             patched_parsed = parse_answer_by_space(patched_text, ["left", "right"])
-            ok = patched_parsed.lower() == flip_label
+            eligible = baseline_parsed.lower() == base_label
+            ok = eligible and patched_parsed.lower() == flip_label and patched_parsed.lower() != baseline_parsed.lower()
+            baseline_correct += int(eligible)
+            target_hits_all += int(patched_parsed.lower() == flip_label)
             succ += int(ok)
             rows.append(
                 {
@@ -148,6 +153,7 @@ def run_intervention(
                     "baseline_parsed": baseline_parsed,
                     "patched_text": patched_text,
                     "patched_parsed": patched_parsed,
+                    "eligible_baseline_correct": eligible,
                     "success": ok,
                 }
             )
@@ -163,9 +169,11 @@ def run_intervention(
             )
 
     return {
-        "num_valid_samples": valid,
+        "num_attempted_samples": attempted,
+        "num_baseline_correct": baseline_correct,
+        "num_valid_samples": baseline_correct,
         "num_success": succ,
-        "flip_accuracy": (succ / valid) if valid > 0 else 0.0,
+        "flip_accuracy": (succ / baseline_correct) if baseline_correct > 0 else 0.0,
+        "patched_target_rate_all": (target_hits_all / attempted) if attempted > 0 else 0.0,
         "rows": rows,
     }
-

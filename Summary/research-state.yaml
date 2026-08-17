@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 1
+  total_runs: 2
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -73,6 +73,13 @@ experiments:
       raw_thinking_accuracy: 0.6190
       strict_thinking_parseable: "5/42"
       interpretation: "Thinking comparison invalid due truncation, reasoning-text parsing, label imbalance, and attribute leakage."
+    - run_id: "research_h1_binding_pilot_20260817_235705"
+      hypothesis: H1
+      model: "Qwen3-VL-2B-Instruct"
+      behavioral_accuracy: 0.46875
+      strict_intervention: "0/5"
+      outcome: "no-binding-evidence-at-2b"
+      interpretation: "RSA contains decodable target-ID signal, but behavior is at chance, spatial output is constant-right, and strict intervention produces no flips."
 
 outer_loop:
   cycle: 0
