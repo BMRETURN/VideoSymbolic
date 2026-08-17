@@ -1,0 +1,166 @@
+{
+  "accuracy": 0.0,
+  "num_trials": 16,
+  "rows": [
+    {
+      "trial_id": "scene_description_000000",
+      "prompt": "In this image there is a red cross, a red square, a red triangle, and a",
+      "target_color": "red",
+      "target_shape": "circle",
+      "prediction": "The user wants me to identify the fourth shape in the image.\n\n1.  **Analyze the image:**\n",
+      "pred_color": null,
+      "pred_shape": null,
+      "correct": false
+    },
+    {
+      "trial_id": "scene_description_000001",
+      "prompt": "In this image there is a red square, a red triangle, a red cross, and a",
+      "target_color": "red",
+      "target_shape": "circle",
+      "prediction": "The user wants me to identify the missing shape in the list based on the provided image.\n\n1.  **An",
+      "pred_color": null,
+      "pred_shape": null,
+      "correct": false
+    },
+    {
+      "trial_id": "scene_description_000002",
+      "prompt": "In this image there is a red triangle, a red square, a red cross, and a",
+      "target_color": "red",
+      "target_shape": "circle",
+      "prediction": "The user wants me to identify the fourth shape in the image.\n1.  **Analyze the image:** I",
+      "pred_color": null,
+      "pred_shape": null,
+      "correct": false
+    },
+    {
+      "trial_id": "scene_description_000003",
+      "prompt": "In this image there is a red square, a red triangle, a red cross, and a",
+      "target_color": "red",
+      "target_shape": "circle",
+      "prediction": "The user wants me to identify the fourth shape in the image.\n\n1.  **Analyze the image:**\n",
+      "pred_color": null,
+      "pred_shape": null,
+      "correct": false
+    },
+    {
+      "trial_id": "scene_description_000004",
+      "prompt": "In this image there is a red cross, a red triangle, a red circle, and a",
+      "target_color": "red",
+      "target_shape": "square",
+      "prediction": "The user wants me to identify the missing shape in the list based on the provided image.\n\n1.  **An",
+      "pred_color": null,
+      "pred_shape": null,
+      "correct": false
+    },
+    {
+      "trial_id": "scene_description_000005",
+      "prompt": "In this image there is a red cross, a red triangle, a red circle, and a",
+      "target_color": "red",
+      "target_shape": "square",
+      "prediction": "The user wants me to identify the missing shape in the list based on the provided image.\n\n1.  **An",
+      "pred_color": null,
+      "pred_shape": null,
+      "correct": false
+    },
+    {
+      "trial_id": "scene_description_000006",
+      "prompt": "In this image there is a red cross, a red circle, a red triangle, and a",
+      "target_color": "red",
+      "target_shape": "square",
+      "prediction": "The user wants me to identify the fourth shape in the image.\n\n1.  **Analyze the image:**\n",
+      "pred_color": null,
+      "pred_shape": null,
+      "correct": false
+    },
+    {
+      "trial_id": "scene_description_000007",
+      "prompt": "In this image there is a red circle, a red cross, a red triangle, and a",
+      "target_color": "red",
+      "target_shape": "square",
+      "prediction": "The user wants me to identify the fourth shape in the image.\n\n1.  **Analyze the image:**\n",
+      "pred_color": null,
+      "pred_shape": null,
+      "correct": false
+    },
+    {
+      "trial_id": "scene_description_000008",
+      "prompt": "In this image there is a red cross, a red circle, a red square, and a",
+      "target_color": "red",
+      "target_shape": "triangle",
+      "prediction": "The user wants me to identify the missing shape in the list based on the provided image.\n\n1.  **An",
+      "pred_color": null,
+      "pred_shape": null,
+      "correct": false
+    },
+    {
+      "trial_id": "scene_description_000009",
+      "prompt": "In this image there is a red circle, a red square, a red cross, and a",
+      "target_color": "red",
+      "target_shape": "triangle",
+      "prediction": "The user wants me to identify the fourth shape in the image.\n1.  **Analyze the image:** I",
+      "pred_color": null,
+      "pred_shape": null,
+      "correct": false
+    },
+    {
+      "trial_id": "scene_description_000010",
+      "prompt": "In this image there is a red square, a red cross, a red circle, and a",
+      "target_color": "red",
+      "target_shape": "triangle",
+      "prediction": "The user wants me to identify the fourth shape in the image.\n1.  **Analyze the image:** I",
+      "pred_color": null,
+      "pred_shape": null,
+      "correct": false
+    },
+    {
+      "trial_id": "scene_description_000011",
+      "prompt": "In this image there is a red circle, a red cross, a red square, and a",
+      "target_color": "red",
+      "target_shape": "triangle",
+      "prediction": "The user wants me to identify the fourth shape in the image.\n\n1.  **Analyze the image:**\n",
+      "pred_color": null,
+      "pred_shape": null,
+      "correct": false
+    },
+    {
+      "trial_id": "scene_description_000012",
+      "prompt": "In this image there is a red circle, a red square, a red triangle, and a",
+      "target_color": "red",
+      "target_shape": "cross",
+      "prediction": "The user wants me to identify the fourth shape in the image.\n1.  **Analyze the image:** I",
+      "pred_color": null,
+      "pred_shape": null,
+      "correct": false
+    },
+    {
+      "trial_id": "scene_description_000013",
+      "prompt": "In this image there is a red circle, a red square, a red triangle, and a",
+      "target_color": "red",
+      "target_shape": "cross",
+      "prediction": "The user wants me to identify the fourth shape in the image.\n\n1.  **Analyze the image:**\n",
+      "pred_color": null,
+      "pred_shape": null,
+      "correct": false
+    },
+    {
+      "trial_id": "scene_description_000014",
+      "prompt": "In this image there is a red triangle, a red circle, a red square, and a",
+      "target_color": "red",
+      "target_shape": "cross",
+      "prediction": "The user wants me to identify the fourth shape in the image.\n1.  **Analyze the image:** I",
+      "pred_color": null,
+      "pred_shape": null,
+      "correct": false
+    },
+    {
+      "trial_id": "scene_description_000015",
+      "prompt": "In this image there is a red square, a red circle, a red triangle, and a",
+      "target_color": "red",
+      "target_shape": "cross",
+      "prediction": "The user wants me to identify the fourth shape in the image.\n\n1.  **Analyze the image:**\n",
+      "pred_color": null,
+      "pred_shape": null,
+      "correct": false
+    }
+  ]
+}

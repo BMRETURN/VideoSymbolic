@@ -1,0 +1,54 @@
+{
+  "num_task_samples": 350,
+  "num_cma_groups": 100,
+  "manifest_path": "/home/storage/wenbinxing/VideoSymbolic/code/videosm/understanding/outputs/videosm_understanding_large_4exp_20260421_010151/data_controlled/controlled_manifest.jsonl",
+  "cma_manifest_path": "/home/storage/wenbinxing/VideoSymbolic/code/videosm/understanding/outputs/videosm_understanding_large_4exp_20260421_010151/data_controlled/controlled_cma_manifest.jsonl",
+  "left_right_by_task": {
+    "spatial_tracking": {
+      "left": 50,
+      "right": 50,
+      "total": 100
+    },
+    "attribute_tracking": {
+      "left": 50,
+      "right": 50,
+      "total": 100
+    },
+    "temporal_order": {
+      "left": 50,
+      "right": 50,
+      "total": 100
+    },
+    "interaction_id": {
+      "left": 25,
+      "right": 25,
+      "total": 50
+    }
+  },
+  "motion_template_distribution": {
+    "pause_then_move": 17,
+    "linear_v": 17,
+    "arc": 23,
+    "linear_h": 16,
+    "diagonal": 17,
+    "zigzag": 10
+  },
+  "motion_template_by_scenario": {
+    "object": {
+      "pause_then_move": 11,
+      "linear_v": 9,
+      "arc": 11,
+      "linear_h": 7,
+      "diagonal": 8,
+      "zigzag": 4
+    },
+    "person": {
+      "diagonal": 9,
+      "arc": 12,
+      "zigzag": 6,
+      "linear_h": 9,
+      "pause_then_move": 6,
+      "linear_v": 8
+    }
+  }
+}

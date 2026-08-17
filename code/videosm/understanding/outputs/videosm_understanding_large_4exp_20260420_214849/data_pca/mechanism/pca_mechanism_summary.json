@@ -1,0 +1,24 @@
+{
+  "num_groups": 300,
+  "num_samples": 600,
+  "manifest_path": "/home/storage/wenbinxing/VideoSymbolic/code/videosm/understanding/outputs/videosm_understanding_large_4exp_20260420_214849/data_pca/mechanism/pca_mechanism_manifest.jsonl",
+  "groups_path": "/home/storage/wenbinxing/VideoSymbolic/code/videosm/understanding/outputs/videosm_understanding_large_4exp_20260420_214849/data_pca/mechanism/pca_mechanism_groups.jsonl",
+  "label_distribution": {
+    "temporal": {
+      "0": 300,
+      "1": 300
+    },
+    "spatial": {
+      "1": 300,
+      "0": 300
+    },
+    "feature": {
+      "red_circle": 100,
+      "blue_square": 100,
+      "green_circle": 100,
+      "purple_square": 100,
+      "orange_circle": 100,
+      "yellow_square": 100
+    }
+  }
+}

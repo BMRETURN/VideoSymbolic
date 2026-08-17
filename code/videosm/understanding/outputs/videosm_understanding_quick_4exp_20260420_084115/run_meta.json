@@ -1,0 +1,133 @@
+{
+  "timestamp": 1776688875,
+  "cuda_visible_devices": "5",
+  "config_path": "/home/storage/wenbinxing/VideoSymbolic/code/videosm/understanding/configs/quick_4exp_qwen25_qwen3.yaml",
+  "config": {
+    "runtime": {
+      "experiment_name": "videosm_understanding_quick_4exp",
+      "output_dir": "/home/storage/wenbinxing/VideoSymbolic/code/videosm/understanding/outputs",
+      "cuda_visible_devices": "5"
+    },
+    "pipeline": {
+      "run_controlled_eval": true,
+      "run_rsa": true,
+      "run_cma": true,
+      "run_intervention": true,
+      "run_real_eval": false,
+      "run_pca": true,
+      "build_report": true
+    },
+    "model": {
+      "checkpoints_root": "/home/storage/wenbinxing/checkpoints",
+      "models": [
+        "qwen2_5_vl",
+        "qwen3_vl"
+      ],
+      "dtype": "bfloat16"
+    },
+    "video": {
+      "fps": 1.0
+    },
+    "data": {
+      "controlled": {
+        "seed": 42,
+        "width": 224,
+        "height": 224,
+        "fps": 6,
+        "num_frames": 12,
+        "num_groups_object": 6,
+        "num_groups_person": 6,
+        "camera_modes": [
+          "static",
+          "pan",
+          "jitter"
+        ],
+        "colors": [
+          "red",
+          "blue",
+          "green",
+          "purple",
+          "orange"
+        ]
+      },
+      "real": {
+        "data_root": "/home/storage/wenbinxing/Mybenchmark/video_real",
+        "seed": 42,
+        "focus_type_ids": [
+          4,
+          7,
+          8,
+          1,
+          6
+        ],
+        "max_per_split": 24
+      },
+      "pca": {
+        "mechanism": {
+          "seed": 42,
+          "width": 224,
+          "height": 224,
+          "fps": 6,
+          "num_frames": 12,
+          "num_groups": 40,
+          "camera_modes": [
+            "static",
+            "pan",
+            "jitter"
+          ],
+          "colors": [
+            "red",
+            "blue",
+            "green",
+            "purple",
+            "orange",
+            "yellow"
+          ]
+        },
+        "relative_absolute": {
+          "seed": 42,
+          "width": 392,
+          "height": 392,
+          "fps": 4,
+          "num_frames": 8,
+          "trials_per_condition": 18
+        }
+      }
+    },
+    "evaluation": {
+      "max_new_tokens": 32,
+      "max_controlled_samples": 24,
+      "max_real_samples": 0
+    },
+    "rsa": {
+      "max_samples": 24
+    },
+    "cma": {
+      "max_samples": 6,
+      "max_layers": 4,
+      "max_heads": 4,
+      "head_stride": 1,
+      "top_k": 32
+    },
+    "intervention": {
+      "head_source_condition": "temporal_id_selection",
+      "top_k": 4,
+      "alpha": 2.0,
+      "prototype_samples": 12,
+      "max_samples": 12
+    },
+    "pca": {
+      "max_mechanism_samples": 80,
+      "max_relative_samples": 200
+    }
+  },
+  "pipeline_flags": {
+    "run_controlled_eval": true,
+    "run_rsa": true,
+    "run_cma": true,
+    "run_intervention": true,
+    "run_real_eval": false,
+    "run_pca": true,
+    "build_report": true
+  }
+}

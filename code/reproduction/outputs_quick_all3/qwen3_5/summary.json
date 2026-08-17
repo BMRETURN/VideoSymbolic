@@ -1,0 +1,42 @@
+{
+  "model": "qwen3_5",
+  "checkpoint": "/home/storage/wenbinxing/checkpoints/Qwen3.5-4B",
+  "cuda_visible_devices": "2",
+  "num_layers": 8,
+  "total_text_layers": 32,
+  "num_heads": 16,
+  "head_dim": 256,
+  "scene_description_accuracy": 0.0,
+  "scene_description_trials": 16,
+  "rsa_trials": 16,
+  "cma_conditions": {
+    "id_retrieval": {
+      "evaluated_layers": 8,
+      "evaluated_heads_per_layer": 8,
+      "top_head": {
+        "layer": 1,
+        "head": 6,
+        "score": 0.051513671875
+      }
+    },
+    "id_selection": {
+      "evaluated_layers": 8,
+      "evaluated_heads_per_layer": 8,
+      "top_head": {
+        "layer": 1,
+        "head": 0,
+        "score": 0.05029296875
+      }
+    },
+    "feature_retrieval": {
+      "evaluated_layers": 8,
+      "evaluated_heads_per_layer": 8,
+      "top_head": {
+        "layer": 3,
+        "head": 5,
+        "score": 0.0587158203125
+      }
+    }
+  },
+  "id_selection_intervention_accuracy": 0.6666666666666666
+}

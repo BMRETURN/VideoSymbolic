@@ -1,0 +1,166 @@
+{
+  "accuracy": 0.4375,
+  "num_trials": 16,
+  "rows": [
+    {
+      "trial_id": "scene_description_000000",
+      "prompt": "In this image there is a red cross, a red square, a red triangle, and a",
+      "target_color": "red",
+      "target_shape": "circle",
+      "prediction": "Based on the image provided, the four red shapes are:\n\n- A red circle (top left)\n- A red cross",
+      "pred_color": "red",
+      "pred_shape": "circle",
+      "correct": true
+    },
+    {
+      "trial_id": "scene_description_000001",
+      "prompt": "In this image there is a red square, a red triangle, a red cross, and a",
+      "target_color": "red",
+      "target_shape": "circle",
+      "prediction": "Based on the image provided, the four red shapes are:\n\n- A red square (top left)\n- A red triangle",
+      "pred_color": "red",
+      "pred_shape": "square",
+      "correct": false
+    },
+    {
+      "trial_id": "scene_description_000002",
+      "prompt": "In this image there is a red triangle, a red square, a red cross, and a",
+      "target_color": "red",
+      "target_shape": "circle",
+      "prediction": "Based on the image provided, the four red shapes are:\n\n- A red triangle (top left)\n- A red square",
+      "pred_color": "red",
+      "pred_shape": "square",
+      "correct": false
+    },
+    {
+      "trial_id": "scene_description_000003",
+      "prompt": "In this image there is a red square, a red triangle, a red cross, and a",
+      "target_color": "red",
+      "target_shape": "circle",
+      "prediction": "red circle.",
+      "pred_color": "red",
+      "pred_shape": "circle",
+      "correct": true
+    },
+    {
+      "trial_id": "scene_description_000004",
+      "prompt": "In this image there is a red cross, a red triangle, a red circle, and a",
+      "target_color": "red",
+      "target_shape": "square",
+      "prediction": "red square.",
+      "pred_color": "red",
+      "pred_shape": "square",
+      "correct": true
+    },
+    {
+      "trial_id": "scene_description_000005",
+      "prompt": "In this image there is a red cross, a red triangle, a red circle, and a",
+      "target_color": "red",
+      "target_shape": "square",
+      "prediction": "Based on the image provided, the four red shapes are:\n\n- A red cross (located in the top-left)\n-",
+      "pred_color": "red",
+      "pred_shape": "cross",
+      "correct": false
+    },
+    {
+      "trial_id": "scene_description_000006",
+      "prompt": "In this image there is a red cross, a red circle, a red triangle, and a",
+      "target_color": "red",
+      "target_shape": "square",
+      "prediction": "red square.\n\nThe image contains four red shapes on a dark background:  \n- A red cross (plus sign) in",
+      "pred_color": "red",
+      "pred_shape": "square",
+      "correct": true
+    },
+    {
+      "trial_id": "scene_description_000007",
+      "prompt": "In this image there is a red circle, a red cross, a red triangle, and a",
+      "target_color": "red",
+      "target_shape": "square",
+      "prediction": "red square.",
+      "pred_color": "red",
+      "pred_shape": "square",
+      "correct": true
+    },
+    {
+      "trial_id": "scene_description_000008",
+      "prompt": "In this image there is a red cross, a red circle, a red square, and a",
+      "target_color": "red",
+      "target_shape": "triangle",
+      "prediction": "Based on the image provided, the four red shapes are:\n\n- A red triangle (top left)\n- A red cross",
+      "pred_color": "red",
+      "pred_shape": "triangle",
+      "correct": true
+    },
+    {
+      "trial_id": "scene_description_000009",
+      "prompt": "In this image there is a red circle, a red square, a red cross, and a",
+      "target_color": "red",
+      "target_shape": "triangle",
+      "prediction": "red triangle.",
+      "pred_color": "red",
+      "pred_shape": "triangle",
+      "correct": true
+    },
+    {
+      "trial_id": "scene_description_000010",
+      "prompt": "In this image there is a red square, a red cross, a red circle, and a",
+      "target_color": "red",
+      "target_shape": "triangle",
+      "prediction": "Based on the image provided, there are four red shapes arranged on a dark background:\n\n- A red square (top left",
+      "pred_color": "red",
+      "pred_shape": "square",
+      "correct": false
+    },
+    {
+      "trial_id": "scene_description_000011",
+      "prompt": "In this image there is a red circle, a red cross, a red square, and a",
+      "target_color": "red",
+      "target_shape": "triangle",
+      "prediction": "red triangle.\n\nThe image contains four distinct red shapes on a dark background:  \n- A **red circle** (top",
+      "pred_color": "red",
+      "pred_shape": "circle",
+      "correct": false
+    },
+    {
+      "trial_id": "scene_description_000012",
+      "prompt": "In this image there is a red circle, a red square, a red triangle, and a",
+      "target_color": "red",
+      "target_shape": "cross",
+      "prediction": "red plus sign.",
+      "pred_color": "red",
+      "pred_shape": null,
+      "correct": false
+    },
+    {
+      "trial_id": "scene_description_000013",
+      "prompt": "In this image there is a red circle, a red square, a red triangle, and a",
+      "target_color": "red",
+      "target_shape": "cross",
+      "prediction": "red plus sign.",
+      "pred_color": "red",
+      "pred_shape": null,
+      "correct": false
+    },
+    {
+      "trial_id": "scene_description_000014",
+      "prompt": "In this image there is a red triangle, a red circle, a red square, and a",
+      "target_color": "red",
+      "target_shape": "cross",
+      "prediction": "Based on the image provided, there are four red shapes on a dark background:\n\n- A red triangle (top left)\n",
+      "pred_color": "red",
+      "pred_shape": "triangle",
+      "correct": false
+    },
+    {
+      "trial_id": "scene_description_000015",
+      "prompt": "In this image there is a red square, a red circle, a red triangle, and a",
+      "target_color": "red",
+      "target_shape": "cross",
+      "prediction": "red plus sign.\n\nThe image contains four red shapes arranged in a 2x2 grid on a dark background:\n\n-",
+      "pred_color": "red",
+      "pred_shape": null,
+      "correct": false
+    }
+  ]
+}

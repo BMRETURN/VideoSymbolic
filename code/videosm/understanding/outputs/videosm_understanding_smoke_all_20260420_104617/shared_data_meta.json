@@ -1,0 +1,76 @@
+{
+  "controlled_summary": {
+    "num_task_samples": 14,
+    "num_cma_groups": 4,
+    "manifest_path": "/home/storage/wenbinxing/VideoSymbolic/code/videosm/understanding/outputs/videosm_understanding_smoke_all_20260420_104617/data_controlled/controlled_manifest.jsonl",
+    "cma_manifest_path": "/home/storage/wenbinxing/VideoSymbolic/code/videosm/understanding/outputs/videosm_understanding_smoke_all_20260420_104617/data_controlled/controlled_cma_manifest.jsonl",
+    "left_right_by_task": {
+      "spatial_tracking": {
+        "left": 2,
+        "right": 2,
+        "total": 4
+      },
+      "attribute_tracking": {
+        "left": 2,
+        "right": 2,
+        "total": 4
+      },
+      "temporal_order": {
+        "left": 2,
+        "right": 2,
+        "total": 4
+      },
+      "interaction_id": {
+        "left": 1,
+        "right": 1,
+        "total": 2
+      }
+    },
+    "motion_template_distribution": {
+      "diagonal": 1,
+      "pause_then_move": 1,
+      "linear_h": 1,
+      "zigzag": 1
+    },
+    "motion_template_by_scenario": {
+      "object": {
+        "diagonal": 1,
+        "pause_then_move": 1
+      },
+      "person": {
+        "linear_h": 1,
+        "zigzag": 1
+      }
+    }
+  },
+  "real_summary": {},
+  "pca_mechanism_summary": {
+    "num_groups": 6,
+    "num_samples": 12,
+    "manifest_path": "/home/storage/wenbinxing/VideoSymbolic/code/videosm/understanding/outputs/videosm_understanding_smoke_all_20260420_104617/data_pca/mechanism/pca_mechanism_manifest.jsonl",
+    "groups_path": "/home/storage/wenbinxing/VideoSymbolic/code/videosm/understanding/outputs/videosm_understanding_smoke_all_20260420_104617/data_pca/mechanism/pca_mechanism_groups.jsonl",
+    "label_distribution": {
+      "temporal": {
+        "0": 6,
+        "1": 6
+      },
+      "spatial": {
+        "1": 6,
+        "0": 6
+      },
+      "feature": {
+        "red_circle": 2,
+        "blue_square": 2,
+        "green_circle": 2,
+        "purple_square": 2,
+        "orange_circle": 2,
+        "yellow_square": 2
+      }
+    }
+  },
+  "pca_relative_summary": {
+    "status": "skipped",
+    "reason": "pipeline.run_pca_relative_absolute=false",
+    "manifest_path": ""
+  }
+}

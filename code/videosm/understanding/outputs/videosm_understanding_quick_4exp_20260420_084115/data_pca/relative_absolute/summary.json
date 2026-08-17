@@ -1,0 +1,39 @@
+{
+  "num_scenes": 72,
+  "num_samples": 288,
+  "manifest_path": "/home/storage/wenbinxing/VideoSymbolic/code/videosm/understanding/outputs/videosm_understanding_quick_4exp_20260420_084115/data_pca/relative_absolute/pca_relative_absolute_manifest.jsonl",
+  "scenes_path": "/home/storage/wenbinxing/VideoSymbolic/code/videosm/understanding/outputs/videosm_understanding_quick_4exp_20260420_084115/data_pca/relative_absolute/pca_relative_absolute_scenes.jsonl",
+  "label_distribution": {
+    "relative_position": {
+      "br": 72,
+      "tl": 72,
+      "tr": 72,
+      "bl": 72
+    },
+    "absolute_position": {
+      "4": 72,
+      "0": 18,
+      "1": 36,
+      "3": 36,
+      "2": 18,
+      "5": 36,
+      "6": 18,
+      "7": 36,
+      "8": 18
+    },
+    "feature_label": {
+      "orange_square": 49,
+      "blue_square": 46,
+      "red_circle": 49,
+      "yellow_circle": 50,
+      "green_triangle": 51,
+      "purple_cross": 43
+    },
+    "relative_condition_central_only": {
+      "cond_tl": 18,
+      "cond_tr": 18,
+      "cond_bl": 18,
+      "cond_br": 18
+    }
+  }
+}

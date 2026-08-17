@@ -1,0 +1,128 @@
+{
+  "qwen2_vl": {
+    "model": "qwen2_vl",
+    "checkpoint": "/home/storage/wenbinxing/checkpoints/Qwen2-VL-7B-Instruct",
+    "cuda_visible_devices": "2",
+    "num_layers": 28,
+    "total_text_layers": 28,
+    "num_heads": 28,
+    "head_dim": 128,
+    "scene_description_accuracy": 0.5625,
+    "scene_description_trials": 16,
+    "rsa_trials": 16,
+    "cma_conditions": {
+      "id_retrieval": {
+        "evaluated_layers": 10,
+        "evaluated_heads_per_layer": 8,
+        "top_head": {
+          "layer": 0,
+          "head": 2,
+          "score": 0.0078125
+        }
+      },
+      "id_selection": {
+        "evaluated_layers": 10,
+        "evaluated_heads_per_layer": 8,
+        "top_head": {
+          "layer": 4,
+          "head": 1,
+          "score": 0.078125
+        }
+      },
+      "feature_retrieval": {
+        "evaluated_layers": 10,
+        "evaluated_heads_per_layer": 8,
+        "top_head": {
+          "layer": 5,
+          "head": 1,
+          "score": 0.025390625
+        }
+      }
+    },
+    "id_selection_intervention_accuracy": 0.0
+  },
+  "qwen3_vl": {
+    "model": "qwen3_vl",
+    "checkpoint": "/home/storage/wenbinxing/checkpoints/Qwen3-VL-4B-Instruct",
+    "cuda_visible_devices": "2",
+    "num_layers": 36,
+    "total_text_layers": 36,
+    "num_heads": 32,
+    "head_dim": 128,
+    "scene_description_accuracy": 0.4375,
+    "scene_description_trials": 16,
+    "rsa_trials": 16,
+    "cma_conditions": {
+      "id_retrieval": {
+        "evaluated_layers": 10,
+        "evaluated_heads_per_layer": 8,
+        "top_head": {
+          "layer": 4,
+          "head": 7,
+          "score": 0.109375
+        }
+      },
+      "id_selection": {
+        "evaluated_layers": 10,
+        "evaluated_heads_per_layer": 8,
+        "top_head": {
+          "layer": 5,
+          "head": 3,
+          "score": 0.09375
+        }
+      },
+      "feature_retrieval": {
+        "evaluated_layers": 10,
+        "evaluated_heads_per_layer": 8,
+        "top_head": {
+          "layer": 9,
+          "head": 6,
+          "score": 0.1015625
+        }
+      }
+    },
+    "id_selection_intervention_accuracy": 0.0
+  },
+  "qwen3_5": {
+    "model": "qwen3_5",
+    "checkpoint": "/home/storage/wenbinxing/checkpoints/Qwen3.5-4B",
+    "cuda_visible_devices": "2",
+    "num_layers": 8,
+    "total_text_layers": 32,
+    "num_heads": 16,
+    "head_dim": 256,
+    "scene_description_accuracy": 0.0,
+    "scene_description_trials": 16,
+    "rsa_trials": 16,
+    "cma_conditions": {
+      "id_retrieval": {
+        "evaluated_layers": 8,
+        "evaluated_heads_per_layer": 8,
+        "top_head": {
+          "layer": 1,
+          "head": 6,
+          "score": 0.051513671875
+        }
+      },
+      "id_selection": {
+        "evaluated_layers": 8,
+        "evaluated_heads_per_layer": 8,
+        "top_head": {
+          "layer": 1,
+          "head": 0,
+          "score": 0.05029296875
+        }
+      },
+      "feature_retrieval": {
+        "evaluated_layers": 8,
+        "evaluated_heads_per_layer": 8,
+        "top_head": {
+          "layer": 3,
+          "head": 5,
+          "score": 0.0587158203125
+        }
+      }
+    },
+    "id_selection_intervention_accuracy": 0.6666666666666666
+  }
+}

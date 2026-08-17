@@ -1,0 +1,41 @@
+{
+  "model": "qwen2_vl",
+  "checkpoint": "/home/storage/wenbinxing/checkpoints/Qwen2-VL-7B-Instruct",
+  "cuda_visible_devices": "2",
+  "num_layers": 28,
+  "num_heads": 28,
+  "head_dim": 128,
+  "scene_description_accuracy": 0.5625,
+  "scene_description_trials": 16,
+  "rsa_trials": 16,
+  "cma_conditions": {
+    "id_retrieval": {
+      "evaluated_layers": 10,
+      "evaluated_heads_per_layer": 8,
+      "top_head": {
+        "layer": 0,
+        "head": 7,
+        "score": 0.0390625
+      }
+    },
+    "id_selection": {
+      "evaluated_layers": 10,
+      "evaluated_heads_per_layer": 8,
+      "top_head": {
+        "layer": 5,
+        "head": 4,
+        "score": 0.046875
+      }
+    },
+    "feature_retrieval": {
+      "evaluated_layers": 10,
+      "evaluated_heads_per_layer": 8,
+      "top_head": {
+        "layer": 2,
+        "head": 3,
+        "score": 0.044921875
+      }
+    }
+  },
+  "id_selection_intervention_accuracy": 0.0
+}

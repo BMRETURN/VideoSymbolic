@@ -1,0 +1,7 @@
+{
+  "flip_accuracy": 0.25,
+  "num_valid_samples": 12,
+  "head_source_condition": "temporal_id_selection",
+  "top_k": 4,
+  "alpha": 2.0
+}

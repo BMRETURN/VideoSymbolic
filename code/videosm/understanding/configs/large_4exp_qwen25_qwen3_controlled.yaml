@@ -1,0 +1,88 @@
+runtime:
+  experiment_name: "videosm_understanding_large_4exp"
+  output_dir: "/home/storage/wenbinxing/VideoSymbolic/code/videosm/understanding/outputs"
+  cuda_visible_devices: "5"
+  split_by_model: true
+  resume: true
+
+pipeline:
+  run_controlled_eval: true
+  run_rsa: true
+  run_cma: true
+  run_intervention: true
+  run_real_eval: false
+  run_pca: true
+  run_pca_relative_absolute: false
+  build_report: true
+
+model:
+  checkpoints_root: "/home/storage/wenbinxing/checkpoints"
+  models: ["qwen2_5_vl", "qwen3_vl"]
+  dtype: "bfloat16"
+
+video:
+  fps: 1.0
+
+data:
+  controlled:
+    seed: 42
+    width: 224
+    height: 224
+    fps: 6
+    num_frames: 12
+    num_groups_object: 50
+    num_groups_person: 50
+    camera_modes: ["static", "pan", "jitter"]
+    colors: ["red", "blue", "green", "purple", "orange"]
+    motion_templates: ["linear_h", "linear_v", "diagonal", "arc", "zigzag", "pause_then_move"]
+    motion_template_weights: [1, 1, 1, 1, 1, 1]
+    balance_mode: "per_task_strict_50_50"
+  real:
+    data_root: "/home/storage/wenbinxing/Mybenchmark/video_real"
+    seed: 42
+    focus_type_ids: [4, 7, 8, 1, 6]
+    max_per_split: 80
+  pca:
+    mechanism:
+      seed: 42
+      width: 224
+      height: 224
+      fps: 6
+      num_frames: 12
+      num_groups: 100
+      camera_modes: ["static", "pan", "jitter"]
+      colors: ["red", "blue", "green", "purple", "orange", "yellow"]
+    relative_absolute:
+      seed: 42
+      width: 392
+      height: 392
+      fps: 4
+      num_frames: 8
+      trials_per_condition: 18
+
+evaluation:
+  max_new_tokens: 32
+  max_controlled_samples: -1
+  max_real_samples: -1
+
+rsa:
+  max_samples: -1
+
+cma:
+  max_samples: -1
+  max_layers: -1
+  max_heads: -1
+  head_stride: 1
+  top_k: 64
+  checkpoint_every_groups: 10
+
+intervention:
+  head_source_condition: "temporal_id_selection"
+  top_k: 8
+  alpha: 2.0
+  prototype_samples: -1
+  max_samples: -1
+
+pca:
+  max_mechanism_samples: -1
+  max_relative_samples: -1

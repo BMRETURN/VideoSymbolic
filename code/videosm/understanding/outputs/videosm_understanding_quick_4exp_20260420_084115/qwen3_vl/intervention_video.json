@@ -1,0 +1,127 @@
+{
+  "num_valid_samples": 12,
+  "num_success": 6,
+  "flip_accuracy": 0.5,
+  "rows": [
+    {
+      "group_id": "object_0000",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "object_0001",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "object_0002",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "object_0003",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "object_0004",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "object_0005",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "person_0006",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "person_0007",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "person_0008",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "person_0009",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "person_0010",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "person_0011",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    }
+  ]
+}

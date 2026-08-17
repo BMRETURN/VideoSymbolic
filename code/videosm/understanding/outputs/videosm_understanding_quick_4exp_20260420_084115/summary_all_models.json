@@ -1,0 +1,470 @@
+{
+  "qwen2_5_vl": {
+    "model": "qwen2_5_vl",
+    "checkpoint": "/home/storage/wenbinxing/checkpoints/Qwen2.5-VL-7B-Instruct",
+    "status": "ok",
+    "controlled_eval": {
+      "accuracy": 0.6666666666666666,
+      "correct": 16,
+      "total": 24,
+      "by_task_type": {
+        "spatial_tracking": {
+          "accuracy": 0.625,
+          "correct": 5,
+          "total": 8
+        },
+        "attribute_tracking": {
+          "accuracy": 0.875,
+          "correct": 7,
+          "total": 8
+        },
+        "temporal_order": {
+          "accuracy": 0.42857142857142855,
+          "correct": 3,
+          "total": 7
+        },
+        "interaction_id": {
+          "accuracy": 1.0,
+          "correct": 1,
+          "total": 1
+        }
+      },
+      "by_scenario_type": {
+        "object": {
+          "accuracy": 0.6666666666666666,
+          "correct": 12,
+          "total": 18
+        },
+        "person": {
+          "accuracy": 0.6666666666666666,
+          "correct": 4,
+          "total": 6
+        }
+      },
+      "by_camera_motion": {
+        "static": {
+          "accuracy": 0.6,
+          "correct": 6,
+          "total": 10
+        },
+        "pan": {
+          "accuracy": 0.75,
+          "correct": 6,
+          "total": 8
+        },
+        "jitter": {
+          "accuracy": 0.6666666666666666,
+          "correct": 4,
+          "total": 6
+        }
+      },
+      "by_occlusion": {
+        "occlusion": {
+          "accuracy": 0.6,
+          "correct": 6,
+          "total": 10
+        },
+        "no_occlusion": {
+          "accuracy": 0.7142857142857143,
+          "correct": 10,
+          "total": 14
+        }
+      }
+    },
+    "rsa": {
+      "num_valid_samples": 24,
+      "best_layers": {
+        "mention_temporal": {
+          "layer": 3,
+          "value": 0.9996988131204858
+        },
+        "mention_spatial": {
+          "layer": 0,
+          "value": 0.0
+        },
+        "mention_attribute": {
+          "layer": 27,
+          "value": 0.21176095029768097
+        },
+        "last_temporal": {
+          "layer": 20,
+          "value": 0.23703784167851252
+        },
+        "last_spatial": {
+          "layer": 0,
+          "value": 0.0
+        },
+        "last_attribute": {
+          "layer": 0,
+          "value": 0.0031666130163082876
+        }
+      }
+    },
+    "rsa_video": {
+      "num_valid_samples": 24,
+      "best_layers": {
+        "mention_temporal": {
+          "layer": 3,
+          "value": 0.9996988131204858
+        },
+        "mention_spatial": {
+          "layer": 0,
+          "value": 0.0
+        },
+        "mention_attribute": {
+          "layer": 27,
+          "value": 0.21176095029768097
+        },
+        "last_temporal": {
+          "layer": 20,
+          "value": 0.23703784167851252
+        },
+        "last_spatial": {
+          "layer": 0,
+          "value": 0.0
+        },
+        "last_attribute": {
+          "layer": 0,
+          "value": 0.0031666130163082876
+        }
+      }
+    },
+    "cma": {
+      "temporal_id_retrieval": {
+        "num_failures": 0,
+        "top_head": {
+          "layer": 1,
+          "head": 1,
+          "score": 0.020833333333333332
+        }
+      },
+      "temporal_id_selection": {
+        "num_failures": 0,
+        "top_head": {
+          "layer": 2,
+          "head": 2,
+          "score": 0.03125
+        }
+      },
+      "feature_retrieval": {
+        "num_failures": 0,
+        "top_head": {
+          "layer": 3,
+          "head": 1,
+          "score": 0.046875
+        }
+      }
+    },
+    "intervention": {
+      "flip_accuracy": 0.25,
+      "num_valid_samples": 12
+    },
+    "real_eval": {
+      "status": "skipped",
+      "reason": "pipeline.run_real_eval=false"
+    },
+    "pca": {
+      "status": "ok",
+      "token_strategy": "last_token",
+      "num_layers_scanned": 28,
+      "layer_scores_csv": "pca/pca_layer_scores.csv",
+      "mechanism": {
+        "representative_layers": {
+          "temporal": 18,
+          "spatial": 18,
+          "feature": 14
+        },
+        "representative_scores": {
+          "temporal": 0.7008190155029297,
+          "spatial": 0.18841619789600372,
+          "feature": 0.4727032780647278
+        },
+        "figures": {
+          "layer_scores": "pca/figure1b_layer_scores.png",
+          "scatter_panel": "pca/figure1b_scatter_panel.png",
+          "scatter_temporal": "pca/figure1b_scatter_temporal.png",
+          "scatter_spatial": "pca/figure1b_scatter_spatial.png",
+          "scatter_feature": "pca/figure1b_scatter_feature.png"
+        }
+      },
+      "relative_absolute": {
+        "all_objects": {
+          "representative_layers": {
+            "relative": 1,
+            "absolute": 18,
+            "feature": 26
+          },
+          "representative_scores": {
+            "relative": -0.021302590146660805,
+            "absolute": 0.11462534219026566,
+            "feature": -0.07473091781139374
+          },
+          "figures": {
+            "layer_scores": "pca/figure26_all_layer_scores.png",
+            "scatter_panel": "pca/figure26_all_scatter_panel.png",
+            "scatter_relative": "pca/figure26_all_scatter_relative.png",
+            "scatter_absolute": "pca/figure26_all_scatter_absolute.png",
+            "scatter_feature": "pca/figure26_all_scatter_feature.png"
+          }
+        },
+        "central_object": {
+          "representative_layers": {
+            "relative": 19,
+            "absolute": null,
+            "feature": 26
+          },
+          "representative_scores": {
+            "relative": 0.25160086154937744,
+            "absolute": null,
+            "feature": -0.1641092151403427
+          },
+          "figures": {
+            "layer_scores": "pca/figure26_central_layer_scores.png",
+            "scatter_panel": "pca/figure26_central_scatter_panel.png",
+            "scatter_relative": "pca/figure26_central_scatter_relative.png",
+            "scatter_feature": "pca/figure26_central_scatter_feature.png"
+          }
+        }
+      }
+    },
+    "cuda_visible_devices": "5",
+    "num_layers": 28,
+    "total_text_layers": 28,
+    "num_heads": 28,
+    "head_dim": 128
+  },
+  "qwen3_vl": {
+    "model": "qwen3_vl",
+    "checkpoint": "/home/storage/wenbinxing/checkpoints/Qwen3-VL-4B-Instruct",
+    "status": "ok",
+    "controlled_eval": {
+      "accuracy": 0.6666666666666666,
+      "correct": 16,
+      "total": 24,
+      "by_task_type": {
+        "spatial_tracking": {
+          "accuracy": 0.5,
+          "correct": 4,
+          "total": 8
+        },
+        "attribute_tracking": {
+          "accuracy": 1.0,
+          "correct": 8,
+          "total": 8
+        },
+        "temporal_order": {
+          "accuracy": 0.42857142857142855,
+          "correct": 3,
+          "total": 7
+        },
+        "interaction_id": {
+          "accuracy": 1.0,
+          "correct": 1,
+          "total": 1
+        }
+      },
+      "by_scenario_type": {
+        "object": {
+          "accuracy": 0.6666666666666666,
+          "correct": 12,
+          "total": 18
+        },
+        "person": {
+          "accuracy": 0.6666666666666666,
+          "correct": 4,
+          "total": 6
+        }
+      },
+      "by_camera_motion": {
+        "static": {
+          "accuracy": 0.6,
+          "correct": 6,
+          "total": 10
+        },
+        "pan": {
+          "accuracy": 0.75,
+          "correct": 6,
+          "total": 8
+        },
+        "jitter": {
+          "accuracy": 0.6666666666666666,
+          "correct": 4,
+          "total": 6
+        }
+      },
+      "by_occlusion": {
+        "occlusion": {
+          "accuracy": 0.6,
+          "correct": 6,
+          "total": 10
+        },
+        "no_occlusion": {
+          "accuracy": 0.7142857142857143,
+          "correct": 10,
+          "total": 14
+        }
+      }
+    },
+    "rsa": {
+      "num_valid_samples": 24,
+      "best_layers": {
+        "mention_temporal": {
+          "layer": 0,
+          "value": 0.9999005303441929
+        },
+        "mention_spatial": {
+          "layer": 0,
+          "value": 0.0
+        },
+        "mention_attribute": {
+          "layer": 2,
+          "value": 0.2088757841482564
+        },
+        "last_temporal": {
+          "layer": 21,
+          "value": 0.1454677825955438
+        },
+        "last_spatial": {
+          "layer": 0,
+          "value": 0.0
+        },
+        "last_attribute": {
+          "layer": 32,
+          "value": 0.02221917038653131
+        }
+      }
+    },
+    "rsa_video": {
+      "num_valid_samples": 24,
+      "best_layers": {
+        "mention_temporal": {
+          "layer": 0,
+          "value": 0.9999005303441929
+        },
+        "mention_spatial": {
+          "layer": 0,
+          "value": 0.0
+        },
+        "mention_attribute": {
+          "layer": 2,
+          "value": 0.2088757841482564
+        },
+        "last_temporal": {
+          "layer": 21,
+          "value": 0.1454677825955438
+        },
+        "last_spatial": {
+          "layer": 0,
+          "value": 0.0
+        },
+        "last_attribute": {
+          "layer": 32,
+          "value": 0.02221917038653131
+        }
+      }
+    },
+    "cma": {
+      "temporal_id_retrieval": {
+        "num_failures": 0,
+        "top_head": {
+          "layer": 0,
+          "head": 0,
+          "score": 0.041666666666666664
+        }
+      },
+      "temporal_id_selection": {
+        "num_failures": 0,
+        "top_head": {
+          "layer": 0,
+          "head": 0,
+          "score": 0.041666666666666664
+        }
+      },
+      "feature_retrieval": {
+        "num_failures": 0,
+        "top_head": {
+          "layer": 2,
+          "head": 1,
+          "score": 0.041666666666666664
+        }
+      }
+    },
+    "intervention": {
+      "flip_accuracy": 0.5,
+      "num_valid_samples": 12
+    },
+    "real_eval": {
+      "status": "skipped",
+      "reason": "pipeline.run_real_eval=false"
+    },
+    "pca": {
+      "status": "ok",
+      "token_strategy": "last_token",
+      "num_layers_scanned": 36,
+      "layer_scores_csv": "pca/pca_layer_scores.csv",
+      "mechanism": {
+        "representative_layers": {
+          "temporal": 24,
+          "spatial": 18,
+          "feature": 16
+        },
+        "representative_scores": {
+          "temporal": 0.7185581922531128,
+          "spatial": 0.21196012198925018,
+          "feature": 0.4801715910434723
+        },
+        "figures": {
+          "layer_scores": "pca/figure1b_layer_scores.png",
+          "scatter_panel": "pca/figure1b_scatter_panel.png",
+          "scatter_temporal": "pca/figure1b_scatter_temporal.png",
+          "scatter_spatial": "pca/figure1b_scatter_spatial.png",
+          "scatter_feature": "pca/figure1b_scatter_feature.png"
+        }
+      },
+      "relative_absolute": {
+        "all_objects": {
+          "representative_layers": {
+            "relative": 2,
+            "absolute": 19,
+            "feature": 21
+          },
+          "representative_scores": {
+            "relative": -0.020486054942011833,
+            "absolute": 0.06165330857038498,
+            "feature": -0.07559411227703094
+          },
+          "figures": {
+            "layer_scores": "pca/figure26_all_layer_scores.png",
+            "scatter_panel": "pca/figure26_all_scatter_panel.png",
+            "scatter_relative": "pca/figure26_all_scatter_relative.png",
+            "scatter_absolute": "pca/figure26_all_scatter_absolute.png",
+            "scatter_feature": "pca/figure26_all_scatter_feature.png"
+          }
+        },
+        "central_object": {
+          "representative_layers": {
+            "relative": 23,
+            "absolute": null,
+            "feature": 0
+          },
+          "representative_scores": {
+            "relative": 0.35428881645202637,
+            "absolute": null,
+            "feature": -0.11354467272758484
+          },
+          "figures": {
+            "layer_scores": "pca/figure26_central_layer_scores.png",
+            "scatter_panel": "pca/figure26_central_scatter_panel.png",
+            "scatter_relative": "pca/figure26_central_scatter_relative.png",
+            "scatter_feature": "pca/figure26_central_scatter_feature.png"
+          }
+        }
+      }
+    },
+    "cuda_visible_devices": "5",
+    "num_layers": 36,
+    "total_text_layers": 36,
+    "num_heads": 32,
+    "head_dim": 128
+  }
+}

@@ -1,0 +1,52 @@
+runtime:
+  experiment_name: "videosm_understanding_mvp"
+  output_dir: "/home/storage/wenbinxing/VideoSymbolic/code/videosm/understanding/outputs"
+  cuda_visible_devices: "2"
+
+model:
+  checkpoints_root: "/home/storage/wenbinxing/checkpoints"
+  models: ["qwen2_vl", "qwen3_vl", "qwen3_5"]
+  dtype: "bfloat16"
+
+video:
+  fps: 1.0
+
+data:
+  controlled:
+    seed: 42
+    width: 224
+    height: 224
+    fps: 6
+    num_frames: 14
+    num_groups_object: 24
+    num_groups_person: 24
+    camera_modes: ["static", "pan", "jitter"]
+    colors: ["red", "blue", "green", "purple", "orange"]
+  real:
+    data_root: "/home/storage/wenbinxing/Mybenchmark/video_real"
+    seed: 42
+    focus_type_ids: [4, 7, 8, 1, 6]
+    max_per_split: 80
+
+evaluation:
+  max_new_tokens: 40
+  max_controlled_samples: 120
+  max_real_samples: 240
+
+rsa:
+  max_samples: 80
+
+cma:
+  max_samples: 12
+  max_layers: 8
+  max_heads: 8
+  head_stride: 1
+  top_k: 80
+
+intervention:
+  head_source_condition: "temporal_id_selection"
+  top_k: 12
+  alpha: 2.0
+  prototype_samples: 36
+  max_samples: 36
+

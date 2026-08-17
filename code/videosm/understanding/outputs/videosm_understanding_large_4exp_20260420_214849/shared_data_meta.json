@@ -1,0 +1,86 @@
+{
+  "controlled_summary": {
+    "num_task_samples": 3500,
+    "num_cma_groups": 1000,
+    "manifest_path": "/home/storage/wenbinxing/VideoSymbolic/code/videosm/understanding/outputs/videosm_understanding_large_4exp_20260420_214849/data_controlled/controlled_manifest.jsonl",
+    "cma_manifest_path": "/home/storage/wenbinxing/VideoSymbolic/code/videosm/understanding/outputs/videosm_understanding_large_4exp_20260420_214849/data_controlled/controlled_cma_manifest.jsonl",
+    "left_right_by_task": {
+      "spatial_tracking": {
+        "left": 500,
+        "right": 500,
+        "total": 1000
+      },
+      "attribute_tracking": {
+        "left": 500,
+        "right": 500,
+        "total": 1000
+      },
+      "temporal_order": {
+        "left": 500,
+        "right": 500,
+        "total": 1000
+      },
+      "interaction_id": {
+        "left": 250,
+        "right": 250,
+        "total": 500
+      }
+    },
+    "motion_template_distribution": {
+      "pause_then_move": 174,
+      "linear_v": 147,
+      "linear_h": 176,
+      "diagonal": 166,
+      "arc": 161,
+      "zigzag": 176
+    },
+    "motion_template_by_scenario": {
+      "object": {
+        "pause_then_move": 83,
+        "linear_v": 73,
+        "linear_h": 84,
+        "diagonal": 81,
+        "arc": 92,
+        "zigzag": 87
+      },
+      "person": {
+        "linear_h": 92,
+        "pause_then_move": 91,
+        "linear_v": 74,
+        "arc": 69,
+        "zigzag": 89,
+        "diagonal": 85
+      }
+    }
+  },
+  "real_summary": {},
+  "pca_mechanism_summary": {
+    "num_groups": 300,
+    "num_samples": 600,
+    "manifest_path": "/home/storage/wenbinxing/VideoSymbolic/code/videosm/understanding/outputs/videosm_understanding_large_4exp_20260420_214849/data_pca/mechanism/pca_mechanism_manifest.jsonl",
+    "groups_path": "/home/storage/wenbinxing/VideoSymbolic/code/videosm/understanding/outputs/videosm_understanding_large_4exp_20260420_214849/data_pca/mechanism/pca_mechanism_groups.jsonl",
+    "label_distribution": {
+      "temporal": {
+        "0": 300,
+        "1": 300
+      },
+      "spatial": {
+        "1": 300,
+        "0": 300
+      },
+      "feature": {
+        "red_circle": 100,
+        "blue_square": 100,
+        "green_circle": 100,
+        "purple_square": 100,
+        "orange_circle": 100,
+        "yellow_square": 100
+      }
+    }
+  },
+  "pca_relative_summary": {
+    "status": "skipped",
+    "reason": "pipeline.run_pca_relative_absolute=false",
+    "manifest_path": ""
+  }
+}

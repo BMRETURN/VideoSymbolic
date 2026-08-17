@@ -1,0 +1,1007 @@
+{
+  "num_valid_samples": 100,
+  "num_success": 68,
+  "flip_accuracy": 0.68,
+  "rows": [
+    {
+      "group_id": "object_0000",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "object_0001",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "object_0002",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "object_0003",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "object_0004",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "object_0005",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "object_0006",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "object_0007",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "object_0008",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "object_0009",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "object_0010",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "object_0011",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "object_0012",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "object_0013",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "object_0014",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "object_0015",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "object_0016",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "object_0017",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "object_0018",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "object_0019",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "object_0020",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "object_0021",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "object_0022",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "object_0023",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "object_0024",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "object_0025",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "object_0026",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "object_0027",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": false
+    },
+    {
+      "group_id": "object_0028",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": false
+    },
+    {
+      "group_id": "object_0029",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "object_0030",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": false
+    },
+    {
+      "group_id": "object_0031",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "object_0032",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": false
+    },
+    {
+      "group_id": "object_0033",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "object_0034",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "object_0035",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "object_0036",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "object_0037",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": false
+    },
+    {
+      "group_id": "object_0038",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "object_0039",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "object_0040",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "object_0041",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "object_0042",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "object_0043",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": false
+    },
+    {
+      "group_id": "object_0044",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": false
+    },
+    {
+      "group_id": "object_0045",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "object_0046",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "object_0047",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "object_0048",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "object_0049",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0050",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "person_0051",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0052",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0053",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "person_0054",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0055",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "person_0056",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "person_0057",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0058",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "person_0059",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0060",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0061",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": false
+    },
+    {
+      "group_id": "person_0062",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0063",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0064",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "person_0065",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0066",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "person_0067",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "person_0068",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "person_0069",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0070",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "person_0071",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "person_0072",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0073",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "person_0074",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0075",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "person_0076",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0077",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "person_0078",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0079",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "person_0080",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0081",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "person_0082",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0083",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0084",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "person_0085",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0086",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": false
+    },
+    {
+      "group_id": "person_0087",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0088",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "person_0089",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0090",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "person_0091",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "person_0092",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0093",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "person_0094",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "person_0095",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0096",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    },
+    {
+      "group_id": "person_0097",
+      "base_label": "left",
+      "flip_label": "right",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": true
+    },
+    {
+      "group_id": "person_0098",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "right",
+      "baseline_parsed": "right",
+      "patched_text": "right",
+      "patched_parsed": "right",
+      "success": false
+    },
+    {
+      "group_id": "person_0099",
+      "base_label": "right",
+      "flip_label": "left",
+      "baseline_text": "left",
+      "baseline_parsed": "left",
+      "patched_text": "left",
+      "patched_parsed": "left",
+      "success": true
+    }
+  ]
+}

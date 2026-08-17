@@ -1,0 +1,27 @@
+{
+  "timestamp": 1773825069,
+  "cuda_visible_devices": "2",
+  "args": {
+    "models": [
+      "qwen3_5"
+    ],
+    "checkpoints_root": "/home/storage/wenbinxing/checkpoints",
+    "output_dir": "/home/storage/wenbinxing/VideoSymbolic/code/reproduction/outputs_quick",
+    "seed": 42,
+    "dtype": "bfloat16",
+    "quick": true,
+    "full_scale": false,
+    "max_new_tokens": 24,
+    "scene_k": 100,
+    "max_scene_trials": 160,
+    "rsa_trials": 80,
+    "cma_samples": 50,
+    "cma_max_layers": 10,
+    "cma_max_heads": 8,
+    "cma_head_stride": 1,
+    "intervention_top_k": 10,
+    "intervention_alpha": 2.0,
+    "intervention_source_trials": 80,
+    "intervention_target_trials": 80
+  }
+}

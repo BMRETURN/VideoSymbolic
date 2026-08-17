@@ -1,0 +1,68 @@
+{
+  "accuracy": 0.8,
+  "correct": 2800,
+  "total": 3500,
+  "by_task_type": {
+    "spatial_tracking": {
+      "accuracy": 0.613,
+      "correct": 613,
+      "total": 1000
+    },
+    "attribute_tracking": {
+      "accuracy": 0.949,
+      "correct": 949,
+      "total": 1000
+    },
+    "temporal_order": {
+      "accuracy": 0.963,
+      "correct": 963,
+      "total": 1000
+    },
+    "interaction_id": {
+      "accuracy": 0.55,
+      "correct": 275,
+      "total": 500
+    }
+  },
+  "by_scenario_type": {
+    "object": {
+      "accuracy": 0.8406666666666667,
+      "correct": 1261,
+      "total": 1500
+    },
+    "person": {
+      "accuracy": 0.7695,
+      "correct": 1539,
+      "total": 2000
+    }
+  },
+  "by_camera_motion": {
+    "static": {
+      "accuracy": 0.8280581693755347,
+      "correct": 968,
+      "total": 1169
+    },
+    "pan": {
+      "accuracy": 0.7904191616766467,
+      "correct": 924,
+      "total": 1169
+    },
+    "jitter": {
+      "accuracy": 0.7814113597246127,
+      "correct": 908,
+      "total": 1162
+    }
+  },
+  "by_occlusion": {
+    "occlusion": {
+      "accuracy": 0.8280581693755347,
+      "correct": 968,
+      "total": 1169
+    },
+    "no_occlusion": {
+      "accuracy": 0.7859287859287859,
+      "correct": 1832,
+      "total": 2331
+    }
+  }
+}

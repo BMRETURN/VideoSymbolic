@@ -1,0 +1,6 @@
+{
+  "num_task_samples": 42,
+  "num_cma_groups": 12,
+  "manifest_path": "/home/storage/wenbinxing/VideoSymbolic/code/videosm/understanding/outputs/videosm_understanding_quick_4exp_20260420_084115/data_controlled/controlled_manifest.jsonl",
+  "cma_manifest_path": "/home/storage/wenbinxing/VideoSymbolic/code/videosm/understanding/outputs/videosm_understanding_quick_4exp_20260420_084115/data_controlled/controlled_cma_manifest.jsonl"
+}
