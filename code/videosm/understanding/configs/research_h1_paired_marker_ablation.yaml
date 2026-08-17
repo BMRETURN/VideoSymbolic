@@ -1,0 +1,55 @@
+runtime:
+  experiment_name: "research_h1_paired_marker_ablation"
+  output_dir: "/home/lthpc/student/xwb/VideoSymbolic/code/videosm/understanding/outputs"
+  cuda_visible_devices: "7"
+  resume: true
+
+research:
+  title: "H1.4 - Paired persistent-marker ablation"
+  hypothesis: "Removing the target marker before the answer phase causes a temporal identity-maintenance gap."
+  prediction: "On the exact H1.2 trajectories and labels, persistent-marker accuracy should exceed transient-marker accuracy by at least 20 points for 7B."
+  classification: "confirmatory-control"
+  protocol: "Regenerate seed 20260819 with the same trajectories, colors, labels, fps, static camera, no occlusion, and linear motion as H1.2, changing only the marker from four initial frames to all frames and using the truthful matched prompt. Compare predictions by sample_id with the saved transient run."
+  interpretation_note: "Report paired discordant counts and exact McNemar p; the prompt wording also changes truthfully with marker persistence and is a documented limitation."
+
+reporting:
+  summary_dir: "/home/lthpc/student/xwb/VideoSymbolic/Summary"
+
+pipeline:
+  run_controlled_eval: true
+  run_rsa: false
+  run_cma: false
+  run_intervention: false
+  run_real_eval: false
+  run_pca: false
+  build_report: false
+
+model:
+  checkpoints_root: "/home/lthpc/student/xwb/Checkpoints"
+  models: ["qwen3_vl_2b_instruct", "qwen2_5_vl"]
+  dtype: "bfloat16"
+
+video:
+  fps: 4.0
+
+data:
+  controlled:
+    generator: "temporal_binding_v2"
+    seed: 20260819
+    width: 224
+    height: 224
+    fps: 4
+    num_frames: 16
+    num_groups: 16
+    marker_mode: "persistent"
+    color_reveal_frame: 10
+    occlusion_mode: "none"
+    camera_modes: ["static"]
+    colors: ["red", "blue", "green", "purple", "orange", "yellow"]
+    motion_templates: ["linear_h"]
+    motion_template_weights: [1]
+
+evaluation:
+  max_new_tokens: 64
+  max_controlled_samples: -1
+
