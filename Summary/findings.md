@@ -24,6 +24,9 @@
 - persistent-marker ceiling 中 7B 达到 29/32（attribute 16/16），2B 为 22/32。视觉 cue 与任务本身可被识别，marker 消失后的身份维持成为主要候选瓶颈。
 - 同 seed 配对中，persistent marker 对两个模型都带来 +7/32，且 persistent-only=7、transient-only=0（exact p=0.0156）。
 - 配对提升全部来自 attribute binding：2B 1→8/16、7B 9→16/16；spatial correctness 完全不变。这支持 identity-to-feature retrieval 与 spatial selection 的功能分离。
+- prompt-matched replication 确认 7B attribute 从 8/16 提升到 15/16（persistent-only=7、transient-only=0、p=0.0156）；提示词差异不是该效应的解释。
+- 同一 replication 中 2B 从 8/16 降到 4/16，说明持续身份指针的有效利用可能存在容量/训练门槛，而非普遍的视觉显著性收益。
+- 两模型在 prompt-matched 两臂的 spatial 都恒定输出 `right` 并保持 8/16，进一步支持 feature binding 与 spatial selection 分离。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -33,6 +36,7 @@
 - 模型规模、Thinking 后训练和架构族提供三个自然干预轴，可检验绑定电路是否具有普遍性。
 - 初步结果提示规模可能不仅提高准确率，还使 retrieval-selection-feature 的层次组织变得清晰；但这种“机制相变”必须通过相同模型族、多个 seed 和全头对照验证。
 - 持续可见的身份指针选择性恢复属性而非位置，提示 feature retrieval 依赖显式/持续身份索引，而 left-right 失败可能位于独立的空间选择或语言映射阶段。
+- 当前最佳论文骨架是：7B 可使用视觉身份指针完成特征绑定，但指针缺乏时间持久性；2B 尚未稳定形成 pointer-use；空间选择失败属于另一机制。
 - WWW 适配要求真实 Web 多媒体内容场景；合成视频用于机制识别，TOC-Bench/NarrativeTrack 等真实数据用于外部效度。
 
 ## Lessons and Constraints
@@ -58,7 +62,8 @@
 - 模型是否理解“black ring marks target”这一视觉约定？永久标记上限实验将把 cue recognition 与 temporal memory 分离。
 - 同 seed 下移除末帧 marker 会造成多大的配对准确率下降，下降是否在 2B/7B 上具有尺度规律？
 - 使用完全相同中性 prompt 后，persistent marker 的 +7 attribute effect 是否仍复现？
+- persistent 与 transient 条件的 feature-retrieval CMA/干预差异是否能定位身份指针的写入、维持和读取阶段？
 
 ## Optimization Trajectory
 
-H1 已得到首个统计显著候选：持续身份指针选择性修复 attribute binding（两个模型 exact p=0.0156），却不改变 spatial selection。下一步做 prompt-matched replication。
+H1.5 已确认 7B 持续身份指针对 attribute binding 的显著作用（p=0.0156），2B 不复现，spatial 完全不受影响。下一步进入因果电路定位与跨 seed/模型验证。

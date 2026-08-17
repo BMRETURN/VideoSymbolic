@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 6
+  total_runs: 8
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -113,11 +113,22 @@ experiments:
       spatial_delta: 0
       outcome: "paired-feature-binding-gap-supported"
       interpretation: "Persistent identity cue restores feature retrieval but not spatial selection; prompt-matched replication is required."
+    - run_id: "research_h1_promptmatch_transient_20260818_001155"
+      hypothesis: H1.5a
+      outcome: "paired-arm-complete"
+    - run_id: "research_h1_promptmatch_persistent_20260818_001155"
+      hypothesis: H1.5b
+      outcome: "7b-feature-binding-effect-replicated"
+      qwen25_7b_attribute: "8/16 transient -> 15/16 persistent"
+      qwen25_7b_discordant: "persistent_only=7, transient_only=0, exact_p=0.015625"
+      qwen3_2b_attribute: "8/16 transient -> 4/16 persistent"
+      spatial: "all arms 8/16 with constant-right predictions"
+      interpretation: "Persistent identity pointer selectively enables feature binding at 7B; 2B does not reliably exploit it."
 
 outer_loop:
-  cycle: 2
+  cycle: 3
   last_direction: deepen
-  last_reflection: "同 seed 配对显示 marker 持续存在只修复 attribute binding，不改变 spatial selection；以相同中性 prompt 复验该机制分离。"
+  last_reflection: "相同中性 prompt 下 7B attribute marker effect 复现且显著，2B 不复现，spatial 完全不变；主线转为尺度依赖的视觉身份指针与时间持久性电路。"
 
 workspace:
   findings: "Summary/findings.md"

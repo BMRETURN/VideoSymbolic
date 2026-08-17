@@ -21,3 +21,5 @@
 | 15 | 2026-08-18 | outer-loop | ceiling 建立。核心瓶颈与 marker 消失后的身份维持一致；由于 transient/persistent seed 不同，预注册同 seed 配对 ablation 后再量化 temporal memory gap。 |
 | 16 | 2026-08-18 | inner-loop | H1.4 同 seed 配对：2B 9→16/32，7B 19→26/32；两者 persistent-only=7、transient-only=0，exact p=0.0156。 |
 | 17 | 2026-08-18 | outer-loop | 效应全部来自 attribute：2B 1→8/16，7B 9→16/16；spatial 逐样本完全不变。候选结论为 temporal identity→feature binding 与 spatial answer selection 分离。因 prompt 文案不同，下一步做完全相同 prompt 复验。 |
+| 18 | 2026-08-18 | inner-loop | H1.5 prompt-matched replication：7B attribute 8→15/16，persistent-only=7、transient-only=0、p=0.0156；2B attribute 8→4/16，p=0.125。 |
+| 19 | 2026-08-18 | outer-loop | 7B 的持续身份指针效应在相同 prompt 下复现；2B 不具备稳定 pointer-use。两模型 spatial 均恒定 right。主线深化为 capacity-gated identity pointer use 与 temporal persistence，下一步做 persistent/transient 因果电路对比。 |
