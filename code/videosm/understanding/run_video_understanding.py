@@ -591,9 +591,23 @@ def run_single_model(
         # Real-data evaluation
         if pipeline["run_real_eval"]:
             max_real = _limit(eval_cfg.get("max_real_samples", 80), default=80)
-            real_rows: list[dict[str, Any]] = []
-            real_failures: list[dict[str, Any]] = []
+            real_prediction_path = model_out / "real_predictions.jsonl"
+            real_failure_path = model_out / "real_failures.json"
+            real_rows = load_jsonl(real_prediction_path) if resume else []
+            completed_real_ids = {str(x.get("sample_id", "")) for x in real_rows}
+            if resume and real_failure_path.exists():
+                failure_obj = load_json(real_failure_path)
+                if isinstance(failure_obj, list):
+                    real_failures = failure_obj
+                else:
+                    real_failures = failure_obj.get("rows", [])
+            else:
+                real_failures = []
+                write_jsonl(real_prediction_path, [])
             for row in _take_rows(real_samples, max_real):
+                sample_id = str(row.get("sample_id", ""))
+                if sample_id in completed_real_ids:
+                    continue
                 try:
                     pred = runner.generate(
                         video_path=row["video_path"],
@@ -601,20 +615,33 @@ def run_single_model(
                         fps=fps,
                         max_new_tokens=int(eval_cfg.get("max_new_tokens", 32)),
                     )
-                    parsed = parse_answer_by_space(pred, row.get("answer_space", []))
-                    real_rows.append({**row, "prediction": pred, "parsed_answer": parsed})
-                except Exception as exc:
-                    real_failures.append(
-                        {
-                            "sample_id": row.get("sample_id", ""),
-                            "error": f"{type(exc).__name__}: {exc}",
-                        }
+                    parsed = parse_answer_by_space(
+                        pred,
+                        row.get("answer_space", []),
+                        require_completed_thinking=runner.spec.thinking,
                     )
-            write_jsonl(model_out / "real_predictions.jsonl", real_rows)
-            write_json(model_out / "real_failures.json", real_failures)
+                    result_row = {**row, "prediction": pred, "parsed_answer": parsed}
+                    real_rows.append(result_row)
+                    append_jsonl(real_prediction_path, result_row)
+                    real_failures = [x for x in real_failures if str(x.get("sample_id", "")) != sample_id]
+                    write_json(real_failure_path, real_failures)
+                except Exception as exc:
+                    failure = {"sample_id": sample_id, "error": f"{type(exc).__name__}: {exc}"}
+                    real_failures = [x for x in real_failures if str(x.get("sample_id", "")) != sample_id]
+                    real_failures.append(failure)
+                    write_json(real_failure_path, real_failures)
             real_eval = evaluate_real_predictions(real_rows)
+            real_eval["num_requested"] = len(_take_rows(real_samples, max_real))
+            real_eval["num_failures"] = len(real_failures)
+            real_eval["parse_rate_over_requested"] = (
+                sum(bool(x.get("parsed_answer")) for x in real_rows) / real_eval["num_requested"]
+                if real_eval["num_requested"]
+                else 0.0
+            )
             write_json(model_out / "real_eval.json", real_eval)
             summary["real_eval"] = real_eval
+            if real_failures:
+                summary["status"] = "partial"
         else:
             summary["real_eval"] = {"status": "skipped", "reason": "pipeline.run_real_eval=false"}
 
