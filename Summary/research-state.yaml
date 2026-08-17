@@ -35,7 +35,7 @@ literature:
 hypotheses:
   - id: H0
     statement: "本地 Qwen3-VL 2B Instruct/Thinking 能稳定运行，但 Thinking 不一定改善短答案实体绑定。"
-    status: active
+    status: inconclusive
     priority: high
   - id: H1
     statement: "VideoLM 使用稀疏且阶段化的时间实体绑定电路，身份检索先于身份选择和属性提取。"
@@ -64,8 +64,15 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 0
-  trajectory: []
+  total_runs: 1
+  trajectory:
+    - run_id: "research_h0_behavioral_smoke_20260817_234407"
+      hypothesis: H0
+      outcome: "runtime-supported-evaluation-invalid"
+      raw_instruct_accuracy: 0.4762
+      raw_thinking_accuracy: 0.6190
+      strict_thinking_parseable: "5/42"
+      interpretation: "Thinking comparison invalid due truncation, reasoning-text parsing, label imbalance, and attribute leakage."
 
 outer_loop:
   cycle: 0
@@ -79,4 +86,3 @@ workspace:
   experiments_dir: "Summary/experiments/"
   raw_outputs_dir: "code/videosm/understanding/outputs/"
   checkpoints_dir: "/home/lthpc/student/xwb/Checkpoints"
-

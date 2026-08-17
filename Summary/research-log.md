@@ -8,4 +8,6 @@
 | 2 | 2026-08-17 | literature | 确认一般时间信息流已被 Causality Matters (AAAI 2026) 和 Map the Flow (ICLR 2026) 系统研究；将主问题收缩为跨帧实体-属性绑定的因果电路。 |
 | 3 | 2026-08-17 | audit | 发现原 controlled attribute prompt 直接提供目标颜色，存在标签泄漏；旧 attribute RSA/CMA 只能作为工程结果，不能作为论文证据。 |
 | 4 | 2026-08-17 | protocol | 预注册 H0 行为与运行栈 smoke；H1 机制实验在去泄漏任务和负对照完成前禁止执行。 |
-
+| 5 | 2026-08-17 | inner-loop | H0 完成。Instruct raw 20/42，Thinking raw 26/42；两模型均无推理异常，但 Thinking 慢约 24 倍。 |
+| 6 | 2026-08-17 | audit | H0 raw Thinking 分数无效：仅 6/42 输出闭合 `</think>`，旧 parser 从未完成推理中抽取答案；全部 temporal 标签均为 no，attribute 又有提示泄漏。严格解析仅 5 个可判定最终答案。H0 能力比较记为 inconclusive。 |
+| 7 | 2026-08-17 | protocol | 实现 temporal-binding-v2：开头目标标记随后消失、后期颜色显露、反事实仅改变目标标记或颜色，并采用 lossless 编码与逐帧不变量测试。 |

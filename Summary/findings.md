@@ -12,7 +12,9 @@
 
 ## Key Results
 
-- 尚无经过新协议验证的正式结果。
+- H0 支持本地 Qwen3-VL-2B Instruct/Thinking 的运行稳定性，但不支持二者能力排序。
+- H0 的 raw Thinking 61.9% 是无效估计：仅 6/42 reasoning 闭合，严格解析只有 5/42 可判定最终答案。
+- legacy temporal-order 的 12 个标签全部为 `no`，证明原数据的总准确率不能用于机制研究。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -26,6 +28,9 @@
 
 - 不得将原始 attribute prompt 的结果作为视觉属性绑定证据。
 - Thinking checkpoint 的 chat template 会在答案前生成 `<think>`，直接比较 prompt 最后一位置的答案 logit 不公平；需要定位 reasoning 后的答案位置或将 Thinking 仅用于行为分析。
+- Thinking 输出必须要求出现 `</think>`，并且只能在闭合标签后的 final-answer 区域解析；否则推理草稿中的候选词会形成伪准确率。
+- legacy temporal-order 生成器没有保证标签平衡；任何新任务都必须在生成后自动断言分布。
+- 反事实视频必须使用 lossless 编码并做解码后逐帧相等性测试，否则压缩残差会污染 activation patching。
 - 32B BF16 权重约 63GB，必须多卡加载；逐头全扫描成本很高，应先在 2B/7B 上发现候选，再在 32B 上做分层验证。
 - 因果头必须跨 seed、跨样本保持稳定，并胜过随机/底部头，否则只能称为探索性相关。
 
@@ -39,5 +44,4 @@
 
 ## Optimization Trajectory
 
-尚未开始正式 run。H0 为工程/行为 smoke，H1 才是首个机制确认实验。
-
+H0 已完成并暴露四个评测缺陷：提示泄漏、Thinking 截断解析、标签失衡和长实验无逐样本 checkpoint。H1 才是首个机制确认实验。
