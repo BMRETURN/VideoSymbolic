@@ -729,27 +729,38 @@ def _write_research_summary(
         "",
         "## Results",
         "",
-        "| Model | Status | Controlled accuracy | Valid controlled | Intervention flip |",
-        "|---|---:|---:|---:|---:|",
+        "| Model | Status | Controlled accuracy | Real accuracy | Real completed | Real failures | Intervention flip |",
+        "|---|---:|---:|---:|---:|---:|---:|",
     ]
+    real_failure_counts: dict[str, int] = {}
     for model_key in model_keys:
         item = all_summary.get(model_key, {})
         controlled = item.get("controlled_eval", {})
+        real_eval = item.get("real_eval", {})
         intervention = item.get("intervention", {})
+        failure_obj = load_json(out_root / model_key / "real_failures.json")
+        if isinstance(failure_obj, list):
+            real_failure_count = len(failure_obj)
+        else:
+            real_failure_count = len(failure_obj.get("rows", []))
+        real_failure_counts[model_key] = real_failure_count
         lines.append(
-            "| {model} | {status} | {acc} | {valid} | {flip} |".format(
+            "| {model} | {status} | {ctrl_acc} | {real_acc} | {real_total} | {real_failures} | {flip} |".format(
                 model=model_key,
                 status=item.get("status", "missing"),
-                acc=controlled.get("accuracy", "n/a"),
-                valid=controlled.get(
-                    "num_valid",
-                    controlled.get("num_samples", controlled.get("total", "n/a")),
-                ),
+                ctrl_acc=controlled.get("accuracy", "n/a"),
+                real_acc=real_eval.get("accuracy", "n/a"),
+                real_total=real_eval.get("total", "n/a"),
+                real_failures=real_failure_count,
                 flip=intervention.get("flip_accuracy", "n/a"),
             )
         )
 
-    failed = [k for k, v in all_summary.items() if v.get("status") != "ok"]
+    failed = [
+        k
+        for k, v in all_summary.items()
+        if v.get("status") != "ok" or real_failure_counts.get(k, 0) > 0
+    ]
     lines.extend(
         [
             "",
