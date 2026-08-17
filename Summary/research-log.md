@@ -23,3 +23,6 @@
 | 17 | 2026-08-18 | outer-loop | 效应全部来自 attribute：2B 1→8/16，7B 9→16/16；spatial 逐样本完全不变。候选结论为 temporal identity→feature binding 与 spatial answer selection 分离。因 prompt 文案不同，下一步做完全相同 prompt 复验。 |
 | 18 | 2026-08-18 | inner-loop | H1.5 prompt-matched replication：7B attribute 8→15/16，persistent-only=7、transient-only=0、p=0.0156；2B attribute 8→4/16，p=0.125。 |
 | 19 | 2026-08-18 | outer-loop | 7B 的持续身份指针效应在相同 prompt 下复现；2B 不具备稳定 pointer-use。两模型 spatial 均恒定 right。主线深化为 capacity-gated identity pointer use 与 temporal persistence，下一步做 persistent/transient 因果电路对比。 |
+| 20 | 2026-08-18 | protocol | 预注册 H1.6 paired CMA screen：7B、同 seed/轨迹/提示，12 groups，均匀 8 layers x 8 heads；声明本轮只做候选定位。 |
+| 21 | 2026-08-18 | inner-loop | H1.6 完成且零失败。behavior 再次为 attribute 8→15/16、spatial 8→8/16。persistent 的最大机制变化不是广泛 feature gain，而是 selection CMA 均值 -0.00285→0.01115、positive heads 28.1%→68.8%，峰值 L19H23=0.151。 |
+| 22 | 2026-08-18 | outer-loop | feature CMA 仅弱增益，但 persistent 层均值在 L27 达峰；生成“L19 identity selection gate → L27 feature readout”两阶段假设。因 top-head overlap 极低，方向为 DEEPEN：逐样本效应、held-out seed、局部密扫及随机/底部/错配 donor 对照。 |

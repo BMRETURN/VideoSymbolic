@@ -27,6 +27,10 @@
 - prompt-matched replication 确认 7B attribute 从 8/16 提升到 15/16（persistent-only=7、transient-only=0、p=0.0156）；提示词差异不是该效应的解释。
 - 同一 replication 中 2B 从 8/16 降到 4/16，说明持续身份指针的有效利用可能存在容量/训练门槛，而非普遍的视觉显著性收益。
 - 两模型在 prompt-matched 两臂的 spatial 都恒定输出 `right` 并保持 8/16，进一步支持 feature binding 与 spatial selection 分离。
+- H1.6 prompt-matched CMA 再次复现 7B attribute 8/16→15/16，而 spatial 维持 8/16；行为效应与 H1.5 完全一致。
+- persistent 条件的最大 CMA 改变出现在 `temporal_id_selection`：均值 -0.00285→0.01115、正效应头 28.1%→68.8%、top-8 均值 0.0124→0.0469，候选峰为 L19H23=0.1510。
+- `feature_retrieval` 只有较弱整体改变（均值 -0.00155→0.00187），但 persistent 条件的层均值在 L27 达峰。这生成了“中层身份选择门控→晚层特征读取”的两阶段候选机制，而不是预注册的单纯 feature-head 增益。
+- transient/persistent 的 selection 与 feature top-8 头集合 Jaccard 都仅 0.067，提示条件依赖路由或筛查噪声；独立 seed 和随机/错配 donor 对照前不能称为稳定电路。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -66,4 +70,4 @@
 
 ## Optimization Trajectory
 
-H1.5 已确认 7B 持续身份指针对 attribute binding 的显著作用（p=0.0156），2B 不复现，spatial 完全不受影响。下一步进入因果电路定位与跨 seed/模型验证。
+H1.6 将行为效应定位为候选的中层身份选择门控与晚层特征读取，但头排名跨条件不稳定。下一步以 held-out seed、L19/L27 邻域密扫、逐样本效应和随机/底部/错配 donor 对照检验该两阶段机制。

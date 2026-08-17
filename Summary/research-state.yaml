@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 8
+  total_runs: 10
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -124,11 +124,28 @@ experiments:
       qwen3_2b_attribute: "8/16 transient -> 4/16 persistent"
       spatial: "all arms 8/16 with constant-right predictions"
       interpretation: "Persistent identity pointer selectively enables feature binding at 7B; 2B does not reliably exploit it."
+    - run_id: "research_h1_cma_transient_20260818_002134"
+      hypothesis: H1.6a
+      model: "Qwen2.5-VL-7B-Instruct"
+      behavioral_accuracy: 0.5
+      attribute_accuracy: 0.5
+      outcome: "paired-cma-arm-complete"
+    - run_id: "research_h1_cma_persistent_20260818_002146"
+      hypothesis: H1.6b
+      model: "Qwen2.5-VL-7B-Instruct"
+      behavioral_accuracy: 0.71875
+      attribute_accuracy: 0.9375
+      selection_cma_mean: 0.0111491
+      selection_positive_heads: 0.6875
+      selection_peak: "L19H23=0.15104"
+      feature_peak_layer_mean: "L27=0.01172"
+      outcome: "middle-selection-gate-candidate"
+      interpretation: "Persistent pointer produces a large middle-layer selection shift and weaker late feature-readout shift; unstable top heads require held-out controls."
 
 outer_loop:
-  cycle: 3
+  cycle: 4
   last_direction: deepen
-  last_reflection: "相同中性 prompt 下 7B attribute marker effect 复现且显著，2B 不复现，spatial 完全不变；主线转为尺度依赖的视觉身份指针与时间持久性电路。"
+  last_reflection: "H1.6 复现行为效应，并生成 L19 identity-selection gate 到 L27 feature-readout 的两阶段候选；低头集合重合度要求 held-out seed 与严格负对照。"
 
 workspace:
   findings: "Summary/findings.md"
