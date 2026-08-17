@@ -1,0 +1,55 @@
+runtime:
+  experiment_name: "research_h1_marker_ceiling"
+  output_dir: "/home/lthpc/student/xwb/VideoSymbolic/code/videosm/understanding/outputs"
+  cuda_visible_devices: "6"
+  resume: true
+
+research:
+  title: "H1.3 - Persistent-marker visual ceiling"
+  hypothesis: "The models understand the black-ring target cue when it remains visible at answer time."
+  prediction: "With the ring present in every frame, both position and attribute should be directly readable; Qwen2.5-VL-7B should exceed 80% overall and use both spatial labels."
+  classification: "confirmatory-control"
+  protocol: "Keep the black ring on the target for all 16 frames. Use 4 fps inference, static camera, no occlusion, linear motion, and late color reveal. Evaluate Qwen3-VL-2B-Instruct and Qwen2.5-VL-7B-Instruct. This tests cue recognition and task ceiling, not temporal memory."
+  interpretation_note: "A low ceiling invalidates the current ring-based task; redesign the cue before any mechanism claim."
+
+reporting:
+  summary_dir: "/home/lthpc/student/xwb/VideoSymbolic/Summary"
+
+pipeline:
+  run_controlled_eval: true
+  run_rsa: false
+  run_cma: false
+  run_intervention: false
+  run_real_eval: false
+  run_pca: false
+  build_report: false
+
+model:
+  checkpoints_root: "/home/lthpc/student/xwb/Checkpoints"
+  models: ["qwen3_vl_2b_instruct", "qwen2_5_vl"]
+  dtype: "bfloat16"
+
+video:
+  fps: 4.0
+
+data:
+  controlled:
+    generator: "temporal_binding_v2"
+    seed: 20260820
+    width: 224
+    height: 224
+    fps: 4
+    num_frames: 16
+    num_groups: 16
+    marker_mode: "persistent"
+    color_reveal_frame: 10
+    occlusion_mode: "none"
+    camera_modes: ["static"]
+    colors: ["red", "blue", "green", "purple", "orange", "yellow"]
+    motion_templates: ["linear_h"]
+    motion_template_weights: [1]
+
+evaluation:
+  max_new_tokens: 64
+  max_controlled_samples: -1
+

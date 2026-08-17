@@ -119,11 +119,14 @@ def _render(
     return np.stack(frames, axis=0)
 
 
-def _prompts() -> dict[str, str]:
-    prefix = (
-        "At the beginning of the video, the target object is marked by a black ring. "
-        "The ring then disappears. Track that same object through the entire video. "
-    )
+def _prompts(marker_persists: bool) -> dict[str, str]:
+    if marker_persists:
+        prefix = "The target object is marked by a black ring throughout the video. "
+    else:
+        prefix = (
+            "At the beginning of the video, the target object is marked by a black ring. "
+            "The ring then disappears. Track that same object through the entire video. "
+        )
     return {
         "spatial_tracking": prefix + "Where is the target object in the final frame? Answer only left or right.",
         "attribute_tracking": prefix + "What color is the target object in the final frame? Answer with one color word only.",
@@ -141,6 +144,14 @@ def generate_temporal_binding_dataset(output_dir: Path, config: dict[str, Any]) 
     num_frames = int(config.get("num_frames", 16))
     num_groups = int(config.get("num_groups", 16))
     marker_frames = int(config.get("marker_frames", 3))
+    marker_mode = str(config.get("marker_mode", "transient")).strip().lower()
+    if marker_mode == "persistent":
+        marker_frames = num_frames
+        marker_persists = True
+    elif marker_mode == "transient":
+        marker_persists = False
+    else:
+        raise ValueError("marker_mode must be one of: transient, persistent")
     color_reveal_frame = int(config.get("color_reveal_frame", num_frames // 2))
     camera_modes = list(config.get("camera_modes", ["static", "pan", "jitter"]))
     colors = list(config.get("colors", ["red", "blue", "green", "purple", "orange", "yellow"]))
@@ -148,8 +159,10 @@ def generate_temporal_binding_dataset(output_dir: Path, config: dict[str, Any]) 
         raise ValueError("temporal_binding_v2 requires at least two colors")
     if not camera_modes:
         raise ValueError("temporal_binding_v2 requires at least one camera mode")
-    if not 1 <= marker_frames < color_reveal_frame < num_frames:
-        raise ValueError("Require 1 <= marker_frames < color_reveal_frame < num_frames")
+    if not 1 <= color_reveal_frame < num_frames:
+        raise ValueError("Require 1 <= color_reveal_frame < num_frames")
+    if not marker_persists and not 1 <= marker_frames < color_reveal_frame:
+        raise ValueError("Transient marker must disappear before color reveal")
 
     templates, weights = _normalize_motion_templates(
         list(config.get("motion_templates", MOTION_TEMPLATES)),
@@ -167,7 +180,7 @@ def generate_temporal_binding_dataset(output_dir: Path, config: dict[str, Any]) 
         occlusion_schedule = _balanced_binary(num_groups, False, True, rng)
     else:
         raise ValueError("occlusion_mode must be one of: none, balanced, all")
-    prompts = _prompts()
+    prompts = _prompts(marker_persists=marker_persists)
 
     ensure_dir(output_dir)
     videos_dir = output_dir / "controlled_videos"
@@ -317,7 +330,8 @@ def generate_temporal_binding_dataset(output_dir: Path, config: dict[str, Any]) 
             "clean_and_swap_id_share_trajectory_and_camera": True,
             "clean_and_swap_feat_share_trajectory_and_camera": True,
             "lossless_counterfactual_encoding": True,
-            "target_marker_disappears_before_color_reveal": True,
+            "target_marker_disappears_before_color_reveal": not marker_persists,
+            "target_marker_persists": marker_persists,
         },
     }
     (output_dir / "controlled_generation_summary.json").write_text(
