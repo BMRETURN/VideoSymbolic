@@ -13,7 +13,7 @@ MODULE_DIR = HERE.parent
 if str(MODULE_DIR) not in sys.path:
     sys.path.insert(0, str(MODULE_DIR))
 
-from data_binding_controlled import generate_temporal_binding_dataset
+from data_binding_controlled import _prompts, generate_temporal_binding_dataset
 from eval_tasks import parse_answer_by_space
 from probe_cma_video import _index_subset
 
@@ -35,6 +35,9 @@ class TemporalBindingDatasetTest(unittest.TestCase):
     def test_index_subset_spans_the_model(self) -> None:
         self.assertEqual(_index_subset(28, 4, 1), [0, 9, 18, 27])
         self.assertEqual(_index_subset(8, 8, 1), list(range(8)))
+
+    def test_neutral_prompt_is_marker_condition_invariant(self) -> None:
+        self.assertEqual(_prompts(False, "neutral"), _prompts(True, "neutral"))
 
     def test_counterfactual_pixel_invariants_and_balance(self) -> None:
         with tempfile.TemporaryDirectory(prefix="binding_v2_test_") as temp_dir:

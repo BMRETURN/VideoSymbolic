@@ -119,8 +119,13 @@ def _render(
     return np.stack(frames, axis=0)
 
 
-def _prompts(marker_persists: bool) -> dict[str, str]:
-    if marker_persists:
+def _prompts(marker_persists: bool, prompt_style: str) -> dict[str, str]:
+    if prompt_style == "neutral":
+        prefix = (
+            "A black ring indicates which object is the target whenever the ring is visible. "
+            "Identify the target object and use the video evidence to answer. "
+        )
+    elif marker_persists:
         prefix = "The target object is marked by a black ring throughout the video. "
     else:
         prefix = (
@@ -180,7 +185,10 @@ def generate_temporal_binding_dataset(output_dir: Path, config: dict[str, Any]) 
         occlusion_schedule = _balanced_binary(num_groups, False, True, rng)
     else:
         raise ValueError("occlusion_mode must be one of: none, balanced, all")
-    prompts = _prompts(marker_persists=marker_persists)
+    prompt_style = str(config.get("prompt_style", "condition_specific")).strip().lower()
+    if prompt_style not in {"condition_specific", "neutral"}:
+        raise ValueError("prompt_style must be one of: condition_specific, neutral")
+    prompts = _prompts(marker_persists=marker_persists, prompt_style=prompt_style)
 
     ensure_dir(output_dir)
     videos_dir = output_dir / "controlled_videos"

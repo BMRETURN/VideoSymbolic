@@ -1,0 +1,43 @@
+runtime:
+  experiment_name: "research_h1_promptmatch_transient"
+  output_dir: "/home/lthpc/student/xwb/VideoSymbolic/code/videosm/understanding/outputs"
+  cuda_visible_devices: "2"
+  resume: true
+
+research:
+  title: "H1.5a - Prompt-matched transient marker"
+  hypothesis: "Attribute binding degrades when the visual identity pointer disappears, independent of prompt wording."
+  prediction: "This transient arm should underperform the paired persistent arm on attribute tracking."
+  classification: "confirmatory"
+  protocol: "Use the same neutral prompt, seed, trajectories, labels and inference settings as H1.5b. Show the target ring only for the first four frames. Evaluate 2B and 7B behavior only."
+  interpretation_note: "Analyze only after both H1.5 arms finish; pair by sample_id."
+
+reporting:
+  summary_dir: "/home/lthpc/student/xwb/VideoSymbolic/Summary"
+
+pipeline: {run_controlled_eval: true, run_rsa: false, run_cma: false, run_intervention: false, run_real_eval: false, run_pca: false, build_report: false}
+model:
+  checkpoints_root: "/home/lthpc/student/xwb/Checkpoints"
+  models: ["qwen3_vl_2b_instruct", "qwen2_5_vl"]
+  dtype: "bfloat16"
+video: {fps: 4.0}
+data:
+  controlled:
+    generator: "temporal_binding_v2"
+    seed: 20260821
+    width: 224
+    height: 224
+    fps: 4
+    num_frames: 16
+    num_groups: 16
+    marker_mode: "transient"
+    marker_frames: 4
+    prompt_style: "neutral"
+    color_reveal_frame: 10
+    occlusion_mode: "none"
+    camera_modes: ["static"]
+    colors: ["red", "blue", "green", "purple", "orange", "yellow"]
+    motion_templates: ["linear_h"]
+    motion_template_weights: [1]
+evaluation: {max_new_tokens: 64, max_controlled_samples: -1}
+
