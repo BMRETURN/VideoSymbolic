@@ -158,7 +158,15 @@ def generate_temporal_binding_dataset(output_dir: Path, config: dict[str, Any]) 
     template_schedule = _build_template_schedule(num_groups, templates, weights, rng)
     target_ids = _balanced_binary(num_groups, 0, 1, rng)
     target_sides = _balanced_binary(num_groups, "left", "right", rng)
-    occlusion_schedule = _balanced_binary(num_groups, False, True, rng)
+    occlusion_mode = str(config.get("occlusion_mode", "balanced")).strip().lower()
+    if occlusion_mode == "none":
+        occlusion_schedule = [False] * num_groups
+    elif occlusion_mode == "all":
+        occlusion_schedule = [True] * num_groups
+    elif occlusion_mode == "balanced":
+        occlusion_schedule = _balanced_binary(num_groups, False, True, rng)
+    else:
+        raise ValueError("occlusion_mode must be one of: none, balanced, all")
     prompts = _prompts()
 
     ensure_dir(output_dir)

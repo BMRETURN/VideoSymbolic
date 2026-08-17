@@ -1,0 +1,55 @@
+runtime:
+  experiment_name: "research_h1_observability_easy"
+  output_dir: "/home/lthpc/student/xwb/VideoSymbolic/code/videosm/understanding/outputs"
+  cuda_visible_devices: "5"
+  resume: true
+
+research:
+  title: "H1.2 - Easy-condition observability calibration"
+  hypothesis: "The current task is observable to VideoLMs when temporal sampling is dense and nuisance factors are removed."
+  prediction: "With 4 fps inference, static camera, no occlusion, linear motion, and a longer marker, at least Qwen2.5-VL-7B should exceed 70% and use both spatial labels."
+  classification: "exploratory"
+  protocol: "Evaluate Qwen3-VL-2B-Instruct and Qwen2.5-VL-7B-Instruct on the same 16 balanced temporal-binding-v2 groups. Use a static camera, no occlusion, linear horizontal trajectories, four marker frames, late color reveal, and sample all four video frames per second. No mechanism probes are run."
+  interpretation_note: "If 7B is still below 70%, inspect processor frame selection and simplify the cue before any 32B mechanism scan."
+
+reporting:
+  summary_dir: "/home/lthpc/student/xwb/VideoSymbolic/Summary"
+
+pipeline:
+  run_controlled_eval: true
+  run_rsa: false
+  run_cma: false
+  run_intervention: false
+  run_real_eval: false
+  run_pca: false
+  build_report: false
+
+model:
+  checkpoints_root: "/home/lthpc/student/xwb/Checkpoints"
+  models: ["qwen3_vl_2b_instruct", "qwen2_5_vl"]
+  dtype: "bfloat16"
+
+video:
+  fps: 4.0
+
+data:
+  controlled:
+    generator: "temporal_binding_v2"
+    seed: 20260819
+    width: 224
+    height: 224
+    fps: 4
+    num_frames: 16
+    num_groups: 16
+    marker_frames: 4
+    color_reveal_frame: 10
+    occlusion_mode: "none"
+    camera_modes: ["static"]
+    colors: ["red", "blue", "green", "purple", "orange", "yellow"]
+    motion_templates: ["linear_h"]
+    motion_template_weights: [1]
+
+evaluation:
+  max_new_tokens: 64
+  max_controlled_samples: -1
+
