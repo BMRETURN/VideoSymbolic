@@ -41,6 +41,13 @@ def load_json(path: Path) -> dict[str, Any]:
     return obj if isinstance(obj, dict) else {}
 
 
+def load_json_value(path: Path, default: Any = None) -> Any:
+    if not path.exists():
+        return default
+    with path.open("r", encoding="utf-8") as f:
+        return json.load(f)
+
+
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     if not path.exists():
@@ -596,7 +603,7 @@ def run_single_model(
             real_rows = load_jsonl(real_prediction_path) if resume else []
             completed_real_ids = {str(x.get("sample_id", "")) for x in real_rows}
             if resume and real_failure_path.exists():
-                failure_obj = load_json(real_failure_path)
+                failure_obj = load_json_value(real_failure_path, [])
                 if isinstance(failure_obj, list):
                     real_failures = failure_obj
                 else:
@@ -738,7 +745,7 @@ def _write_research_summary(
         controlled = item.get("controlled_eval", {})
         real_eval = item.get("real_eval", {})
         intervention = item.get("intervention", {})
-        failure_obj = load_json(out_root / model_key / "real_failures.json")
+        failure_obj = load_json_value(out_root / model_key / "real_failures.json", [])
         if isinstance(failure_obj, list):
             real_failure_count = len(failure_obj)
         else:
