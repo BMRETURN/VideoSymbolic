@@ -102,6 +102,10 @@ def evaluate_real_predictions(rows: list[dict[str, Any]]) -> dict[str, Any]:
     correct = 0
     by_split = defaultdict(lambda: {"correct": 0, "total": 0})
     by_type = defaultdict(lambda: {"correct": 0, "total": 0})
+    metadata_fields = ["question_type", "dimension", "track_type", "distractor_type", "template_type"]
+    by_metadata = {
+        field: defaultdict(lambda: {"correct": 0, "total": 0}) for field in metadata_fields
+    }
 
     for row in rows:
         expected = str(row.get("expected_answer", "")).strip().lower()
@@ -123,6 +127,12 @@ def evaluate_real_predictions(rows: list[dict[str, Any]]) -> dict[str, Any]:
             if ok:
                 by_type[key]["correct"] += 1
 
+        for field in metadata_fields:
+            key = str(row.get(field, "unknown"))
+            by_metadata[field][key]["total"] += 1
+            if ok:
+                by_metadata[field][key]["correct"] += 1
+
     def to_acc_map(dct: dict[str, dict[str, int]]) -> dict[str, Any]:
         out = {}
         for k, v in dct.items():
@@ -133,10 +143,12 @@ def evaluate_real_predictions(rows: list[dict[str, Any]]) -> dict[str, Any]:
             }
         return out
 
-    return {
+    result = {
         "accuracy": (correct / total) if total > 0 else 0.0,
         "correct": correct,
         "total": total,
         "by_split": to_acc_map(by_split),
         "by_type_id": to_acc_map(by_type),
     }
+    result.update({f"by_{field}": to_acc_map(values) for field, values in by_metadata.items()})
+    return result

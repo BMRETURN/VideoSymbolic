@@ -20,6 +20,7 @@ from data_binding_controlled import generate_temporal_binding_dataset
 from data_controlled import generate_controlled_dataset
 from data_pca_video import generate_pca_mechanism_dataset, generate_pca_relative_absolute_dataset
 from data_real_mybenchmark import build_real_manifest
+from data_real_narrativetrack import build_narrativetrack_manifest
 from eval_tasks import evaluate_controlled_predictions, evaluate_real_predictions, parse_answer_by_space
 from probe_cma_video import build_head_ranking, run_cma_condition_video
 from probe_intervention_video import estimate_position_prototypes, run_intervention, save_prototype_bank, select_top_heads
@@ -259,14 +260,27 @@ def _prepare_shared_data(
             log("loading existing real-data manifest summary (resume=true) ...")
             real_summary = load_json(real_summary_path)
         else:
-            log("building real-data manifest from Mybenchmark/video_real ...")
-            real_summary = build_real_manifest(
-                output_dir=out_root / "data_real",
-                data_root=Path(real_cfg.get("data_root", "/home/storage/wenbinxing/Mybenchmark/video_real")),
-                seed=int(real_cfg.get("seed", 42)),
-                focus_type_ids=list(real_cfg.get("focus_type_ids", [4, 7, 8, 1, 6])),
-                max_per_split=int(real_cfg.get("max_per_split", 80)),
-            )
+            real_source = str(real_cfg.get("source", "mybenchmark")).strip().lower()
+            if real_source == "narrativetrack":
+                log("building real-data manifest from NarrativeTrack ...")
+                real_summary = build_narrativetrack_manifest(
+                    output_dir=out_root / "data_real",
+                    data_root=Path(real_cfg["data_root"]),
+                    seed=int(real_cfg.get("seed", 42)),
+                    max_samples=int(real_cfg.get("max_samples", -1)),
+                    question_types=list(real_cfg.get("question_types", ["binary", "mc", "ordering"])),
+                )
+            elif real_source == "mybenchmark":
+                log("building real-data manifest from Mybenchmark/video_real ...")
+                real_summary = build_real_manifest(
+                    output_dir=out_root / "data_real",
+                    data_root=Path(real_cfg.get("data_root", "/home/storage/wenbinxing/Mybenchmark/video_real")),
+                    seed=int(real_cfg.get("seed", 42)),
+                    focus_type_ids=list(real_cfg.get("focus_type_ids", [4, 7, 8, 1, 6])),
+                    max_per_split=int(real_cfg.get("max_per_split", 80)),
+                )
+            else:
+                raise ValueError(f"Unsupported data.real.source: {real_source}")
             write_json(real_summary_path, real_summary)
         prepared["real_summary"] = real_summary
     else:

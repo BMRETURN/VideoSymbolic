@@ -31,3 +31,4 @@ Thumbs.db
 # Large local model/data directories, if created inside the repo later
 checkpoints/
 models/
+data/

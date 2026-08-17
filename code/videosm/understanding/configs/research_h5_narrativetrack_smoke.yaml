@@ -1,0 +1,45 @@
+runtime:
+  experiment_name: "research_h5_narrativetrack_smoke"
+  output_dir: "/home/lthpc/student/xwb/VideoSymbolic/code/videosm/understanding/outputs"
+  cuda_visible_devices: "5"
+  resume: true
+
+research:
+  title: "H5.0 - NarrativeTrack external-validity smoke"
+  hypothesis: "The real-video evaluation path can measure temporal entity consistency without answer leakage or parser ambiguity."
+  prediction: "All 20 sampled videos decode, at least 90% of outputs parse, and metrics are separated by NarrativeTrack metadata."
+  classification: "engineering validation"
+  protocol: "Evaluate a deterministic, stratified 20-sample subset of binary and multiple-choice NarrativeTrack questions with Qwen2.5-VL-7B-Instruct."
+  interpretation_note: "Do not treat this small smoke as a benchmark result or mechanism validation."
+
+reporting:
+  summary_dir: "/home/lthpc/student/xwb/VideoSymbolic/Summary"
+
+pipeline:
+  run_controlled_eval: false
+  run_rsa: false
+  run_cma: false
+  run_intervention: false
+  run_real_eval: true
+  run_pca: false
+  build_report: false
+
+model:
+  checkpoints_root: "/home/lthpc/student/xwb/Checkpoints"
+  models: ["qwen2_5_vl"]
+  dtype: "bfloat16"
+
+video:
+  fps: 0.5
+
+data:
+  real:
+    source: "narrativetrack"
+    data_root: "/home/lthpc/student/xwb/VideoSymbolic/data/NarrativeTrack"
+    seed: 20260818
+    max_samples: 20
+    question_types: ["binary", "mc"]
+
+evaluation:
+  max_new_tokens: 16
+  max_real_samples: -1
