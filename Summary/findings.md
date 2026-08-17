@@ -21,6 +21,7 @@
 - 7B exploratory CMA 峰值呈 retrieval L12 → selection L19 → feature L27 的顺序；2B 没有稳定阶段顺序。这是当前最值得验证的机制候选。
 - 7B strict intervention 为 2/7，且只发生 left→right，显示答案方向偏置仍可能伪装成机制效果。
 - easy observability 条件没有提高 7B（仍为 19/32），2B 反而降至 9/32；当前数据尚未建立可靠视觉 ceiling。
+- persistent-marker ceiling 中 7B 达到 29/32（attribute 16/16），2B 为 22/32。视觉 cue 与任务本身可被识别，marker 消失后的身份维持成为主要候选瓶颈。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -52,7 +53,8 @@
 - 2B 的失败是模型容量/训练不足，还是 2 fps 采样没有稳定捕获目标标记？7B 同协议结果将区分两者。
 - 7B 的阶段顺序能否在 easy/hard 条件、Qwen3-VL-32B 及其他架构上复现？
 - 模型是否理解“black ring marks target”这一视觉约定？永久标记上限实验将把 cue recognition 与 temporal memory 分离。
+- 同 seed 下移除末帧 marker 会造成多大的配对准确率下降，下降是否在 2B/7B 上具有尺度规律？
 
 ## Optimization Trajectory
 
-H0 暴露评测缺陷。H1 的 2B 没有绑定证据；7B 有阶段顺序候选，但 easy 条件未建立 ceiling。下一步是永久标记视觉上限，32B 暂停。
+H0 暴露评测缺陷。H1 已建立 7B 的 90.6% 永久标记 ceiling，并观察到 transient 条件显著更弱。下一步用同 seed 配对确认 temporal memory gap。

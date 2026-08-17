@@ -17,3 +17,5 @@
 | 11 | 2026-08-18 | outer-loop | 7B CMA 峰值呈 retrieval L12 → selection L19 → feature L27 的阶段顺序，2B 未出现；将其作为规模诱导机制组织的候选发现。由于样本少且 right 偏置强，方向为 DEEPEN：先做 easy-condition 可观测性校准和对称负对照，再上 32B。 |
 | 12 | 2026-08-18 | inner-loop | H1.2 easy observability：7B 仍为 19/32，2B 降至 9/32。4 fps、延长 marker、静态、无遮挡、线性运动均未建立 >70% ceiling。 |
 | 13 | 2026-08-18 | outer-loop | 可观测性判据失败，暂停 32B。下一步保留目标黑环到末帧，直接测 cue/prompt 视觉上限；只有 ceiling 足够高才恢复时间绑定机制实验。 |
+| 14 | 2026-08-18 | inner-loop | H1.3 persistent-marker ceiling：7B 29/32（attribute 16/16，spatial 13/16），2B 22/32。黑环 cue 与末帧属性/位置可观测。 |
+| 15 | 2026-08-18 | outer-loop | ceiling 建立。核心瓶颈与 marker 消失后的身份维持一致；由于 transient/persistent seed 不同，预注册同 seed 配对 ablation 后再量化 temporal memory gap。 |
