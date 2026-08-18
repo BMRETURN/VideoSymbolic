@@ -64,6 +64,10 @@
 - token 分解呈现清晰 handoff：L12 video/post-text damages=`11/2`，L19=`2/5`，L27=`0/10`。自然必要信息从早中层 video-token residual 转移到晚层 post-video text residual，而非一直驻留在视觉 token 或 final-token attention head。
 - L19 video 的早期 128 positions 为 0 damage，后期 384 positions 为 2 damage；这与 persistent marker 在后期视频帧仍存在的生成设计方向一致，但样本效应小，只能作为时序局部化提示。
 - 按预注册排序选中的 H1.14b candidate 是 L12 full-sequence（12 damages），但 protocol guardrail 明确它只是 causal reachability 正对照；机制确认应检验预先固定的 video-to-text crossover，而不能把全序列替换称为具体 token locus。
+- H1.14b 在完全保留的后 24 groups 上通过全部确认端点。L12 video-minus-text harm=`0.33333`（CI `[0.125, 0.54167]`），L27 text-minus-video=`0.29167`（CI `[0.125, 0.5]`）。
+- held-out paired video-to-text difference-in-differences=`0.625`，CI `[0.29167, 0.95833]`；三层 full-sequence 均 100% 复现 transient reference，claim conditions 保持 100% parse 和多答案类别。
+- held-out damage 序列严格有序：video tokens 在 L12/L19/L27 为 `9/1/0`，post-video text 为 `1/3/7`。L12-video minus L19-video CI `[0.16667, 0.54167]`，L27-text minus L19-text CI `[0.04167, 0.33333]`，确认 L19 是 handoff 过渡区而非单点存储层。
+- 综合 H1.7-H1.14，当前机制模型为：L12 video residual 维持 temporal identity pointer；L19 将其路由进文本查询并暴露 H23 selection-logit 与 H15 attribute-generation access directions；L27 post-text residual 承担自然必要的答案形成。amplified head repair 与 natural residual necessity 因而是互补证据，而非矛盾。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -93,7 +97,7 @@
 - 遮挡失败发生在身份写入、跨帧更新、查询检索还是答案选择阶段？
 - Qwen3 的 Interleaved-MRoPE 和 text-timestamp alignment 是否改变索引形态？
 - Instruct 与 Thinking 的视觉绑定电路是否相同，只在语言解码阶段分叉？
-- L12 video-dominant、L19 mixed、L27 text-dominant 的 residual handoff 是否在保留的 24 groups 上复现，并通过 paired crossover interaction 的不确定性检验？
+- video-to-text residual handoff 是否在 Qwen3-VL 的不同规模上存在，2B 的行为失败是否对应 handoff 缺失或延迟？
 - 受控任务识别的头能否预测并修复真实 Web 视频中的对象一致性错误？
 - 2B 的失败是模型容量/训练不足，还是 2 fps 采样没有稳定捕获目标标记？7B 同协议结果将区分两者。
 - 7B 的阶段顺序能否在 easy/hard 条件、Qwen3-VL-32B 及其他架构上复现？
@@ -104,4 +108,4 @@
 
 ## Optimization Trajectory
 
-H1.14a 在严格对齐的 residual-stream patch 中发现 video-to-text handoff：L12 的自然 pointer effect 几乎全在 video tokens，L27 几乎全在 post-video text，L19 位于过渡区。下一步只在保留的 binding_0024-0047 上确认固定的双向 crossover、层序趋势和 full-sequence 正对照。
+H1.14b 在完全 held-out groups 上确认 video-to-text residual handoff 和严格层序：L12 video-dominant、L19 mixed、L27 text-dominant。下一步 BROADEN 到 Qwen3-VL 2B/32B：先建立同 seed 行为 ceiling，再按相对深度复用 token-locus patch，检验 handoff 是否解释尺度差异。

@@ -72,3 +72,8 @@
 | 66 | 2026-08-18 | discovery | video/post-text damages 随层变化为 L12 11/2、L19 2/5、L27 0/10，生成 video-to-text residual handoff 候选机制。 |
 | 67 | 2026-08-18 | audit | 预注册排序选中 L12 full-sequence，但该条件是 reachability 正对照而非局部机制；确认目标冻结为 held-out video-vs-text crossover。 |
 | 68 | 2026-08-18 | outer-loop | 方向 DEEPEN：仅在 binding_0024-0047 上确认 L12 video dominance、L27 text dominance、difference-in-differences 和层序 handoff。 |
+| 69 | 2026-08-18 | protocol | 预注册 H1.14b：后 24 groups，L12 video dominance、L27 text dominance、paired crossover 和 full-sequence reachability 四端点。 |
+| 70 | 2026-08-18 | confirmation | H1.14b 四端点全部通过：L12 video-text=0.33333, CI=[0.125,0.54167]；L27 text-video=0.29167, CI=[0.125,0.5]。 |
+| 71 | 2026-08-18 | confirmation | held-out crossover=0.625, CI=[0.29167,0.95833]；full-sequence 三层 transient agreement=1.0，解析与类别多样性审计通过。 |
+| 72 | 2026-08-18 | mechanism | damage 序列 video 9→1→0、post-text 1→3→7，严格确认 L12 visual pointer maintenance → L19 handoff/access → L27 textual answer formation。 |
+| 73 | 2026-08-18 | outer-loop | 方向 BROADEN-MODEL：用 Qwen3-VL 2B/32B 检验 handoff 的尺度规律，并解释 2B pointer-use 不稳定。 |
