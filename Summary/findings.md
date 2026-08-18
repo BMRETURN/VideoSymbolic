@@ -34,6 +34,11 @@
 - NarrativeTrack 已完整获取并验证：1,006 QA、406 videos、SHA-256 与官方元数据一致、406/406 可由 PyAV 解码首帧。
 - H5.0 真实视频 smoke 在修复 torchvision 长视频解码失败后达到 20/20 完成和 20/20 可解析；Qwen2.5-VL-7B 为 7/20（35%），未超过混合题型的 37.5% 随机选择期望。
 - H5.0 中 action-change 与 ambiguity 均为 0/4，而 scene/existence 各 3/4；real distractor 4/16、synthetic 3/4。这与身份绑定/shortcut 假设方向一致，但样本极小且不平衡，只用于设计后续验证。
+- H1.7 held-out seed 完整复现 7B 行为效应：attribute `11/24→23/24`，persistent-only=12、transient-only=0、exact `p=0.000488`；spatial 保持 `12/24→12/24`，两臂仍全部输出 `right`。
+- 预注册的 L19H23 selection 端点通过：persistent-minus-transient=`0.17969`，95% paired-bootstrap CI `[0.14844, 0.21094]`，确认网格排名第 1。L19 层均值差=`0.04557`，CI `[0.02995, 0.06152]`。
+- L19H23 并非 right-bias 单向效应：原答案 left 的差值为 `0.17188`（11 positive, 1 zero），原答案 right 为 `0.18750`（12/12 positive），两侧置信区间均高于零。
+- discovery→confirmation 的 selection 排名相关 `rho=0.664`，top-8 overlap=4、Jaccard=0.333；稳定性明显高于 H1.6 的跨条件比较。
+- selection 全网格差值 CI 跨零，说明效应稀疏集中于 L19 邻域，而非全层普遍增益。L27 feature 差值 `0.00944` 的 CI `[-0.00391, 0.02116]` 也跨零，因此“晚层 feature readout”没有在 held-out set 得到确认，应从主结论撤回。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -73,4 +78,4 @@
 
 ## Optimization Trajectory
 
-H1.6 将行为效应定位为候选的中层身份选择门控与晚层特征读取，但头排名跨条件不稳定。下一步以 held-out seed、L19/L27 邻域密扫、逐样本效应和随机/底部/错配 donor 对照检验该两阶段机制。
+H1.7 在独立 seed 上确认 L19/L19H23 identity-selection gate 与属性行为效应，同时否定把 L27 feature readout 当作已确认机制。下一步 H1.8 只围绕 L19H23 做随机头、底部头、shuffled donor 和双向 patching 特异性检验。

@@ -39,7 +39,7 @@ hypotheses:
     priority: high
   - id: H1
     statement: "VideoLM 使用稀疏且阶段化的时间实体绑定电路，身份检索先于身份选择和属性提取。"
-    status: pending
+    status: heldout_selection_gate_supported_controls_pending
     priority: high
   - id: H2
     statement: "跨遮挡与交叉运动时，模型错误源于时间实体索引崩溃，而非末端语言解码失败。"
@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 12
+  total_runs: 14
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -157,11 +157,29 @@ experiments:
       scene_and_existence: "6/8"
       outcome: "external-validity-stack-ready"
       interpretation: "Small smoke is near random-choice expectation; slice pattern motivates a larger controlled external-validity study."
+    - run_id: "research_h17_heldout_transient_20260818_095631"
+      hypothesis: H1.7a
+      model: "Qwen2.5-VL-7B-Instruct"
+      behavioral_accuracy: 0.4791667
+      attribute_accuracy: 0.4583333
+      outcome: "heldout-paired-arm-complete"
+    - run_id: "research_h17_heldout_persistent_20260818_095641"
+      hypothesis: H1.7b
+      model: "Qwen2.5-VL-7B-Instruct"
+      behavioral_accuracy: 0.7291667
+      attribute_accuracy: 0.9583333
+      attribute_paired: "11/24 -> 23/24; persistent_only=12; transient_only=0; p=0.000488281"
+      selection_head: "L19H23 delta=0.179688; CI=[0.148438,0.210938]; rank=1"
+      selection_layer: "L19 delta=0.045573; CI=[0.029948,0.061523]"
+      direction_audit: "left delta=0.171875; right delta=0.1875"
+      feature_l27: "delta=0.009440; CI=[-0.003906,0.021159]; not confirmed"
+      outcome: "heldout-middle-selection-gate-confirmed-controls-pending"
+      interpretation: "A sparse L19 identity-selection gate replicates across seeds and answer directions; late feature readout does not pass held-out uncertainty checks."
 
 outer_loop:
-  cycle: 5
+  cycle: 6
   last_direction: deepen
-  last_reflection: "NarrativeTrack 链路完成并显示 action/ambiguity 方向性失败；需扩大样本并用受控 pointer 指标预测真实错误，才能建立 WWW 所需外部效度。"
+  last_reflection: "H1.7 held-out confirmatory endpoints all passed for L19/L19H23 across both answer directions; L27 feature failed confirmation. Next require specificity controls before a circuit claim."
 
 workspace:
   findings: "Summary/findings.md"

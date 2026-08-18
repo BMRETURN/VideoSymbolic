@@ -31,3 +31,8 @@
 | 25 | 2026-08-18 | infrastructure | 真实评测改为逐样本 checkpoint/retry，统一 runner 改用 PyAV 采样解码；测试通过后仅重试四个失败样本。 |
 | 26 | 2026-08-18 | inner-loop | H5.0 recovery 达到 20/20 complete、20/20 parsed、0 failures。7B=7/20；action/ambiguity 0/8，scene/existence 6/8。仅作为可行性与方向信号。 |
 | 27 | 2026-08-18 | outer-loop | NarrativeTrack 可用且困难。下一步扩大 held-out 样本，并检验受控 identity-pointer 指标能否在控制 duration/format/complexity 后预测真实错误。 |
+| 28 | 2026-08-18 | protocol | 预注册 H1.7：held-out seed `20260901`、24 paired groups、固定 8x8 grid；主要端点为 L19H23 与 L19 selection 的逐样本 bootstrap CI，禁止在双臂完成前查看数值。 |
+| 29 | 2026-08-18 | inner-loop | H1.7 双臂完成且零失败。attribute 11→23/24、persistent-only=12、transient-only=0、p=0.000488；spatial 完全不变且两臂 24/24 输出 right。 |
+| 30 | 2026-08-18 | confirmation | 全部预注册端点通过：L19H23 delta=0.17969, CI=[0.14844,0.21094], rank=1；L19 layer delta=0.04557, CI=[0.02995,0.06152]。 |
+| 31 | 2026-08-18 | audit | L19H23 对 left 与 right 两个原答案方向均为正，排除纯 right-bias 解释。selection grid 与 L27 feature 的 CI 跨零；结论收缩为稀疏 middle-layer selection gate，撤回 held-out late-feature claim。 |
+| 32 | 2026-08-18 | outer-loop | H1.7 确认候选但尚无特异性对照。方向 DEEPEN：H1.8 随机/底部头、shuffled donor、双向 patching；通过前不得称为 circuit。 |
