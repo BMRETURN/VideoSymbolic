@@ -55,7 +55,7 @@ hypotheses:
     priority: medium
   - id: H5
     statement: "受控视频中识别的绑定电路可预测 TOC-Bench/NarrativeTrack 上的真实错误，并可训练时零成本修复一部分错误。"
-    status: same_layer_transfer_rejected_earlier_text_handoff_and_real_coherence_discovered
+    status: early_natural_handoff_discovered_deepstack_surface_dependency_confirmed
     priority: high
 
 experiments:
@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 32
+  total_runs: 34
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -366,11 +366,31 @@ experiments:
       exploratory_coherence: "L48 joint-minus-best-partial=0.148148; CI=[0.037037,0.296296]; four groups, four dimensions, both formats"
       outcome: "confirmatory-same-layer-transfer-failed-earlier-natural-handoff-discovered"
       interpretation: "Natural temporal-order state is already text-dominant by L48, so the controlled boundary is task-dependent rather than fixed. Joint reachability and exploratory partial incompatibilities motivate earlier-layer localization and independent real-video coherence confirmation."
+    - run_id: "research_h52_narrativetrack_boundary_scan_20260818_193200"
+      hypothesis: H5.2
+      model: "Qwen3-VL-32B-Instruct"
+      data: "frozen 27 H5.1 reversal-sensitive NarrativeTrack groups; discovery only"
+      completion: "27/27 groups; 540 interventions; zero failures; parse=1.0; identity/layout/hash audits passed"
+      dominance_curve: "L0=.629630; L4=.925926; L8=1.0; L12=1.0; L16=.925926; L24=.888889; L32=.851852; L40=.777778; L44=0; L48=-.740741"
+      conditional_boundary: "(L40,L44] weak; decline=.777778; CI=[.555556,1.0]; not actionable"
+      failed_gate: "L0 joint agreement=17/27=.629630 below .95; L44 joint=27/27"
+      outcome: "technical-gate-failed-boundary-selection-not-actionable"
+      interpretation: "The discovery curve localizes a sharp natural-video ownership transition between L40 and L48, but the frozen L0 joint gate fails, so H5.2 cannot authorize confirmation by its own selection rule."
+    - run_id: "research_h52a_deepstack_reachability_20260818_194922"
+      hypothesis: H5.2a
+      model: "Qwen3-VL-32B-Instruct"
+      data: "same frozen 27 groups; post-hoc architecture audit pre-registered before new inference"
+      completion: "27/27 groups; 81 interventions; zero failures; parse=1.0; all integrity gates passed"
+      ordered_joint_recovery: "L0=17/27; L1=21/27; L2=25/27; L3=27/27"
+      recovery_gain: "L3-L0=.370370; paired-bootstrap CI=[.185185,.555556]"
+      endpoints: "injection-exit reachability, ordered recovery, and recovery gain all passed"
+      outcome: "post-layer-deepstack-reinjection-explanation-confirmed"
+      interpretation: "Qwen3-VL injects three recipient-derived deepstack visual states after language layers 0-2. Residual replacement before those additions is not a full-state intervention; causal reachability becomes exact immediately after the final injection at L3. H5.2 remains technically inconclusive."
 
 outer_loop:
-  cycle: 21
-  last_direction: deepen-real-handoff-boundary-and-coherence
-  last_reflection: "H5.1 passes all execution and reachability gates but strictly falsifies transfer of the controlled L48 video-dominant state: NarrativeTrack is already text-dominant at L48 and remains so at L52. Accuracy changes only one point despite 27% answer instability, exposing aggregate-score cancellation. Four cross-region incompatibilities resolved only by joint patch reproduce the coherence pattern exploratorily across four natural-video dimensions. Scan earlier layers on this discovery set, then confirm the shifted boundary and coherence on new unique videos/TOC-Bench."
+  cycle: 22
+  last_direction: confirm-architecture-aware-real-video-handoff-on-new-videos
+  last_reflection: "H5.2 discovers a large natural-video dominance decline from L40 (.7778) through hybrid L44 (0) to text-dominant L48 (-.7407), but its frozen L0 joint reachability gate fails and makes the selected (L40,L44] weak interval non-actionable. H5.2a confirms that this failure is intervention-surface dependent: joint donor recovery rises 17/27->21/27->25/27->27/27 across L0-L3 exactly as three recipient deepstack visual additions are crossed. This is a new architecture-aware interpretability constraint, not permission to relabel H5.2. Confirm L40/L44/L48 on new unique NarrativeTrack videos with joint controls after deepstack injection; independently test natural-video coherence and resume TOC-Bench acquisition when networking permits."
 
 workspace:
   findings: "Summary/findings.md"

@@ -1,0 +1,65 @@
+{
+  "num_groups": 27,
+  "layers": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "bootstrap_seed": 20260923,
+  "bootstrap_resamples": 100000,
+  "integrity_gates": {
+    "complete_zero_failure_single_hook": true,
+    "identity_preserved": true,
+    "layout_preserved": true,
+    "all_outputs_parse": true,
+    "all_gates": true
+  },
+  "layer_profiles": {
+    "0": {
+      "original_reference_agreement": 0.6296296296296297,
+      "agreement_ci": {
+        "mean": 0.6296296296296297,
+        "ci_low": 0.4444444444444444,
+        "ci_high": 0.8148148148148148
+      }
+    },
+    "1": {
+      "original_reference_agreement": 0.7777777777777778,
+      "agreement_ci": {
+        "mean": 0.7777777777777778,
+        "ci_low": 0.6296296296296297,
+        "ci_high": 0.9259259259259259
+      }
+    },
+    "2": {
+      "original_reference_agreement": 0.9259259259259259,
+      "agreement_ci": {
+        "mean": 0.9259259259259259,
+        "ci_low": 0.8148148148148148,
+        "ci_high": 1.0
+      }
+    },
+    "3": {
+      "original_reference_agreement": 1.0,
+      "agreement_ci": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
+    }
+  },
+  "recovery_gain_l3_minus_l0": {
+    "mean": 0.37037037037037035,
+    "ci_low": 0.18518518518518517,
+    "ci_high": 0.5555555555555556
+  },
+  "endpoints": {
+    "injection_exit_reachability": true,
+    "ordered_recovery": true,
+    "recovery_gain": true,
+    "all_confirmatory": true
+  },
+  "interpretation": "post_layer_deepstack_reinjection_explains_l0_failure",
+  "h52_boundary_status_unchanged": "technical_gate_failed_boundary_selection_not_actionable"
+}

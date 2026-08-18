@@ -121,3 +121,10 @@
 | 115 | 2026-08-18 | partial-confirmation | L52 text/video=`26/27` vs `0/27`，text dominance=`.9630`、CI=[.8889,1]；cross-layer=.2222、CI=[.0370,.4074] 但未达预注册 .30。joint 两层均 27/27，prefix diff=0。 |
 | 116 | 2026-08-18 | discovery | L48 有 4 组两个 partial 均保持逆序答案而 joint 恢复原序，跨 4 dimensions 和 binary/MC；joint-best-partial=.1481、CI=[.0370,.2963]，real-video coherence 候选。 |
 | 117 | 2026-08-18 | outer-loop | 固定层边界不迁移，真实视频在 L48 前已进入 text；coherence 可能比绝对边界更通用。方向 DEEPEN：旧 100 仅做早层 discovery，新唯一视频确认 shifted boundary 与 coherence。 |
+| 118 | 2026-08-18 | protocol | 预注册 H5.2：固定 H5.1 的 27 个 reversal-sensitive 组，扫描 L0/4/8/12/16/24/32/40/44 video/text，复用 L48 anchor；只做 discovery，冻结强/弱边界选择规则。 |
+| 119 | 2026-08-18 | execution | H5.2 完成 27/27、540 interventions、零失败、解析 100%；QA identity、16 帧哈希、layout、shape 与单次 hook 全部通过。 |
+| 120 | 2026-08-18 | discovery | video-minus-text 从 L40 `.7778` 降到 L44 `0`、L48 `-.7407`；相邻 decline 分别 `.7778`（CI `[.5556,1]`）和 `.7407`（CI `[.4815,1]`），定位 L40-L48 的 sharp natural-video transition。 |
+| 121 | 2026-08-18 | falsification | H5.2 冻结 L0 joint reachability 仅 `17/27=.6296`，低于 `.95`；L44 joint 为 `27/27`。按协议 selected `(L40,L44]` 只能标 weak 且 non-actionable，不能进入确认。 |
+| 122 | 2026-08-18 | protocol | 源码显示 Qwen3-VL 在语言层 0/1/2 输出后依次加入三组 deepstack visual states；预注册 H5.2a，仅新增 L1/L2/L3 joint 并复用 L0，检验 post-hook recipient reinjection 解释。 |
+| 123 | 2026-08-18 | confirmation | H5.2a 完成 27/27、81 interventions、零失败；joint 原序恢复率 L0→L3 为 `17→21→25→27/27`，严格不降，L3 达 100%。 |
+| 124 | 2026-08-18 | mechanism | L3-L0 gain=`.37037`、CI `[.18519,.55556]`，三项端点全过：early residual patch 的因果语义受后续 multimodal reinjection 影响。H5.2 仍严格失败；下一步在新视频确认 architecture-aware L40/L44/L48 曲线。 |

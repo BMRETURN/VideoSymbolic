@@ -98,6 +98,10 @@
 - H5.1 严格拒绝受控层位置的直接迁移：reversal-sensitive 上 L48 video-only 仅 `3/27` 恢复原序答案，post-text 为 `23/27`，video-minus-text=`-0.7407`、CI `[-0.8889,-0.5556]`，与受控 L48 video dominance 方向相反。
 - L52 保留极强 text dominance：text/video=`26/27` vs `0/27`，差值 `0.9630`、CI `[0.8889,1]`。cross-layer change=`0.2222` 的 CI 高于零但低于冻结 `.30` 阈值；两层 joint 都 `27/27` 且 prefix diff=0，排除不可达或错位。自然任务的 handoff 在 L48 前已基本完成，绝对层边界具有 task/perturbation dependence。
 - 探索性 real-video coherence 在 L48 出现：4 个组的两个 partial 都保持逆序答案，joint 全部恢复原序，覆盖 4 dimensions 和两种格式；joint-minus-best-partial=`0.1481`、CI `[0.0370,0.2963]`。它生成独立复验假设，但不是 H5.1 预注册确认结论。
+- H5.2 在冻结的 27 个 reversal-sensitive 真实视频上完成 540 次早层干预，零失败、解析 100%、帧哈希和 layout 全部一致。video-minus-text dominance 在 L40=`0.7778`、L44=`0`、L48=`-0.7407`，两个相邻 decline 的 CI 均高于零，发现自然视频的 sharp ownership transition 位于 L40-L48。
+- H5.2 不能视为成功边界扫描：冻结的 L0 joint reachability 只有 `17/27=.6296`，未达 `.95`，因此预注册规则给出的 `(L40,L44]` 只是 weak、non-actionable selection。L44 joint 为 `27/27`，说明失败局限于极早干预表面，而非全局 donor 不可达。
+- H5.2a 在看到 L0 失败后、任何新增推理前冻结了架构解释。Qwen3-VL 在语言层 0、1、2 输出后分别重注入 recipient-derived deepstack visual state；joint patch 的原序恢复率随穿过这些注入点呈 `17/27→21/27→25/27→27/27`，L3-L0=`0.37037`、CI `[0.18519,0.55556]`，三项确认端点全过。
+- 这产生一个独立于具体边界的新机制约束：activation patching 只有在覆盖干预点之后的全部模态注入时才近似 full-state intervention。对含 deepstack/cross-attention/resampler reinjection 的 VLM，仅报告“第几层 patch”会混淆残差位置与尚未执行的模态写入。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -123,6 +127,7 @@
 - 32B BF16 权重约 63GB，必须多卡加载；逐头全扫描成本很高，应先在 2B/7B 上发现候选，再在 32B 上做分层验证。
 - 因果头必须跨 seed、跨样本保持稳定，并胜过随机/底部头，否则只能称为探索性相关。
 - Intervention success 必须要求 baseline 原标签正确且 patched 输出实际改变；只检查 patched 是否等于目标会把模型固有答案偏置误计为翻转。
+- Qwen3-VL 的 language-layer input residual 在 L0-L2 后仍会接收 deepstack visual additions；把这些层的 joint token patch 当作完整 reachability control 是错误的。正对照应放在最后一次模态注入后的 L3 或同时替换后续注入张量。
 
 ## Open Questions
 
@@ -141,4 +146,4 @@
 
 ## Optimization Trajectory
 
-H5.1 将机制主张进一步校准为“video-to-text handoff 与 cross-region coherence 可能通用，但绝对层边界随任务改变”：真实 NarrativeTrack 在 L48 已文本主导，直接层迁移失败；joint coherence 则探索性复现。下一步在 H5.1 旧样本扫描更早层定位自然边界，并在新唯一视频或 TOC-Bench 上严格确认，同时把 answer instability 作为超越 aggregate accuracy 的关键外部指标。
+H5.2/H5.2a 把机制主张推进为 architecture-aware handoff：真实 NarrativeTrack 的 video-to-text ownership 在 L40-L48 急剧转移，但早层 residual patch 会被 Qwen3-VL 的三次 deepstack visual reinjection 覆盖。下一步在未进入 H5.1 的新唯一视频上预注册 L40/L44/L48 三点确认，并将 joint reachability 放在最后一次模态注入之后；自然视频 coherence 需用独立组确认，TOC-Bench 待网络恢复后作为第二外部集。
