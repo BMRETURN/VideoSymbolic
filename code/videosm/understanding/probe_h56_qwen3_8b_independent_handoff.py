@@ -27,13 +27,17 @@ MECHANISM_LAYERS = [13, 16, 19]
 N = 100
 
 
-def condition_specs(video_positions: np.ndarray, sequence_length: int) -> list[dict[str, Any]]:
+def condition_specs(
+    video_positions: np.ndarray,
+    sequence_length: int,
+    mechanism_layers: list[int] = MECHANISM_LAYERS,
+) -> list[dict[str, Any]]:
     if len(video_positions) < 1 or np.any(np.diff(video_positions) <= 0):
         raise ValueError("Video positions must be non-empty and ascending")
     post_video = np.arange(int(video_positions[-1]) + 1, sequence_length, dtype=np.int64)
     joint = np.arange(int(video_positions[0]), sequence_length, dtype=np.int64)
     specs = [{"condition": "l3_video_and_downstream", "layer": 3, "positions": joint}]
-    for layer in MECHANISM_LAYERS:
+    for layer in mechanism_layers:
         specs.extend(
             [
                 {"condition": f"l{layer}_video_all", "layer": layer, "positions": video_positions},
@@ -83,6 +87,10 @@ def run_probe(
     data_root: Path,
     output_dir: Path,
     max_new_tokens: int,
+    layers: list[int] = LAYERS,
+    mechanism_layers: list[int] = MECHANISM_LAYERS,
+    profile: str = "h56_qwen3_8b_independent_handoff",
+    model_name: str = "qwen3_vl_8b_instruct",
 ) -> dict[str, Any]:
     if len(selection_rows) != N or len({row["relative_video_path"] for row in selection_rows}) != N:
         raise ValueError("H5.6 requires the fixed 100 unique H5.1 videos")
@@ -173,8 +181,8 @@ def run_probe(
             if reversal_sensitive:
                 input_ids = original_inputs["input_ids"][0].detach().cpu().numpy()
                 video_positions = np.flatnonzero(input_ids == VIDEO_TOKEN_ID).astype(np.int64)
-                original_cache = capture_residual_inputs(runner, original_inputs, LAYERS)
-                for spec in condition_specs(video_positions, len(input_ids)):
+                original_cache = capture_residual_inputs(runner, original_inputs, layers)
+                for spec in condition_specs(video_positions, len(input_ids), mechanism_layers):
                     patched_text, hook_patches = generate_with_residual_patch(
                         runner,
                         reversed_inputs,
@@ -219,14 +227,14 @@ def run_probe(
         baseline_rows.append(payload["baseline"])
         rows.extend(payload["rows"])
     result = {
-        "profile": "h56_qwen3_8b_independent_handoff",
-        "model": "qwen3_vl_8b_instruct",
+        "profile": profile,
+        "model": model_name,
         "num_groups": len(selection_rows),
         "num_completed_groups": len(list(checkpoint_dir.glob("*.json"))),
         "num_unique_videos": len({row["relative_video_path"] for row in selection_rows}),
         "num_overlap_with_discovery": len(overlap),
-        "layers": LAYERS,
-        "mechanism_layers": MECHANISM_LAYERS,
+        "layers": layers,
+        "mechanism_layers": mechanism_layers,
         "direction": "reversed_recipient_original_donor",
         "surface": "decoder_layer_input_residual",
         "alpha": 1.0,
