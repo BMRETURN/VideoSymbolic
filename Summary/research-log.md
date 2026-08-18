@@ -82,3 +82,7 @@
 | 76 | 2026-08-18 | scale | Qwen3-32B attribute `14/48→48/48`，34 个修复、0 退化、双侧 `p=1.16e-10`；所有行为门槛通过。 |
 | 77 | 2026-08-18 | audit | 四臂 group/label/prompt 完全配对，32B 两臂均 96/96、零失败；尺度 interaction=`1.0`、CI=`[1,1]`，48 组逐组贡献均为 +1。 |
 | 78 | 2026-08-18 | outer-loop | H1.15 Phase A 支持规模诱导的 pointer-use 定性分叉，但不证明 2B 缺少 handoff；按协议仅对 32B 的 L28/L44/L63 做 residual screen。 |
+| 79 | 2026-08-18 | engineering | H1.15b 首次运行因旧 runner 硬编码 Qwen2.5 的 512 video tokens 而在所有干预前停止；Qwen3 实际为 392，零 checkpoint，该次标为工程无效。 |
+| 80 | 2026-08-18 | inner-loop | 修复 model-specific token 假设后，32B screen 完成 24/24、216 patches、零失败；三层 full-sequence 均与 transient reference 100% 一致。 |
+| 81 | 2026-08-18 | discovery | L28/L44/L63 的 video damages=`18/18/0`、post-text damages=`0/0/18`；crossover=`1.5`、screen CI=`[1.1667,1.8333]`。 |
+| 82 | 2026-08-18 | mechanism | 32B screen 支持 video-to-text handoff，但呈 early/middle plateau→terminal handoff，而非 7B 的严格渐变；符号门槛通过，解锁后 24 组确认。 |

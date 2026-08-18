@@ -72,6 +72,9 @@
 - paired scale interaction 为恰好 `1.0`，bootstrap CI `[1,1]`。审计确认四臂 group IDs、labels、prompts 完全一致：14 组表现为 2B 退化且 32B 已正确，余下 34 组表现为 2B 不变且 32B 被完全修复，因此不是聚合或缺失输出伪影。
 - 32B persistent 输出覆盖六种颜色各 8 次，选择的末帧位置 left/right 各 24 次，并对 48 组目标全部正确；这排除了单色或单方向 shortcut。空间问答仍是 `24/48→24/48`，说明尺度与 persistent cue 的交互仍选择性作用于实体-属性绑定。
 - H1.15 行为门槛只允许 32B 进入 residual handoff 实验。2B 的有效解析负结果可称为 pointer-use failure，但在 full-sequence reachability 未验证时不能称为缺少内部 handoff。
+- H1.15b 的 Qwen3-32B 前 24 组 screen 通过全部解锁条件。persistent/transient baseline=`24/24→6/24`；L28/L44/L63 full-sequence 都产生 18 damages 并 100% 复现 transient reference，确认多卡 residual patch 可达且对齐有效。
+- 32B token-region harm 呈现阶跃式 handoff：video=`18/18/0`，post-video text=`0/0/18`；early video-minus-text=`0.75`、late text-minus-video=`0.75`、crossover=`1.5`（screen CI `[1.1667,1.8333]`）。
+- 32B 不支持严格 gradual order，因为 L28 与 L44 video harm 相同、text harm 也相同。当前跨模型候选因此从“固定中层过渡”修正为“相对深度上均发生 video-to-text handoff，但转移宽度/位置随架构或规模变化”；必须由后 24 组确认。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 

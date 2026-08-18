@@ -39,7 +39,7 @@ hypotheses:
     priority: high
   - id: H1
     statement: "VideoLM 使用稀疏且阶段化的时间实体绑定电路，身份检索先于身份选择和属性提取。"
-    status: qwen3_32b_pointer_gate_passed_residual_crossmodel_screen_pending
+    status: qwen3_32b_residual_handoff_screen_positive_heldout_pending
     priority: high
   - id: H2
     statement: "跨遮挡与交叉运动时，模型错误源于时间实体索引崩溃，而非末端语言解码失败。"
@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 25
+  total_runs: 26
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -277,11 +277,23 @@ experiments:
       spatial: "both models 24/48 in both arms; 2B transient is constant-right; 32B persistent is balanced and target-correct"
       outcome: "qwen3-scale-dependent-pointer-use-confirmed"
       interpretation: "Persistent identity cues produce a qualitative scale bifurcation: they harm 2B but repair every 32B transient error. Only 32B qualifies for residual handoff testing; no claim about a missing 2B handoff is permitted."
+    - run_id: "research_h115b_qwen3_32b_handoff_screen_20260818_114324"
+      hypothesis: H1.15b
+      model: "Qwen3-VL-32B-Instruct"
+      split: "binding_0000 through binding_0023; remaining 24 held out"
+      alignment: "392 video tokens; paired input IDs equal"
+      baseline: "persistent 24/24; transient 6/24"
+      full_sequence_control: "L28/L44/L63 each 18 damages, transient agreement=1.0"
+      video_harm_by_layer: "L28=18; L44=18; L63=0"
+      post_text_harm_by_layer: "L28=0; L44=0; L63=18"
+      crossover: "1.5; screen CI=[1.166667,1.833333]"
+      outcome: "qwen3-32b-abrupt-residual-handoff-screen-positive"
+      interpretation: "Qwen3-32B reproduces video-to-text residual transfer, but the screen shows an early/middle video plateau and terminal text handoff rather than Qwen2.5-7B's strict gradual transition. Held-out confirmation is unlocked."
 
 outer_loop:
   cycle: 15
   last_direction: deepen-crossmodel-locus
-  last_reflection: "H1.15 Phase A confirms an extreme Qwen3 scale bifurcation in pointer use: 2B fails with valid parses while 32B reaches 48/48 persistent attribute accuracy and repairs 34/34 transient errors. Per protocol, run the frozen L28/L44/L63 residual screen only on qualified 32B."
+  last_reflection: "H1.15b screen passes reachability and handoff-sign gates on Qwen3-32B: video harm is 18/18/0 and post-text harm 0/0/18 across L28/L44/L63. This suggests an abrupt architecture/scale-specific handoff; confirm only on binding_0024-0047 before making a cross-model claim."
 
 workspace:
   findings: "Summary/findings.md"

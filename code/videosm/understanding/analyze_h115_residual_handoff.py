@@ -214,7 +214,7 @@ def render_markdown(result: dict[str, Any]) -> str:
         [
             "",
             f"- Screen unlock gate: `{result['screen_gate']}`.",
-            f"- All held-out confirmatory thresholds: `{result['confirmatory_endpoints']['all_confirmatory']}`.",
+            f"- Numerically meets held-out thresholds (non-confirmatory on screen): `{result['confirmatory_endpoints']['all_confirmatory']}`.",
             f"- Ordered video decline: `{result['ordered_transition']['video_early_gt_middle_gt_late']}`.",
             f"- Ordered text rise: `{result['ordered_transition']['text_early_lt_middle_lt_late']}`.",
             "- Full-sequence conditions are reachability controls, not localized mechanisms.",
