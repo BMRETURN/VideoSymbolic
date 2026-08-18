@@ -77,3 +77,8 @@
 | 71 | 2026-08-18 | confirmation | held-out crossover=0.625, CI=[0.29167,0.95833]；full-sequence 三层 transient agreement=1.0，解析与类别多样性审计通过。 |
 | 72 | 2026-08-18 | mechanism | damage 序列 video 9→1→0、post-text 1→3→7，严格确认 L12 visual pointer maintenance → L19 handoff/access → L27 textual answer formation。 |
 | 73 | 2026-08-18 | outer-loop | 方向 BROADEN-MODEL：用 Qwen3-VL 2B/32B 检验 handoff 的尺度规律，并解释 2B pointer-use 不稳定。 |
+| 74 | 2026-08-18 | protocol | 预注册 H1.15：Qwen3-VL 2B/32B 先做 48 组配对行为门槛，仅合格模型进入固定相对深度 residual handoff 实验。 |
+| 75 | 2026-08-18 | scale | Qwen3-2B attribute `24/48→10/48`，14 个退化、0 修复、双侧 `p=0.000122`；解析完整，判定为低 ceiling 加负 paired gain。 |
+| 76 | 2026-08-18 | scale | Qwen3-32B attribute `14/48→48/48`，34 个修复、0 退化、双侧 `p=1.16e-10`；所有行为门槛通过。 |
+| 77 | 2026-08-18 | audit | 四臂 group/label/prompt 完全配对，32B 两臂均 96/96、零失败；尺度 interaction=`1.0`、CI=`[1,1]`，48 组逐组贡献均为 +1。 |
+| 78 | 2026-08-18 | outer-loop | H1.15 Phase A 支持规模诱导的 pointer-use 定性分叉，但不证明 2B 缺少 handoff；按协议仅对 32B 的 L28/L44/L63 做 residual screen。 |

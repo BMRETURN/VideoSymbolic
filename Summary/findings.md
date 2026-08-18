@@ -68,6 +68,10 @@
 - held-out paired video-to-text difference-in-differences=`0.625`，CI `[0.29167, 0.95833]`；三层 full-sequence 均 100% 复现 transient reference，claim conditions 保持 100% parse 和多答案类别。
 - held-out damage 序列严格有序：video tokens 在 L12/L19/L27 为 `9/1/0`，post-video text 为 `1/3/7`。L12-video minus L19-video CI `[0.16667, 0.54167]`，L27-text minus L19-text CI `[0.04167, 0.33333]`，确认 L19 是 handoff 过渡区而非单点存储层。
 - 综合 H1.7-H1.14，当前机制模型为：L12 video residual 维持 temporal identity pointer；L19 将其路由进文本查询并暴露 H23 selection-logit 与 H15 attribute-generation access directions；L27 post-text residual 承担自然必要的答案形成。amplified head repair 与 natural residual necessity 因而是互补证据，而非矛盾。
+- H1.15 Phase A 在同一 Qwen3 架构族内确认了强烈的尺度分叉。2B attribute 从 `24/48` 降至 `10/48`（0 repairs、14 regressions、双侧 `p=0.000122`），而 32B 从 `14/48` 升至 `48/48`（34 repairs、0 regressions、双侧 `p=1.16e-10`）；四臂解析率均为 100%。
+- paired scale interaction 为恰好 `1.0`，bootstrap CI `[1,1]`。审计确认四臂 group IDs、labels、prompts 完全一致：14 组表现为 2B 退化且 32B 已正确，余下 34 组表现为 2B 不变且 32B 被完全修复，因此不是聚合或缺失输出伪影。
+- 32B persistent 输出覆盖六种颜色各 8 次，选择的末帧位置 left/right 各 24 次，并对 48 组目标全部正确；这排除了单色或单方向 shortcut。空间问答仍是 `24/48→24/48`，说明尺度与 persistent cue 的交互仍选择性作用于实体-属性绑定。
+- H1.15 行为门槛只允许 32B 进入 residual handoff 实验。2B 的有效解析负结果可称为 pointer-use failure，但在 full-sequence reachability 未验证时不能称为缺少内部 handoff。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -76,6 +80,7 @@
 - “表现更好”与“机制更可靠”必须分开测量。论文主指标应是 held-out 因果干预相对负对照的增益，而不是只有准确率或 RSA 峰值。
 - 模型规模、Thinking 后训练和架构族提供三个自然干预轴，可检验绑定电路是否具有普遍性。
 - 初步结果提示规模可能不仅提高准确率，还使 retrieval-selection-feature 的层次组织变得清晰；但这种“机制相变”必须通过相同模型族、多个 seed 和全头对照验证。
+- Qwen3 的 2B→32B 变化不是平滑准确率增益：同一 persistent pointer 对 2B 有害、对 32B 则修复所有 transient 错误。这将“容量提升”收缩为可检验的 pointer-use 相变候选，下一步关键证据是 32B 是否复现 video-to-text residual handoff。
 - 持续可见的身份指针选择性恢复属性而非位置，提示 feature retrieval 依赖显式/持续身份索引，而 left-right 失败可能位于独立的空间选择或语言映射阶段。
 - 当前最佳论文骨架是：7B 可使用视觉身份指针完成特征绑定，但指针缺乏时间持久性；2B 尚未稳定形成 pointer-use；空间选择失败属于另一机制。
 - WWW 适配要求真实 Web 多媒体内容场景；合成视频用于机制识别，TOC-Bench/NarrativeTrack 等真实数据用于外部效度。
@@ -108,4 +113,4 @@
 
 ## Optimization Trajectory
 
-H1.14b 在完全 held-out groups 上确认 video-to-text residual handoff 和严格层序：L12 video-dominant、L19 mixed、L27 text-dominant。下一步 BROADEN 到 Qwen3-VL 2B/32B：先建立同 seed 行为 ceiling，再按相对深度复用 token-locus patch，检验 handoff 是否解释尺度差异。
+H1.15 Phase A 已确认 Qwen3-VL 的尺度依赖 pointer-use：2B 负 gain，32B 完美 persistent ceiling，paired interaction=`1.0`。下一步按预注册门槛仅在 32B 上运行 L28/L44/L63 token-locus screen；若 screen 复现 handoff 符号，再用后 24 组做跨模型 held-out confirmation。

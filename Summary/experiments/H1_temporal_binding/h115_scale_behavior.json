@@ -1,0 +1,149 @@
+{
+  "bootstrap_seed": 20260911,
+  "bootstrap_resamples": 100000,
+  "models": {
+    "qwen3_vl_2b_instruct": {
+      "spatial_tracking": {
+        "n": 48,
+        "transient_correct": 24,
+        "persistent_correct": 24,
+        "transient_accuracy": 0.5,
+        "persistent_accuracy": 0.5,
+        "accuracy_delta": 0.0,
+        "persistent_only": 0,
+        "transient_only": 0,
+        "sign_test": {
+          "discordant": 0,
+          "one_sided_p": 1.0,
+          "two_sided_p": 1.0
+        },
+        "transient_parse_rate": 1.0,
+        "persistent_parse_rate": 1.0,
+        "transient_answer_counts": {
+          "right": 48
+        },
+        "persistent_answer_counts": {
+          "right": 48
+        }
+      },
+      "attribute_tracking": {
+        "n": 48,
+        "transient_correct": 24,
+        "persistent_correct": 10,
+        "transient_accuracy": 0.5,
+        "persistent_accuracy": 0.20833333333333334,
+        "accuracy_delta": -0.2916666666666667,
+        "persistent_only": 0,
+        "transient_only": 14,
+        "sign_test": {
+          "discordant": 14,
+          "one_sided_p": 1.0,
+          "two_sided_p": 0.0001220703125
+        },
+        "transient_parse_rate": 1.0,
+        "persistent_parse_rate": 1.0,
+        "transient_answer_counts": {
+          "blue": 11,
+          "green": 6,
+          "orange": 9,
+          "purple": 10,
+          "red": 5,
+          "yellow": 7
+        },
+        "persistent_answer_counts": {
+          "blue": 6,
+          "green": 11,
+          "orange": 13,
+          "purple": 5,
+          "red": 10,
+          "yellow": 3
+        }
+      },
+      "gates": {
+        "persistent_attribute_accuracy_ge_70pct": false,
+        "attribute_gain_ge_15pt": false,
+        "paired_two_sided_p_lt_005": true,
+        "attribute_parse_rates_ge_95pct": true,
+        "all_behavior_gates": false
+      },
+      "limitation_classification": "low_persistent_ceiling+insufficient_or_negative_paired_gain"
+    },
+    "qwen3_vl_32b_instruct": {
+      "spatial_tracking": {
+        "n": 48,
+        "transient_correct": 24,
+        "persistent_correct": 24,
+        "transient_accuracy": 0.5,
+        "persistent_accuracy": 0.5,
+        "accuracy_delta": 0.0,
+        "persistent_only": 0,
+        "transient_only": 0,
+        "sign_test": {
+          "discordant": 0,
+          "one_sided_p": 1.0,
+          "two_sided_p": 1.0
+        },
+        "transient_parse_rate": 1.0,
+        "persistent_parse_rate": 1.0,
+        "transient_answer_counts": {
+          "right": 48
+        },
+        "persistent_answer_counts": {
+          "right": 48
+        }
+      },
+      "attribute_tracking": {
+        "n": 48,
+        "transient_correct": 14,
+        "persistent_correct": 48,
+        "transient_accuracy": 0.2916666666666667,
+        "persistent_accuracy": 1.0,
+        "accuracy_delta": 0.7083333333333334,
+        "persistent_only": 34,
+        "transient_only": 0,
+        "sign_test": {
+          "discordant": 34,
+          "one_sided_p": 5.820766091346741e-11,
+          "two_sided_p": 1.1641532182693481e-10
+        },
+        "transient_parse_rate": 1.0,
+        "persistent_parse_rate": 1.0,
+        "transient_answer_counts": {
+          "blue": 13,
+          "green": 3,
+          "orange": 4,
+          "purple": 13,
+          "red": 3,
+          "yellow": 12
+        },
+        "persistent_answer_counts": {
+          "blue": 8,
+          "green": 8,
+          "orange": 8,
+          "purple": 8,
+          "red": 8,
+          "yellow": 8
+        }
+      },
+      "gates": {
+        "persistent_attribute_accuracy_ge_70pct": true,
+        "attribute_gain_ge_15pt": true,
+        "paired_two_sided_p_lt_005": true,
+        "attribute_parse_rates_ge_95pct": true,
+        "all_behavior_gates": true
+      },
+      "limitation_classification": "qualified_for_residual_handoff"
+    }
+  },
+  "scale_interaction_32b_minus_2b": {
+    "mean": 1.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0
+  },
+  "endpoints": {
+    "behavioral_scale_interaction_positive": true,
+    "behavioral_scale_interaction_ci_excludes_zero": true,
+    "qwen3_32b_pointer_use_gate": true,
+    "qwen3_2b_pointer_use_gate": false
+  }
+}
