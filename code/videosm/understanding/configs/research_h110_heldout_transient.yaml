@@ -12,7 +12,7 @@ research:
   interpretation_note: "Do not pool this seed with H1.9 for confirmatory intervention statistics."
 reporting:
   summary_dir: "/home/lthpc/student/xwb/VideoSymbolic/Summary"
-pipeline: {run_controlled_eval: true, run_rsa: false, run_cma: false, run_intervention: false, run_real_eval: false, run_pca: false, build_report: false}
+pipeline: {run_controlled_eval: true, run_rsa: false, run_cma: false, run_intervention: false, run_real_eval: false, run_pca: false, run_pca_relative_absolute: false, build_report: false}
 model:
   checkpoints_root: "/home/lthpc/student/xwb/Checkpoints"
   models: ["qwen2_5_vl"]
