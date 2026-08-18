@@ -134,3 +134,9 @@
 | 128 | 2026-08-18 | confirmation | L40 video dominance=`.75`、CI `[.5833,.9167]`；L48 text dominance=`.75`、CI `[.5417,.9167]`；switch=`1.5`、CI `[1.1667,1.7917]`，L3/L40/L44/L48 joint 均 24/24，handoff 四端点全过。 |
 | 129 | 2026-08-18 | confirmation | L44 有 8 个 neither-partial-but-joint 组，跨 4 dimensions 和两种格式；joint-best-partial=`.3333`、CI `[.1667,.5417]`，真实视频 coherence 三端点独立确认。 |
 | 130 | 2026-08-18 | falsification/outer-loop | secondary exact-hybrid 严格失败：L44 dominance=`-.20833`，比冻结下界 `-.20` 多一个样本。主张收缩为 variable transition zone；方向 BROADEN 到本地 Qwen3-VL-8B-Instruct 的架构相对层复验。 |
+| 131 | 2026-08-18 | protocol | 预注册 H5.4：固定 H5.3 的 100 个视频，用 8B L22/L25/L27 对齐 32B L40/L44/L48 的相对深度；行为门槛后确认 handoff 与 L25 coherence。 |
+| 132 | 2026-08-18 | execution | 8B 完成 100/100 baselines、23 个 reversal-sensitive、230 interventions、零失败；覆盖 5 dimensions 和 binary/MC，frame hash/layout/shape/hook/parse 全部通过。 |
+| 133 | 2026-08-18 | behavior | 8B 原序准确率 `.63`、逆序按原标签 `.52`，delta=`-.11`、CI `[-.20,-.02]`；instability=`.23`、CI `[.15,.31]`，行为激发充分。 |
+| 134 | 2026-08-18 | falsification | relative-depth transfer 拒绝：L22 video-minus-text=`-.9130`、CI `[-1,-.7826]`，L27 text dominance=`.9565`，但 L22→L27 switch 仅 `.0435`、CI `[0,.1304]`。joint 四层均 23/23。 |
+| 135 | 2026-08-18 | falsification | L25 text-only 已恢复 23/23，best partial=joint=23/23，incompatibility=0、coherence gain=0；32B transition-zone coherence 不在相对深度迁移到 8B。 |
+| 136 | 2026-08-18 | cross-model/outer-loop | 8B/32B instability 接近 `.23/.24`，但敏感组仅共享 11、Jaccard=`.3056`；原序/逆序答案一致率 `.75/.77`。方向 DEEPEN：旧 8B-sensitive 仅做更早层 discovery，再用 H5.1 视频独立确认。 |

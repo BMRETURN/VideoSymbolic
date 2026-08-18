@@ -106,6 +106,10 @@
 - 独立 handoff 四端点全部通过：L40 video dominance=`0.75`、CI `[0.5833,0.9167]`；L48 text dominance=`0.75`、CI `[0.5417,0.9167]`；L40→L48 switch=`1.50`、CI `[1.1667,1.7917]`。这把 H5.2 的探索曲线升级为新视频上的 architecture-aware causal confirmation。
 - 独立 real-video coherence 三端点也全部通过：L44 有 8 个 neither-partial-but-joint incompatibilities，覆盖 4 dimensions 和两种格式；joint 从 per-group best partial 的 `16/24` 提升到 `24/24`，gain=`0.3333`、CI `[0.1667,0.5417]`。
 - secondary exact-hybrid endpoint 严格失败：L44 video-minus-text=`-0.2083`，仅比预注册 `[-0.20,+0.20]` 下界多一个组，CI `[-0.4583,0.0417]`。因此 L44 应称为跨样本变化且轻微 text-leading 的 transition zone，不能称 population-exact balance point。
+- H5.4 首次正式测试 `Qwen3-VL-8B-Instruct`，固定复用 H5.3 的 100 个刺激。23 个 reversal-sensitive 组覆盖全部维度和两种格式，230 次干预零失败，所有行为、身份、frame hash、layout、解析和 joint reachability 门槛通过。
+- 32B→8B 的相对深度 handoff 迁移被明确拒绝：8B L22（相对深度 `.611`）已经是 video-minus-text=`-0.9130`、CI `[-1,-0.7826]`；L27 text dominance=`0.9565`，但 L22→L27 switch 仅 `0.0435`、CI `[0,0.1304]`。这不是不可达，因为 L3/L22/L25/L27 joint 都为 `23/23`。
+- L25 coherence 同样不迁移：text-only 已恢复 `23/23`，best partial 与 joint 相同，incompatibility 和 gain 都为零。因而模型族共享 late text sufficiency，但 boundary 与 coherence zone 既不按绝对层也不按相对深度保持不变。
+- 8B 与 32B 的 aggregate instability 几乎相同（`.23` vs `.24`），但 8B 的 23 个和 32B 的 24 个敏感视频只共享 11 个，union=36、Jaccard=`.3056`；相同总体脆弱度可以由高度不同的逐样本失败集合产生。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -150,4 +154,4 @@
 
 ## Optimization Trajectory
 
-H5.3 已在新唯一视频上同时确认 architecture-aware handoff 与 L44 cross-region coherence：L40 视觉所有权、L48 文本所有权和 L44 joint compatibility 形成连贯的真实视频机制链。精确 L44 hybrid 被拒绝，提示 transition timing 随样本变化。下一步用 36 层 `Qwen3-VL-8B-Instruct` 做行为门槛与相对深度复验，区分该机制是 32B 特性还是 Qwen3-VL 家族规律；TOC-Bench 待网络恢复后作为第二外部集。
+H5.4 表明 Qwen3-VL 家族共享 late text sufficiency，却不共享尺度不变的 handoff 边界：8B 在相对深度 61% 已进入 text plateau，而 32B 到 62.5% 仍由 video state 主导；transition-zone coherence 也随之移动。下一步在固定 8B-sensitive 组上扫描更早的 post-DeepStack 层作为 discovery，再用 H5.1 的另一批 100 个视频确认 8B 边界；TOC-Bench 待网络恢复后作为第二外部集。

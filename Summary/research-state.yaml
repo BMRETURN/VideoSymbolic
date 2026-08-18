@@ -55,7 +55,7 @@ hypotheses:
     priority: medium
   - id: H5
     statement: "受控视频中识别的绑定电路可预测 TOC-Bench/NarrativeTrack 上的真实错误，并可训练时零成本修复一部分错误。"
-    status: independent_real_handoff_and_coherence_confirmed_l44_exact_hybrid_rejected
+    status: 32b_real_handoff_coherence_confirmed_8b_relative_transfer_rejected_earlier_handoff
     priority: high
 
 experiments:
@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 35
+  total_runs: 36
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -401,11 +401,26 @@ experiments:
       secondary_l44_hybrid: "dominance=-.208333 outside frozen [-.20,.20] by one group; failed"
       outcome: "independent-natural-video-handoff-and-coherence-confirmed-exact-l44-hybrid-rejected"
       interpretation: "On fully independent videos, causal ownership switches sharply from video tokens at L40 to post-video text at L48, while joint state compatibility is independently required at L44. L44 is a variable transition zone with mild text dominance rather than a population-exact balance point."
+    - run_id: "research_h54_qwen3_8b_relative_handoff_20260818_203523"
+      hypothesis: H5.4
+      model: "Qwen3-VL-8B-Instruct"
+      data: "fixed H5.3 100-video set; paired model-axis replication"
+      completion: "100/100 baselines; 23 reversal-sensitive; 230 interventions; zero failures; all execution gates passed"
+      behavior: "original accuracy=.63; reversed-on-original-label=.52; delta=-.11 CI=[-.20,-.02]; instability=.23 CI=[.15,.31]"
+      relative_mapping: "8B L22/L25/L27 correspond to 32B L40/L44/L48"
+      l22_video_dominance: "-.913043; CI=[-1,-.782609]; opposite predicted direction"
+      l27_text_dominance: ".956522; CI=[.869565,1]; passed"
+      relative_switch: ".043478; CI=[0,.130435]; failed"
+      reachability: "L3/L22/L25/L27 joint original agreement=23/23; passed"
+      l25_coherence: "best partial=23/23; incompatible=0; gain=0; failed"
+      cross_model: "8B/32B instability=.23/.24; shared sensitive=11; union=36; Jaccard=.305556; original/reversed answer agreement=.75/.77"
+      outcome: "relative-depth-handoff-and-coherence-transfer-rejected-earlier-8b-text-plateau"
+      interpretation: "Qwen3-VL-8B is already strongly text-dominant by relative depth .61 and remains on a text-only plateau through .75. Similar aggregate instability masks low per-video overlap with 32B. The family shares late text sufficiency but not a scale-invariant boundary or transition-zone location."
 
 outer_loop:
-  cycle: 23
-  last_direction: broaden-architecture-aware-handoff-to-qwen3-vl-8b
-  last_reflection: "H5.3 independently confirms the architecture-aware natural-video handoff on 100 new unique videos: L40 video dominance=.75, L48 text dominance=.75, and switch=1.5, with all paired-bootstrap CI lower bounds positive and all post-DeepStack joint controls exact. It also independently confirms L44 cross-region coherence: eight incompatibilities across four dimensions and both formats are resolved, joint-best-partial=.3333 CI=[.1667,.5417]. The secondary exact-hybrid endpoint narrowly fails because L44 dominance=-.2083, refining L44 into a variable mildly text-leading transition zone rather than an exact balance point. Broaden next to the available 36-layer Qwen3-VL-8B-Instruct using a behavior gate and architecture-relative layers; keep TOC-Bench as the second external dataset when acquisition resumes."
+  cycle: 24
+  last_direction: locate-earlier-qwen3-vl-8b-natural-handoff
+  last_reflection: "H5.4 passes every behavioral, identity, parsing, hook, and joint-reachability gate but decisively rejects relative-depth transfer from 32B: at 8B L22, video-minus-text=-.913 CI=[-1,-.783], and L22-L27 switch=.043 CI=[0,.130]. L25 has no partial incompatibility because text-only already restores 23/23. Thus late text sufficiency generalizes, while absolute and relative boundary locations and coherence zones do not. Aggregate reversal instability is nearly equal (.23 vs .24), yet sensitive-video Jaccard is only .306, exposing model-specific failure allocation. Use the frozen 8B-sensitive groups only as discovery to scan earlier post-DeepStack layers, then confirm the selected 8B boundary on the independent H5.1 video set."
 
 workspace:
   findings: "Summary/findings.md"
