@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
 from analyze_h114_token_locus import analyze
-from probe_residual_token_locus import condition_specs
+from probe_residual_token_locus import condition_specs, parse_layers
 
 
 class H114TokenLocusTests(unittest.TestCase):
@@ -24,6 +24,13 @@ class H114TokenLocusTests(unittest.TestCase):
         self.assertEqual(len(specs["l19_video_early_quarter"]["positions"]), 128)
         self.assertEqual(len(specs["l19_video_late_three_quarters"]["positions"]), 384)
         self.assertEqual(len(specs["l19_final_token"]["positions"]), 1)
+
+    def test_dynamic_core_conditions(self) -> None:
+        video = np.arange(2, 514, dtype=np.int64)
+        specs = condition_specs(video, 578, layers=[28, 44, 63], include_middle_controls=False)
+        self.assertEqual(len(specs), 9)
+        self.assertEqual({row["layer"] for row in specs}, {28, 44, 63})
+        self.assertEqual(parse_layers("28,44,63"), [28, 44, 63])
 
     def test_synthetic_screen_selects_video_locus(self) -> None:
         video = np.arange(2, 514, dtype=np.int64)

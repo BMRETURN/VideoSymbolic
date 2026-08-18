@@ -26,13 +26,28 @@ LAYERS = [12, 19, 27]
 VIDEO_TOKEN_ID = 151656
 
 
-def condition_specs(video_positions: np.ndarray, sequence_length: int) -> list[dict[str, Any]]:
+def parse_layers(value: str) -> list[int]:
+    layers = [int(item.strip()) for item in value.split(",") if item.strip()]
+    if len(layers) != 3 or len(set(layers)) != 3 or layers != sorted(layers):
+        raise argparse.ArgumentTypeError("--layers must contain three unique ascending indices")
+    if layers[0] < 0:
+        raise argparse.ArgumentTypeError("--layers cannot contain negative indices")
+    return layers
+
+
+def condition_specs(
+    video_positions: np.ndarray,
+    sequence_length: int,
+    layers: list[int] | None = None,
+    include_middle_controls: bool = True,
+) -> list[dict[str, Any]]:
     if len(video_positions) != 512:
         raise ValueError(f"Expected 512 video positions, found {len(video_positions)}")
+    layers = LAYERS if layers is None else layers
     post_video = np.arange(int(video_positions[-1]) + 1, sequence_length, dtype=np.int64)
     full = np.arange(sequence_length, dtype=np.int64)
     specs = []
-    for layer in LAYERS:
+    for layer in layers:
         specs.extend(
             [
                 {"condition": f"l{layer}_video_all", "layer": layer, "positions": video_positions},
@@ -40,25 +55,27 @@ def condition_specs(video_positions: np.ndarray, sequence_length: int) -> list[d
                 {"condition": f"l{layer}_full_sequence", "layer": layer, "positions": full},
             ]
         )
-    specs.extend(
-        [
-            {
-                "condition": "l19_video_early_quarter",
-                "layer": 19,
-                "positions": video_positions[:128],
-            },
-            {
-                "condition": "l19_video_late_three_quarters",
-                "layer": 19,
-                "positions": video_positions[128:],
-            },
-            {
-                "condition": "l19_final_token",
-                "layer": 19,
-                "positions": np.array([sequence_length - 1], dtype=np.int64),
-            },
-        ]
-    )
+    if include_middle_controls:
+        middle = layers[1]
+        specs.extend(
+            [
+                {
+                    "condition": f"l{middle}_video_early_quarter",
+                    "layer": middle,
+                    "positions": video_positions[:128],
+                },
+                {
+                    "condition": f"l{middle}_video_late_three_quarters",
+                    "layer": middle,
+                    "positions": video_positions[128:],
+                },
+                {
+                    "condition": f"l{middle}_final_token",
+                    "layer": middle,
+                    "positions": np.array([sequence_length - 1], dtype=np.int64),
+                },
+            ]
+        )
     return specs
 
 
@@ -96,9 +113,10 @@ def generate_with_residual_patch(
     import torch
 
     layer_module = runner.layers[layer]
-    position_tensor = torch.from_numpy(positions).to(runner.device, dtype=torch.long)
+    layer_device = next(layer_module.parameters()).device
+    position_tensor = torch.from_numpy(positions).to(layer_device, dtype=torch.long)
     donor_tensor = torch.from_numpy(donor_sequence[positions]).to(
-        runner.device, dtype=next(layer_module.parameters()).dtype
+        layer_device, dtype=next(layer_module.parameters()).dtype
     )
     state = {"patched": 0}
 
@@ -135,7 +153,10 @@ def run_screen(
     output_dir: Path,
     fps: float,
     max_new_tokens: int,
+    layers: list[int] | None = None,
+    core_only: bool = False,
 ) -> dict[str, Any]:
+    layers = LAYERS if layers is None else layers
     checkpoint_dir = output_dir / "group_checkpoints"
     checkpoint_dir.mkdir(parents=True, exist_ok=True)
     failures = []
@@ -157,8 +178,13 @@ def run_screen(
             if not np.array_equal(transient_ids, persistent_ids):
                 raise ValueError(f"Input IDs are not aligned for {group_id}")
             video_positions = np.flatnonzero(persistent_ids == VIDEO_TOKEN_ID).astype(np.int64)
-            specs = condition_specs(video_positions, len(persistent_ids))
-            donor_sequences = capture_residual_inputs(runner, transient_inputs, LAYERS)
+            specs = condition_specs(
+                video_positions,
+                len(persistent_ids),
+                layers=layers,
+                include_middle_controls=not core_only,
+            )
+            donor_sequences = capture_residual_inputs(runner, transient_inputs, layers)
             persistent_text = generate_unpatched(runner, persistent_inputs, max_new_tokens)
             transient_text = generate_unpatched(runner, transient_inputs, max_new_tokens)
             persistent_parsed = parse_answer_by_space(persistent_text, COLORS)
@@ -210,6 +236,8 @@ def run_screen(
         "surface": "decoder_layer_input_residual",
         "alpha": 1.0,
         "video_token_id": VIDEO_TOKEN_ID,
+        "layers": layers,
+        "core_only": core_only,
         "rows": rows,
         "failures": failures,
     }
@@ -227,6 +255,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-groups", type=int, default=24)
     parser.add_argument("--fps", type=float, default=4.0)
     parser.add_argument("--max-new-tokens", type=int, default=8)
+    parser.add_argument("--layers", type=parse_layers, default=LAYERS)
+    parser.add_argument("--core-only", action="store_true")
     parser.add_argument("--output-dir", type=Path, required=True)
     return parser.parse_args()
 
@@ -246,7 +276,19 @@ def main() -> None:
     runner = VideoModelRunner(args.model_key, args.checkpoints_root)
     try:
         runner.load()
-        result = run_screen(runner, pairs, args.output_dir, args.fps, args.max_new_tokens)
+        if args.layers[-1] >= runner.num_layers:
+            raise ValueError(
+                f"Requested layer {args.layers[-1]} but {args.model_key} has {runner.num_layers} layers"
+            )
+        result = run_screen(
+            runner,
+            pairs,
+            args.output_dir,
+            args.fps,
+            args.max_new_tokens,
+            layers=args.layers,
+            core_only=args.core_only,
+        )
         print(
             json.dumps(
                 {key: result[key] for key in ["num_groups", "num_completed_groups", "failures"]},
