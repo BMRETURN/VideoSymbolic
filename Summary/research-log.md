@@ -51,3 +51,8 @@
 | 45 | 2026-08-18 | audit | strongest-control guardrail 失败：L19H15 为 15 repairs/0 regressions，超过 H23；candidate-minus-H15=-0.0625, CI=[-0.14583,0]。确认的是 L19 多头生成修复，不是 H23 单头唯一性。 |
 | 46 | 2026-08-18 | mechanism | same-selection shuffled donor 仅 2 repairs，而 matched 为 12；opposite donor 有 8 regressions。selection prompt 的抽象迁移与 attribute generation 的 content-matched sufficiency 出现粒度分离。 |
 | 47 | 2026-08-18 | outer-loop | 方向 DEEPEN：使用 H1.7 seed 中尚未运行的 H15 alpha=4 做交叉确认，并比较 H15/H23 与 donor 特异性，检验同层功能分化。 |
+| 48 | 2026-08-18 | protocol | 预注册 H1.11：H15 由 H1.10 选择，在 H1.7 seed 上首次运行 alpha=4 matched/same/opposite；H23 使用冻结 H1.9 输出做逐组比较。 |
+| 49 | 2026-08-18 | confirmation | H15 交叉确认通过：11→20/24、9 repairs/0 regressions、p=0.00195；H15-minus-H23=0.16667, CI=[0.04167,0.33333]。 |
+| 50 | 2026-08-18 | confirmation | H15 matched-minus-opposite=0.41667, CI=[0.20833,0.625]；same donor 保留 6 repairs，opposite 为 0 repairs/1 regression。全部 H1.11 端点通过。 |
+| 51 | 2026-08-18 | mechanism | selection-logit 上 H23>H15（0.17969 vs 0.08333），attribute generation repair 上 H15>H23（9 vs 5），支持 L19 内 query-dependent functional crossover。 |
+| 52 | 2026-08-18 | outer-loop | 方向 DEEPEN：从 sufficiency 转向 necessity，在 persistent 视频上反向移植 transient H15/H23 状态，并测试联合替换的冗余/协同。 |

@@ -39,7 +39,7 @@ hypotheses:
     priority: high
   - id: H1
     statement: "VideoLM 使用稀疏且阶段化的时间实体绑定电路，身份检索先于身份选择和属性提取。"
-    status: l19_generation_rescue_confirmed_single_head_uniqueness_rejected
+    status: l19_h15_h23_functional_crossover_confirmed_necessity_pending
     priority: high
   - id: H2
     statement: "跨遮挡与交叉运动时，模型错误源于时间实体索引崩溃，而非末端语言解码失败。"
@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 19
+  total_runs: 20
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -218,11 +218,20 @@ experiments:
       same_selection_transfer: "2 repairs; 0 regressions"
       outcome: "generation-rescue-and-donor-specificity-confirmed-single-head-uniqueness-rejected"
       interpretation: "Amplified persistent states causally repair attribute generation without regressions, but the strongest head is H15 rather than H23. Behavioral access is distributed within L19 and requires content-matched donors."
+    - run_id: "research_h111_h15_crossover_20260818_103736"
+      hypothesis: H1.11
+      model: "Qwen2.5-VL-7B-Instruct"
+      h15_alpha4: "11/24 -> 20/24; repairs=9; regressions=0; one-sided p=0.001953"
+      h15_over_h23: "0.166667; CI=[0.041667,0.333333]"
+      h15_semantic_specificity: "matched-minus-opposite=0.416667; CI=[0.208333,0.625]"
+      selection_logit_crossover: "H23 marker contrast=0.179688; H15=0.083333"
+      outcome: "h15-h23-functional-crossover-confirmed"
+      interpretation: "H23 is the stronger selection-logit head while H15 is the stronger attribute-generation actuator. Both are semantic, but behavioral access is query-dependent within L19."
 
 outer_loop:
-  cycle: 9
+  cycle: 10
   last_direction: deepen
-  last_reflection: "H1.10 independently confirms alpha=4 generation rescue and strong donor semantics, closing 60% of the transient-to-persistent gap. L19H15 outperforms H23, so the mechanism is a distributed L19 pathway rather than a unique head; cross-confirm H15 next."
+  last_reflection: "H1.11 cross-confirms that H15 is stronger for attribute generation while H23 is stronger for selection logits, with semantic donor specificity in both. Next establish necessity and H15/H23 redundancy by reverse transient-to-persistent replacement."
 
 workspace:
   findings: "Summary/findings.md"
