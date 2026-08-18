@@ -83,6 +83,10 @@ def analyze(
     controls = [condition for condition in vectors if condition.startswith(CONTROL_PREFIXES)]
     control_mean = np.mean(np.stack([vectors[condition] for condition in controls], axis=0), axis=0)
     head_contrast = bootstrap_mean_ci(vectors[CANDIDATE] - control_mean, seed, resamples)
+    strongest_control = max(controls, key=lambda condition: summaries[condition]["net_gain"])
+    strongest_contrast = bootstrap_mean_ci(
+        vectors[CANDIDATE] - vectors[strongest_control], seed + 2, resamples
+    )
     semantic_contrast = bootstrap_mean_ci(vectors[CANDIDATE] - vectors[OPPOSITE], seed + 1, resamples)
     matched = summaries[CANDIDATE]
     endpoints = {
@@ -111,6 +115,9 @@ def analyze(
             "candidate": CANDIDATE,
             "controls": controls,
             "candidate_minus_control_mean": head_contrast,
+            "strongest_control": strongest_control,
+            "strongest_control_summary": summaries[strongest_control],
+            "candidate_minus_strongest_control": strongest_contrast,
         },
         "semantic_specificity": {
             "matched": CANDIDATE,
@@ -118,6 +125,15 @@ def analyze(
             "matched_minus_opposite": semantic_contrast,
         },
         "secondary_same_selection": summaries[SAME],
+        "interpretation_guardrails": {
+            "no_control_matches_candidate": bool(
+                summaries[strongest_control]["net_gain"] < summaries[CANDIDATE]["net_gain"]
+            ),
+            "single_head_specificity_supported": bool(
+                endpoints["same_strength_head_specificity"]
+                and summaries[strongest_control]["net_gain"] < summaries[CANDIDATE]["net_gain"]
+            ),
+        },
         "endpoints": endpoints,
     }
 
@@ -128,6 +144,9 @@ def render_markdown(result: dict[str, Any]) -> str:
     matched = summaries[CANDIDATE]
     head = result["head_specificity"]["candidate_minus_control_mean"]
     semantic = result["semantic_specificity"]["matched_minus_opposite"]
+    strongest_name = result["head_specificity"]["strongest_control"]
+    strongest = result["head_specificity"]["strongest_control_summary"]
+    strongest_contrast = result["head_specificity"]["candidate_minus_strongest_control"]
     lines = [
         "# H1.10 Held-Out Amplified Rescue Confirmation",
         "",
@@ -162,6 +181,16 @@ def render_markdown(result: dict[str, Any]) -> str:
         lines.append(
             f"- `{condition}`: {json.dumps(summaries[condition]['patched_answer_counts'], sort_keys=True)}"
         )
+    lines.extend(
+        [
+            "",
+            "## Strongest-Control Guardrail",
+            "",
+            f"- Strongest individual control: `{strongest_name}`, repairs={strongest['repairs']}, regressions={strongest['regressions']}, net={strongest['net_gain']:.4f}.",
+            f"- Candidate minus strongest control: {strongest_contrast['mean']:.6f}, CI=[{strongest_contrast['ci_low']:.6f}, {strongest_contrast['ci_high']:.6f}].",
+            f"- Single-head specificity supported: `{result['interpretation_guardrails']['single_head_specificity_supported']}`.",
+        ]
+    )
     lines.extend(
         [
             "",

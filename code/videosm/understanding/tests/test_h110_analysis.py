@@ -79,6 +79,7 @@ class H110AnalysisTests(unittest.TestCase):
         self.assertTrue(result["endpoints"]["amplified_rescue_replication"])
         self.assertTrue(result["endpoints"]["same_strength_head_specificity"])
         self.assertTrue(result["endpoints"]["same_strength_semantic_specificity"])
+        self.assertTrue(result["interpretation_guardrails"]["single_head_specificity_supported"])
 
 
 if __name__ == "__main__":
