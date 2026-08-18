@@ -129,6 +129,28 @@ def analyze(probe: dict[str, Any], seed: int, resamples: int) -> dict[str, Any]:
 
     original_correct = [bool(row["original_correct"]) for row in baseline_rows]
     reversed_correct = [bool(row["reversed_correct_on_original_label"]) for row in baseline_rows]
+    original_correct_array = np.array(original_correct, dtype=np.float64)
+    reversed_correct_array = np.array(reversed_correct, dtype=np.float64)
+    sensitivity_array = np.array(
+        [bool(row["reversal_sensitive"]) for row in baseline_rows], dtype=np.float64
+    )
+    behavior_accuracy_change = bootstrap_mean_ci(
+        reversed_correct_array - original_correct_array, seed + 3, resamples
+    )
+    answer_instability = bootstrap_mean_ci(sensitivity_array, seed + 4, resamples)
+    transitions = Counter(
+        (bool(row["original_correct"]), bool(row["reversed_correct_on_original_label"]))
+        for row in sensitive_rows
+    )
+    partial_best_48 = np.maximum(vectors[v48], vectors[t48])
+    exploratory_coherence_48 = bootstrap_mean_ci(
+        vectors[j48] - partial_best_48, seed + 5, resamples
+    )
+    incompatible_48_ids = [
+        sensitive_ids[index]
+        for index in np.flatnonzero(partial_best_48 == 0)
+    ]
+    incompatible_48_rows = [lookup[(qa_id, v48)] for qa_id in incompatible_48_ids]
     by_slice: dict[str, dict[str, Any]] = {}
     slice_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for row in baseline_rows:
@@ -154,6 +176,14 @@ def analyze(probe: dict[str, Any], seed: int, resamples: int) -> dict[str, Any]:
             "reversed_accuracy_on_original_label": _rate(reversed_correct),
             "original_correct": sum(original_correct),
             "reversed_correct_on_original_label": sum(reversed_correct),
+            "paired_accuracy_change_reversed_minus_original": behavior_accuracy_change,
+            "answer_instability_rate": answer_instability,
+            "sensitive_correctness_transitions": {
+                "correct_to_wrong": int(transitions[(True, False)]),
+                "wrong_to_correct": int(transitions[(False, True)]),
+                "wrong_to_wrong": int(transitions[(False, False)]),
+                "correct_to_correct": int(transitions[(True, True)]),
+            },
             "original_answer_counts": dict(sorted(Counter(str(row["original_parsed"]) for row in baseline_rows).items())),
             "reversed_answer_counts": dict(sorted(Counter(str(row["reversed_parsed"]) for row in baseline_rows).items())),
             "by_slice": by_slice,
@@ -173,6 +203,15 @@ def analyze(probe: dict[str, Any], seed: int, resamples: int) -> dict[str, Any]:
         },
         "prefix_max_abs_diff": prefix_max_abs,
         "partition_valid": partition_valid,
+        "exploratory_l48_coherence": {
+            "joint_minus_best_partial": exploratory_coherence_48,
+            "best_partial_agreement": float(partial_best_48.mean()) if len(partial_best_48) else 0.0,
+            "joint_agreement": condition_rates[j48]["original_reference_agreement"],
+            "num_incompatible_resolved": len(incompatible_48_ids),
+            "dimensions": sorted({str(row["dimension"]) for row in incompatible_48_rows}),
+            "formats": sorted({str(row["question_type"]) for row in incompatible_48_rows}),
+            "qa_ids": incompatible_48_ids,
+        },
         "endpoints": endpoints,
     }
 
@@ -193,6 +232,7 @@ def render_markdown(result: dict[str, Any]) -> str:
         "",
         f"- Original accuracy: `{behavior['original_correct']}/100`.",
         f"- Reversed accuracy on original labels: `{behavior['reversed_correct_on_original_label']}/100`.",
+        f"- Answer instability: `{behavior['answer_instability_rate']['mean']:.3f}`; accuracy change `{behavior['paired_accuracy_change_reversed_minus_original']['mean']:.3f}`.",
         "",
         "## Confirmatory Endpoints",
         "",
@@ -226,6 +266,11 @@ def render_markdown(result: dict[str, Any]) -> str:
         )
     lines.extend(
         [
+            "",
+            "## Exploratory Coherence",
+            "",
+            f"- L48 joint-minus-best-partial: `{result['exploratory_l48_coherence']['joint_minus_best_partial']['mean']:.6f}`; CI `[{result['exploratory_l48_coherence']['joint_minus_best_partial']['ci_low']:.6f}, {result['exploratory_l48_coherence']['joint_minus_best_partial']['ci_high']:.6f}]`.",
+            f"- Resolved incompatible groups: `{result['exploratory_l48_coherence']['num_incompatible_resolved']}` across `{len(result['exploratory_l48_coherence']['dimensions'])}` dimensions and formats `{result['exploratory_l48_coherence']['formats']}`.",
             "",
             "## Guardrail",
             "",

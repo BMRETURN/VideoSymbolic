@@ -91,6 +91,8 @@ class H51NarrativeTrackHandoffTest(unittest.TestCase):
         self.assertTrue(result["execution_gates"]["all_execution_gates"])
         self.assertTrue(result["endpoints"]["all_confirmatory"])
         self.assertEqual(result["reversal_sensitive"]["n"], 30)
+        self.assertIn("answer_instability_rate", result["behavior"])
+        self.assertIn("joint_minus_best_partial", result["exploratory_l48_coherence"])
 
 
 if __name__ == "__main__":
