@@ -41,6 +41,12 @@ MODEL_SPECS: dict[str, ModelSpec] = {
     "qwen3_vl_2b_thinking": ModelSpec(
         "qwen3_vl_2b_thinking", "Qwen3-VL-2B-Thinking", "qwen3_vl", True
     ),
+    "qwen3_vl_8b_instruct": ModelSpec(
+        "qwen3_vl_8b_instruct", "Qwen3-VL-8B-Instruct", "qwen3_vl"
+    ),
+    "qwen3_vl_8b_thinking": ModelSpec(
+        "qwen3_vl_8b_thinking", "Qwen3-VL-8B-Thinking", "qwen3_vl", True
+    ),
     "qwen3_vl_32b_instruct": ModelSpec(
         "qwen3_vl_32b_instruct", "Qwen3-VL-32B-Instruct", "qwen3_vl"
     ),
