@@ -119,6 +119,31 @@ def paired_metric(
     }
 
 
+def direction_stratification(
+    transient: dict[str, dict[tuple[int, int], float]],
+    persistent: dict[str, dict[tuple[int, int], float]],
+    manifest: list[dict[str, Any]],
+    selector: Callable[[dict[tuple[int, int], float]], float],
+    seed: int,
+    resamples: int,
+) -> dict[str, Any]:
+    labels = {str(row["group_id"]): str(row["a1_selection"]).lower() for row in manifest}
+    result: dict[str, Any] = {}
+    for offset, label in enumerate(["left", "right"]):
+        group_ids = sorted(x for x in transient if labels.get(x) == label)
+        if not group_ids:
+            result[label] = {"n": 0}
+            continue
+        result[label] = paired_metric(
+            {x: transient[x] for x in group_ids},
+            {x: persistent[x] for x in group_ids},
+            selector,
+            seed + offset,
+            resamples,
+        )
+    return result
+
+
 def head_rank(result: dict[str, Any], layer: int, head: int) -> int | None:
     for index, item in enumerate(result.get("top_heads", []), start=1):
         if int(item["layer"]) == layer and int(item["head"]) == head:
@@ -205,6 +230,15 @@ def analyze(
     )
     selected_head["persistent_rank"] = head_rank(selection_persistent, 19, 23)
     cma["temporal_id_selection"]["head_L19H23"] = selected_head
+    cma_manifest = load_jsonl(transient_root / "data_controlled" / "controlled_cma_manifest.jsonl")
+    cma["temporal_id_selection"]["head_L19H23_direction_audit"] = direction_stratification(
+        selection_transient_groups,
+        selection_persistent_groups,
+        cma_manifest,
+        lambda scores: scores[(19, 23)],
+        seed + 200,
+        resamples,
+    )
 
     behavior_attribute = behavior["attribute_tracking"]
     behavior_spatial = behavior["spatial_tracking"]
@@ -299,6 +333,17 @@ def render_markdown(result: dict[str, Any]) -> str:
         lines.append(
             f"| {name} | {item['transient_mean']:.6f} | {item['persistent_mean']:.6f} | "
             f"{diff['mean']:.6f} | [{diff['ci_low']:.6f}, {diff['ci_high']:.6f}] |"
+        )
+    lines.extend(["", "## Direction Audit for L19H23", ""])
+    lines.append("| Original selection answer | Difference | 95% CI | Positive / zero groups |")
+    lines.append("|---|---:|---:|---:|")
+    for label, item in selection["head_L19H23_direction_audit"].items():
+        if not item["n"]:
+            continue
+        diff = item["difference"]
+        lines.append(
+            f"| {label} | {diff['mean']:.6f} | [{diff['ci_low']:.6f}, {diff['ci_high']:.6f}] | "
+            f"{item['num_positive_differences']} / {item['num_zero_differences']} |"
         )
     if "discovery_confirmation_stability" in result:
         lines.extend(["", "## Discovery-to-Confirmation Ranking Stability", ""])

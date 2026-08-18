@@ -12,7 +12,13 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
-from analyze_paired_cma import behavior_comparison, bootstrap_mean_ci, group_score_maps, paired_metric
+from analyze_paired_cma import (
+    behavior_comparison,
+    bootstrap_mean_ci,
+    direction_stratification,
+    group_score_maps,
+    paired_metric,
+)
 
 
 class PairedCmaAnalysisTests(unittest.TestCase):
@@ -61,6 +67,17 @@ class PairedCmaAnalysisTests(unittest.TestCase):
             resamples=100,
         )
         self.assertEqual(result["difference"]["mean"], 1.0)
+
+        direction = direction_stratification(
+            transient,
+            persistent,
+            [{"group_id": "g0", "a1_selection": "left"}],
+            lambda scores: scores[(19, 23)],
+            seed=3,
+            resamples=100,
+        )
+        self.assertEqual(direction["left"]["difference"]["mean"], 1.0)
+        self.assertEqual(direction["right"]["n"], 0)
 
 
 if __name__ == "__main__":
