@@ -39,7 +39,7 @@ hypotheses:
     priority: high
   - id: H1
     statement: "VideoLM 使用稀疏且阶段化的时间实体绑定电路，身份检索先于身份选择和属性提取。"
-    status: l48_cross_region_coherence_restoration_confirmed_color_generalization_pending
+    status: l48_color_relation_general_cross_region_coherence_confirmed
     priority: high
   - id: H2
     statement: "跨遮挡与交叉运动时，模型错误源于时间实体索引崩溃，而非末端语言解码失败。"
@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 30
+  total_runs: 31
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -338,11 +338,25 @@ experiments:
       prefix_control: "persistent agreement=48/48; off-palette=0; residual max_abs_diff=0"
       outcome: "l48-cross-region-coherence-restoration-confirmed"
       interpretation: "At the L48 handoff, donor video state is not always independently sufficient: jointly replacing video and downstream text restores all transient outputs and resolves every frozen off-palette case. Color-relation generality remains unconfirmed."
+    - run_id: "research_h117b_color_coherence_20260818_151700"
+      hypothesis: H1.17b
+      model: "Qwen3-VL-32B-Instruct"
+      data: "60 independent groups; seed 20260918; all 30 directed target/distractor color relations repeated twice"
+      behavior: "attribute 9/60->60/60; repairs=51; regressions=0; two-sided p=8.88e-16; parse=1.0"
+      completion: "60/60 groups; zero failures"
+      incompatible_partial_groups: "14 across 5 target colors and 10 directed relations"
+      best_partial_transient_agreement: "46/60=0.766667"
+      joint_transient_agreement: "60/60=1.0"
+      coherence_restoration: "0.233333; paired-bootstrap CI=[0.133333,0.35]"
+      off_manifold_breadth: "5 gray groups across red->green, orange->green, and green->orange"
+      prefix_control: "persistent agreement=60/60; off-palette=0; residual max_abs_diff=0"
+      outcome: "color-relation-general-l48-cross-region-coherence-confirmed"
+      interpretation: "Joint video-plus-downstream state replacement resolves every partial incompatibility across diverse color relations. The handoff requires compatible visual and textual states; partial mismatch can either preserve the recipient answer or yield an off-manifold color."
 
 outer_loop:
-  cycle: 19
-  last_direction: deepen-color-balanced-coherence
-  last_reflection: "H1.17 passes all five preregistered endpoints: joint video-plus-downstream replacement improves exact transient transfer from 43/48 to 48/48, paired-bootstrap CI excludes zero, and resolves all five frozen gray cases while a numerically invariant causal prefix is inert. Cross-region coherence at L48 is confirmed on the frozen set; the color-specific failure signature still requires an independent balanced replication before it can support a general code-compatibility claim."
+  cycle: 20
+  last_direction: broaden-real-video-external-validity
+  last_reflection: "H1.17b independently confirms the L48 coherence mechanism under exhaustive directed color-pair balance: joint transfer improves 46/60 to 60/60, CI excludes zero, and resolves 14 incompatibilities spanning five target colors and ten relations. Gray outputs also generalize beyond yellow/orange. The synthetic mechanism package is now strong enough; further color-case selection has diminishing value. Pivot to testing whether controlled-task circuit measures predict and repair real Web-video consistency errors."
 
 workspace:
   findings: "Summary/findings.md"

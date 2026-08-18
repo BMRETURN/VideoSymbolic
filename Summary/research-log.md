@@ -105,3 +105,9 @@
 | 99 | 2026-08-18 | confirmation | joint patch 对 transient 精确一致 `48/48`，最佳 partial 为 `43/48`；paired gain=`0.10417`，100k bootstrap CI=`[0.02083,0.1875]`。 |
 | 100 | 2026-08-18 | mechanism | 预先冻结的 5 个 gray case 在 joint patch 下全部恢复 transient orange，证明异常由 L48 donor video 与 recipient downstream text 的状态不相容引起，而不是任一局部状态单独编码 gray。 |
 | 101 | 2026-08-18 | outer-loop | H1.17 五端点全过，确认 L48 handoff 的跨区域 coherence requirement。方向 DEEPEN：用独立且颜色关系平衡的数据检验该机制是否超越 yellow→orange 特例。 |
+| 102 | 2026-08-18 | protocol | 预注册 H1.17b：新 seed 20260918，60 组覆盖全部 30 个有向 target→distractor 颜色关系各两次；行为门槛、机制激发门槛与五项端点分离。 |
+| 103 | 2026-08-18 | data | 新生成模式审计通过：六种 target/distractor 各 10 次，30 个有向关系各 2 次，target ID 与末帧左右均 30/30；60/60 paired prompt/label 和前四帧逐像素一致。 |
+| 104 | 2026-08-18 | behavior | 32B attribute `9/60→60/60`，51 repairs、0 regressions、双侧 exact `p=8.88e-16`、两臂解析 100%；行为门槛强通过。 |
+| 105 | 2026-08-18 | confirmation | 14 组两个 partial 都不能复现 transient，覆盖 5 种 target 和 10 个有向关系；interpretability gate 通过。joint=`60/60`，best partial=`46/60`，gain=`.23333`、CI=`[.13333,.35]`。 |
+| 106 | 2026-08-18 | mechanism | joint 修复 14/14 incompatibilities；prefix 保持 persistent 60/60 且 residual max diff=0。5 个 gray 组跨 red→green、orange→green、green→orange，排除 yellow→orange 特例。 |
+| 107 | 2026-08-18 | outer-loop | H1.17b 两门槛和五端点全过，确认颜色关系普适的 L48 cross-region coherence requirement。方向 BROADEN：转入真实 Web 视频外部效度与可修复性。 |

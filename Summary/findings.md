@@ -89,6 +89,10 @@
 - H1.17 在冻结的同一 48 组上通过全部五项确认端点。L48 joint video+downstream patch 对 transient 的精确一致率为 `48/48`，相对逐组最佳 partial 的 `43/48` 提升 `0.10417`，100,000 次配对 bootstrap CI `[0.02083,0.1875]`。
 - 5 个预先冻结的 off-palette `gray` case 在 joint patch 下全部恢复 transient `orange`；prefix-only 对照保持 persistent `48/48`、无 off-palette，且 transient/persistent 的 pre-video residual 最大绝对差为 `0`。这确认收益来自恢复 video/text 状态相容性，而不是更宽 patch 的一般扰动。
 - 当前证据把 32B handoff 从“单一区域所有权切换”推进为“所有权切换伴随短暂的跨区域 coherence requirement”：L48 的视觉与文本状态需要联合匹配，L52 的文本状态才独立充分。gray 签名仍只出现在 yellow→orange，必须做独立颜色平衡复验后才能主张通用的 code-compatibility failure。
+- H1.17b 用新 seed 和穷举式颜色关系平衡通过独立行为门槛：attribute `9/60→60/60`，51 repairs、0 regressions、双侧 exact `p=8.88e-16`、解析 100%。持续身份指针效应不依赖旧数据的三组固定相邻颜色对。
+- 机制激发门槛也通过：14 个组的 video-only 与 text-only patch 都无法复现 transient，覆盖 5 种目标颜色和 10 个有向 target→distractor 关系。joint patch 将 exact transfer 从 `46/60` 提到 `60/60`，差值 `0.23333`、CI `[0.13333,0.35]`，并修复 14/14 incompatibilities。
+- off-manifold `gray` 在 5 组中出现，跨 `red→green`、`orange→green`、`green→orange` 三种关系；其余 incompatibility 多保留 persistent 答案。因此 cross-region state mismatch 有至少两种可观测表型：离分布解码与 donor answer transfer failure。
+- prefix-only 保持 persistent `60/60`、无 off-palette，且 donor/recipient prefix residual 最大差为 `0`。H1.17b 因而确认 Qwen3-32B L48 的颜色关系普适 coherence requirement，而不是 patch 宽度或无关 prefix 扰动效应。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -132,4 +136,4 @@
 
 ## Optimization Trajectory
 
-H1.17 用 joint-vs-partial 干预确认 L48 的跨区域 coherence requirement：联合状态完整恢复 `48/48` transient 输出并消除 5/5 gray case。下一步 DEEPEN 到独立颜色平衡复验，区分普遍的状态相容性机制与 yellow→orange 特定表征几何。
+H1.17b 在独立、穷举颜色关系平衡数据上确认 L48 coherence requirement，并把 gray 从单一颜色特例扩展到三种有向关系。合成机制证据已形成“行为 pointer gap→跨模型 video-to-text handoff→32B 窄边界→handoff coherence”的完整链条。下一步 BROADEN 到真实 Web 视频，检验受控电路指标能否预测并修复对象一致性错误。

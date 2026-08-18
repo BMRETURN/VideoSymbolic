@@ -1,0 +1,329 @@
+{
+  "num_groups": 60,
+  "bootstrap_seed": 20260919,
+  "bootstrap_resamples": 100000,
+  "data_balance": {
+    "valid": true,
+    "target_counts": {
+      "blue": 10,
+      "green": 10,
+      "orange": 10,
+      "purple": 10,
+      "red": 10,
+      "yellow": 10
+    },
+    "distractor_counts": {
+      "blue": 10,
+      "green": 10,
+      "orange": 10,
+      "purple": 10,
+      "red": 10,
+      "yellow": 10
+    },
+    "num_directed_relations": 30,
+    "observations_per_relation": [
+      2
+    ]
+  },
+  "behavior": {
+    "spatial_tracking": {
+      "n": 60,
+      "transient_correct": 29,
+      "persistent_correct": 30,
+      "transient_accuracy": 0.48333333333333334,
+      "persistent_accuracy": 0.5,
+      "accuracy_delta": 0.016666666666666666,
+      "persistent_only": 1,
+      "transient_only": 0,
+      "sign_test": {
+        "discordant": 1,
+        "one_sided_p": 0.5,
+        "two_sided_p": 1.0
+      },
+      "transient_parse_rate": 1.0,
+      "persistent_parse_rate": 1.0,
+      "transient_answer_counts": {
+        "left": 1,
+        "right": 59
+      },
+      "persistent_answer_counts": {
+        "right": 60
+      }
+    },
+    "attribute_tracking": {
+      "n": 60,
+      "transient_correct": 9,
+      "persistent_correct": 60,
+      "transient_accuracy": 0.15,
+      "persistent_accuracy": 1.0,
+      "accuracy_delta": 0.85,
+      "persistent_only": 51,
+      "transient_only": 0,
+      "sign_test": {
+        "discordant": 51,
+        "one_sided_p": 4.440892098500626e-16,
+        "two_sided_p": 8.881784197001252e-16
+      },
+      "transient_parse_rate": 1.0,
+      "persistent_parse_rate": 1.0,
+      "transient_answer_counts": {
+        "blue": 12,
+        "green": 12,
+        "orange": 9,
+        "purple": 7,
+        "red": 11,
+        "yellow": 9
+      },
+      "persistent_answer_counts": {
+        "blue": 10,
+        "green": 10,
+        "orange": 10,
+        "purple": 10,
+        "red": 10,
+        "yellow": 10
+      }
+    },
+    "gates": {
+      "persistent_attribute_accuracy_ge_70pct": true,
+      "attribute_gain_ge_15pt": true,
+      "paired_two_sided_p_lt_005": true,
+      "attribute_parse_rates_ge_95pct": true,
+      "all_behavior_gates": true
+    },
+    "limitation_classification": "qualified_for_residual_handoff"
+  },
+  "interpretability_gate": {
+    "passed": true,
+    "num_incompatible": 14,
+    "target_colors": [
+      "blue",
+      "green",
+      "orange",
+      "purple",
+      "red"
+    ],
+    "directed_relations": [
+      "blue->green",
+      "blue->yellow",
+      "green->blue",
+      "green->orange",
+      "orange->green",
+      "purple->orange",
+      "purple->red",
+      "purple->yellow",
+      "red->green",
+      "red->orange"
+    ]
+  },
+  "rates": {
+    "best_partial_transient_agreement": 0.7666666666666667,
+    "joint_transient_agreement": 1.0,
+    "joint_parse_rate": 1.0,
+    "incompatibility_resolution_rate": 1.0,
+    "prefix_persistent_agreement": 1.0,
+    "prefix_off_palette_count": 0
+  },
+  "coherence_restoration_contrast": {
+    "mean": 0.23333333333333334,
+    "ci_low": 0.13333333333333333,
+    "ci_high": 0.35
+  },
+  "resolved_target_colors": [
+    "blue",
+    "green",
+    "orange",
+    "purple",
+    "red"
+  ],
+  "resolved_directed_relations": [
+    "blue->green",
+    "blue->yellow",
+    "green->blue",
+    "green->orange",
+    "orange->green",
+    "purple->orange",
+    "purple->red",
+    "purple->yellow",
+    "red->green",
+    "red->orange"
+  ],
+  "prefix_max_abs_diff": 0.0,
+  "incompatible_details": [
+    {
+      "group_id": "binding_0003",
+      "target_color": "red",
+      "distractor_color": "green",
+      "color_relation": "red->green",
+      "persistent_answer": "red",
+      "transient_answer": "green",
+      "video_patch_answer": "red",
+      "text_patch_answer": "gray (off-palette)",
+      "joint_patch_answer": "green",
+      "resolved": true
+    },
+    {
+      "group_id": "binding_0006",
+      "target_color": "blue",
+      "distractor_color": "green",
+      "color_relation": "blue->green",
+      "persistent_answer": "blue",
+      "transient_answer": "green",
+      "video_patch_answer": "blue",
+      "text_patch_answer": "blue",
+      "joint_patch_answer": "green",
+      "resolved": true
+    },
+    {
+      "group_id": "binding_0011",
+      "target_color": "orange",
+      "distractor_color": "green",
+      "color_relation": "orange->green",
+      "persistent_answer": "orange",
+      "transient_answer": "green",
+      "video_patch_answer": "gray (off-palette)",
+      "text_patch_answer": "gray (off-palette)",
+      "joint_patch_answer": "green",
+      "resolved": true
+    },
+    {
+      "group_id": "binding_0017",
+      "target_color": "purple",
+      "distractor_color": "orange",
+      "color_relation": "purple->orange",
+      "persistent_answer": "purple",
+      "transient_answer": "orange",
+      "video_patch_answer": "purple",
+      "text_patch_answer": "purple",
+      "joint_patch_answer": "orange",
+      "resolved": true
+    },
+    {
+      "group_id": "binding_0028",
+      "target_color": "red",
+      "distractor_color": "orange",
+      "color_relation": "red->orange",
+      "persistent_answer": "red",
+      "transient_answer": "orange",
+      "video_patch_answer": "red",
+      "text_patch_answer": "red",
+      "joint_patch_answer": "orange",
+      "resolved": true
+    },
+    {
+      "group_id": "binding_0029",
+      "target_color": "red",
+      "distractor_color": "green",
+      "color_relation": "red->green",
+      "persistent_answer": "red",
+      "transient_answer": "green",
+      "video_patch_answer": "red",
+      "text_patch_answer": "gray (off-palette)",
+      "joint_patch_answer": "green",
+      "resolved": true
+    },
+    {
+      "group_id": "binding_0032",
+      "target_color": "purple",
+      "distractor_color": "red",
+      "color_relation": "purple->red",
+      "persistent_answer": "purple",
+      "transient_answer": "red",
+      "video_patch_answer": "purple",
+      "text_patch_answer": "purple",
+      "joint_patch_answer": "red",
+      "resolved": true
+    },
+    {
+      "group_id": "binding_0036",
+      "target_color": "blue",
+      "distractor_color": "yellow",
+      "color_relation": "blue->yellow",
+      "persistent_answer": "blue",
+      "transient_answer": "yellow",
+      "video_patch_answer": "blue",
+      "text_patch_answer": "blue",
+      "joint_patch_answer": "yellow",
+      "resolved": true
+    },
+    {
+      "group_id": "binding_0037",
+      "target_color": "green",
+      "distractor_color": "orange",
+      "color_relation": "green->orange",
+      "persistent_answer": "green",
+      "transient_answer": "orange",
+      "video_patch_answer": "green",
+      "text_patch_answer": "gray (off-palette)",
+      "joint_patch_answer": "orange",
+      "resolved": true
+    },
+    {
+      "group_id": "binding_0041",
+      "target_color": "blue",
+      "distractor_color": "green",
+      "color_relation": "blue->green",
+      "persistent_answer": "blue",
+      "transient_answer": "green",
+      "video_patch_answer": "blue",
+      "text_patch_answer": "blue",
+      "joint_patch_answer": "green",
+      "resolved": true
+    },
+    {
+      "group_id": "binding_0043",
+      "target_color": "green",
+      "distractor_color": "blue",
+      "color_relation": "green->blue",
+      "persistent_answer": "green",
+      "transient_answer": "blue",
+      "video_patch_answer": "green",
+      "text_patch_answer": "green",
+      "joint_patch_answer": "blue",
+      "resolved": true
+    },
+    {
+      "group_id": "binding_0052",
+      "target_color": "orange",
+      "distractor_color": "green",
+      "color_relation": "orange->green",
+      "persistent_answer": "orange",
+      "transient_answer": "green",
+      "video_patch_answer": "gray (off-palette)",
+      "text_patch_answer": "gray (off-palette)",
+      "joint_patch_answer": "green",
+      "resolved": true
+    },
+    {
+      "group_id": "binding_0056",
+      "target_color": "purple",
+      "distractor_color": "red",
+      "color_relation": "purple->red",
+      "persistent_answer": "purple",
+      "transient_answer": "red",
+      "video_patch_answer": "purple",
+      "text_patch_answer": "purple",
+      "joint_patch_answer": "red",
+      "resolved": true
+    },
+    {
+      "group_id": "binding_0058",
+      "target_color": "purple",
+      "distractor_color": "yellow",
+      "color_relation": "purple->yellow",
+      "persistent_answer": "purple",
+      "transient_answer": "yellow",
+      "video_patch_answer": "purple",
+      "text_patch_answer": "purple",
+      "joint_patch_answer": "yellow",
+      "resolved": true
+    }
+  ],
+  "endpoints": {
+    "joint_reachability": true,
+    "coherence_restoration": true,
+    "incompatibility_resolution": true,
+    "color_relation_breadth": true,
+    "prefix_negative_control": true,
+    "all_confirmatory": true
+  }
+}
