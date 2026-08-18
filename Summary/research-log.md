@@ -163,3 +163,9 @@
 | 157 | 2026-08-18 | confirmation | 2B handoff 四端点全过：L9 video dominance=`.90`、CI `[.75,1]`；L15 text dominance=`.90`、CI `[.75,1]`；switch=`1.80`、CI `[1.60,1.95]`；四层 joint 均 20/20。 |
 | 158 | 2026-08-18 | confirmation | L12 coherence 三端点全过：5 个 neither-partial-but-joint 组覆盖 4 dimensions 与两种格式，gain=`.25`、CI `[.10,.45]`；secondary hybrid 在包含端点的 `.20` 通过。 |
 | 159 | 2026-08-18 | synthesis/outer-loop | 三规模预注册结构全过：2B-8B video/coherence/text 相对深度差 `.0397/.0159/.0079`，32B 延后 `.2639/.2431/.2143`。确认 Qwen3 family/task 内的 low-scale plateau→32B shift；方向 BROADEN 到 Qwen2.5-VL-7B 跨代扫描。 |
+| 160 | 2026-08-18 | protocol | 预注册 H5.9：固定 H5.3 100 视频，Qwen2.5-VL-7B 扫描 L0/3/.../27 的 video/text/joint；冻结 boundary、coherence 与跨代候选规则，H5.1 保留给 H5.10。 |
+| 161 | 2026-08-18 | execution | H5.9 以四个互斥 QA 分片完成 100/100 baselines、22 个 reversal-sensitive、660 interventions、零失败；30 条件各 22 行，hash/identity/layout/shape/hook/parse/joint 全过，最终单进程重建完整聚合。 |
+| 162 | 2026-08-18 | behavior | Qwen2.5-7B 原序/逆序准确率 `.52/.57`，delta=`.05`、CI `[-.03,.14]`；instability=`.22`、CI `[.14,.30]`，覆盖 5 dimensions 与 binary/MC。 |
+| 163 | 2026-08-18 | discovery | dominance 从 L0=`1`、L3-L12=`.77-.82`，经 L15=`0` 到 L18=`-.7273`、L27=`-1`，严格单调不升；规则选 `(L12,L15]` weak，完整 sign switch 跨 L12-L18。 |
+| 164 | 2026-08-18 | discovery | L15 coherence 被选中：9 个 neither-partial-but-joint 组覆盖 4 dimensions 与两种格式，gain=`.4091`、CI `[.2273,.6364]`；所有层 joint 均 22/22。 |
+| 165 | 2026-08-18 | synthesis/outer-loop | Qwen2.5 的 video/coherence/text fractions=`.4286/.5357/.6429`，比 Qwen3-8B 更晚，但机制序列一致且 L0 完全可达。生成跨代 mechanism-form invariance、topology non-invariance 候选；方向 CONFIRM H5.10 L12/L15/L18。 |

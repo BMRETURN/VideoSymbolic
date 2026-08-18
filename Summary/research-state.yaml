@@ -55,7 +55,7 @@ hypotheses:
     priority: medium
   - id: H5
     statement: "受控视频中识别的绑定电路可预测 TOC-Bench/NarrativeTrack 上的真实错误，并可训练时零成本修复一部分错误。"
-    status: qwen3_2b_8b_32b_nonlinear_handoff_coherence_topology_confirmed
+    status: qwen3_three_scale_topology_confirmed_qwen25_7b_cross_generation_candidate
     priority: high
 
 experiments:
@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 40
+  total_runs: 41
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -472,11 +472,23 @@ experiments:
       cross_model: "sensitive n 2B/8B/32B=20/21/27; 2B-8B Jaccard=.138889; 2B-32B Jaccard=.146341"
       outcome: "independent-2b-handoff-coherence-and-nonlinear-three-scale-topology-confirmed"
       interpretation: "2B independently reproduces the L9/L12/L15 handoff-coherence chain. Relative transition timing forms a low-scale 2B-8B plateau followed by a large 32B deferral across all three stages. This is a family- and task-specific nonlinear topology, not a universal scaling law."
+    - run_id: "research_h59_qwen25_7b_depth_scan_20260818_214144"
+      hypothesis: H5.9
+      model: "Qwen2.5-VL-7B-Instruct"
+      data: "fixed H5.3 100-video set; first Qwen2.5 NarrativeTrack evaluation; discovery only"
+      completion: "100/100 baselines; 22 reversal-sensitive; 660 interventions; zero failures; all identity/layout/shape/hook/parse/joint gates passed"
+      behavior: "original accuracy=.52; reversed-on-original-label=.57; delta=.05 CI=[-.03,.14]; instability=.22 CI=[.14,.30]"
+      dominance_curve: "L0=1; L3=.818182; L6=.818182; L9=.818182; L12=.772727; L15=0; L18=-.727273; L21=-.909091; L24=-.909091; L27=-1"
+      selected_boundary: "(L12,L15] weak; decline=.772727 CI=[.545455,1]; full sign switch spans L12-L18"
+      selected_coherence: "L15; incompatible=9 across four dimensions and both formats; joint-best-partial=.409091 CI=[.227273,.636364]"
+      cross_generation_timing: "video=L12/28=.428571; coherence=L15/28=.535714; text=L18/28=.642857; later than Qwen3-8B .361111/.444444/.527778"
+      outcome: "qwen25-cross-generation-handoff-coherence-candidate-discovered"
+      interpretation: "Qwen2.5-VL-7B exhibits the same reachable video-to-coherence-to-text sequence, including exact L0 reachability without DeepStack. Its transition is later than Qwen3-VL-8B in relative depth, suggesting mechanism-form generality but generation-dependent topology. Independent H5.10 confirmation is required."
 
 outer_loop:
-  cycle: 28
-  last_direction: broaden-qwen25-vl-7b-cross-architecture-depth-scan
-  last_reflection: "H5.8 independently confirms the 2B L9/L12/L15 chain: video dominance=.90 CI=[.75,1], text dominance=.90 CI=[.75,1], switch=1.80 CI=[1.60,1.95], and joint reachability is exact. L12 coherence also passes with five incompatible groups across four dimensions and both formats, gain=.25 CI=[.10,.45]. The pre-registered three-scale endpoint passes: 2B-8B relative stage differences are only .040/.016/.008, whereas 32B is delayed by .264/.243/.214. The supported result is a nonlinear low-scale plateau plus 32B transition-depth shift within Qwen3-VL, not a universal scaling law. Broaden to a matched full-depth Qwen2.5-VL-7B scan to test cross-generation architecture generality before tackling Thinking checkpoints."
+  cycle: 29
+  last_direction: confirm-qwen25-vl-7b-l12-l15-l18-on-independent-videos
+  last_reflection: "H5.9 finds a technically clean cross-generation sequence in Qwen2.5-VL-7B: dominance is 1.0 at L0, stays .77-.82 through L12, is zero at L15, and becomes -.727 at L18 before reaching -1. The frozen adjacent selection is only weak at (L12,L15], so confirmation must test the full L12-to-L18 sign switch. L15 is the coherence peak with nine incompatible groups across four dimensions and both formats, gain=.409 CI=[.227,.636]. Exact L0 joint reachability shows that the general handoff does not depend on Qwen3 DeepStack. Relative timing .429/.536/.643 is later than Qwen3-8B .361/.444/.528, suggesting cross-generation mechanism-form invariance but architecture/training-dependent topology. Confirm L12/L15/L18 on H5.1."
 
 workspace:
   findings: "Summary/findings.md"

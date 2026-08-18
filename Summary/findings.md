@@ -123,6 +123,9 @@
 - 2B L12 coherence 也独立通过：5 个 neither-partial-but-joint 组覆盖 4 dimensions 与 binary/MC，joint-best-partial=`.25`、CI `[.10,.45]`。secondary L12 dominance 恰为冻结区间包含端点的 `.20`，因此 hybrid 通过但不应表述为精确零平衡。
 - 预注册三规模结构全部通过：2B-8B 的 video/coherence/text 相对深度差仅 `.0397/.0159/.0079`，而 32B 相对较深的低规模阶段分别延后 `.2639/.2431/.2143`。当前最强新结论是 Qwen3-VL 在低规模形成稳定的相对深度整合平台，到 32B 出现整体后移；这是 family/task-specific nonlinear topology，不是普适参数 scaling law。
 - 三个规模的 aggregate instability 接近（H5.3 上 2B/8B/32B=`.24/.23/.24`；H5.1 上 `.20/.21/.27`），但敏感样本重叠很低（H5.8 2B-8B Jaccard=`.139`、2B-32B=`.146`）。相同总体脆弱度不能推出相同输入级错误或相同内部整合时序。
+- H5.9 将机制形式拓展到 Qwen2.5-VL-7B discovery：22 个敏感组、660 次干预全部通过技术门槛；dominance 从 L0=`1`、L12=`.7727`，经 L15=`0`，到 L18=`-.7273` 和 L27=`-1`，整条曲线单调不升。冻结相邻选择 `(L12,L15]` 仍为 weak，完整 sign switch 应表述为 L12-L18。
+- Qwen2.5 L15 形成强 coherence 候选：9/22 个 neither-partial-but-joint 组覆盖 4 dimensions 和 binary/MC，joint-best-partial=`.4091`、CI `[.2273,.6364]`；L0 joint=`22/22`，说明 video→text handoff 的存在不依赖 Qwen3 的 early DeepStack reinjection。
+- Qwen2.5-7B 的相对阶段位置 `.4286/.5357/.6429` 晚于近似规模的 Qwen3-8B `.3611/.4444/.5278`。若 H5.10 通过，跨代可主张的是 video→coherence→text 的机制形式不变，而层深拓扑不变性被否定；模型代际/训练会移动整合时间。
 - 尺度拓扑候选由此具体化：8B 在约 36%-53% 深度完成所有权转换、coherence 峰在 44%；32B 在约 63%-75% 转换、coherence 区在约 69%。更大模型不是简单复制相对深度电路，而是把跨区域状态整合推迟到更深位置。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
@@ -168,4 +171,4 @@
 
 ## Optimization Trajectory
 
-H5.8 已完成三规模、双独立集的核心机制轴：2B 与 8B 在相近相对深度完成 video→coherence→text 交接，32B 三阶段整体后移约 21-26 个百分点。下一步用 Qwen2.5-VL-7B 做匹配的跨代全深度扫描，区分 Qwen3 family-specific topology 与更广泛的视频模型机制；随后制作主结果图并回到 TOC-Bench/第二架构确认。
+H5.9 已发现 Qwen2.5-VL-7B 的 L12 video plateau、L15 coherence transition、L18 text dominance，支持跨代机制形式候选，但其相对位置明显晚于 Qwen3-8B。下一步在 H5.1 冻结确认 L12/L15/L18；若通过，主论文可同时陈述“跨规模/跨代机制形式稳定”与“整合拓扑随规模和代际非线性移动”，随后制作主结果图并回到 TOC-Bench。
