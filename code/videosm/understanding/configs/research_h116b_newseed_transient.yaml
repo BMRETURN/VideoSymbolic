@@ -1,0 +1,38 @@
+runtime:
+  experiment_name: "research_h116b_newseed_transient"
+  output_dir: "/home/lthpc/student/xwb/VideoSymbolic/code/videosm/understanding/outputs"
+  cuda_visible_devices: "4,5,6,7"
+  resume: true
+research:
+  title: "H1.16b - New-seed transient boundary baseline"
+  hypothesis: "The selected Qwen3-32B residual boundary replicates on a fresh temporal-binding seed."
+  prediction: "Persistent cues pass the preregistered paired behavior gate before residual confirmation."
+  classification: "confirmatory"
+  protocol: "Generate seed 20260915 before any L48/L52 intervention."
+reporting:
+  summary_dir: "/home/lthpc/student/xwb/VideoSymbolic/Summary"
+pipeline: {run_controlled_eval: true, run_rsa: false, run_cma: false, run_intervention: false, run_real_eval: false, run_pca: false, run_pca_relative_absolute: false, build_report: false}
+model:
+  checkpoints_root: "/home/lthpc/student/xwb/Checkpoints"
+  models: ["qwen3_vl_32b_instruct"]
+  dtype: "bfloat16"
+video: {fps: 4.0}
+data:
+  controlled:
+    generator: "temporal_binding_v2"
+    seed: 20260915
+    width: 224
+    height: 224
+    fps: 4
+    num_frames: 16
+    num_groups: 48
+    marker_mode: "transient"
+    marker_frames: 4
+    prompt_style: "neutral"
+    color_reveal_frame: 10
+    occlusion_mode: "none"
+    camera_modes: ["static"]
+    colors: ["red", "blue", "green", "purple", "orange", "yellow"]
+    motion_templates: ["linear_h"]
+    motion_template_weights: [1]
+evaluation: {max_new_tokens: 64, max_controlled_samples: -1}
