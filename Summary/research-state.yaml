@@ -39,7 +39,7 @@ hypotheses:
     priority: high
   - id: H1
     statement: "VideoLM 使用稀疏且阶段化的时间实体绑定电路，身份检索先于身份选择和属性提取。"
-    status: qwen3_32b_residual_handoff_screen_positive_heldout_pending
+    status: residual_video_to_text_handoff_crossmodel_confirmed_topology_varies
     priority: high
   - id: H2
     statement: "跨遮挡与交叉运动时，模型错误源于时间实体索引崩溃，而非末端语言解码失败。"
@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 26
+  total_runs: 27
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -289,11 +289,23 @@ experiments:
       crossover: "1.5; screen CI=[1.166667,1.833333]"
       outcome: "qwen3-32b-abrupt-residual-handoff-screen-positive"
       interpretation: "Qwen3-32B reproduces video-to-text residual transfer, but the screen shows an early/middle video plateau and terminal text handoff rather than Qwen2.5-7B's strict gradual transition. Held-out confirmation is unlocked."
+    - run_id: "research_h115c_qwen3_32b_handoff_confirmation_20260818_114935"
+      hypothesis: H1.15c
+      model: "Qwen3-VL-32B-Instruct"
+      split: "binding_0024 through binding_0047 only"
+      baseline: "persistent 24/24; transient 8/24; persistent_only=16"
+      early_video_dominance: "0.666667; CI=[0.458333,0.833333]"
+      late_text_dominance: "0.666667; CI=[0.458333,0.833333]"
+      crossover: "1.333333; CI=[0.916667,1.666667]"
+      exact_reference_transfer: "L28/L44 video_all and L63 post_video_text each match transient answers 24/24"
+      ordered_harm: "video 16->16->0; post-text 0->0->16 across L28/L44/L63"
+      outcome: "heldout-qwen3-32b-abrupt-residual-handoff-confirmed"
+      interpretation: "The video-to-text residual handoff generalizes across Qwen2.5-7B and Qwen3-32B, while its topology changes from gradual to abrupt. Region-only patches exactly transfer the paired reference output."
 
 outer_loop:
-  cycle: 15
-  last_direction: deepen-crossmodel-locus
-  last_reflection: "H1.15b screen passes reachability and handoff-sign gates on Qwen3-32B: video harm is 18/18/0 and post-text harm 0/0/18 across L28/L44/L63. This suggests an abrupt architecture/scale-specific handoff; confirm only on binding_0024-0047 before making a cross-model claim."
+  cycle: 16
+  last_direction: deepen-transition-boundary
+  last_reflection: "H1.15c confirms a cross-model residual video-to-text handoff with exact output transfer. Qwen2.5-7B transitions gradually, but Qwen3-32B is video-exclusive through L44 and text-exclusive by L63. Next localize the frozen 32B transition interval on a discovery split, then confirm its boundary on a fresh seed rather than reusing held-out groups for selection."
 
 workspace:
   findings: "Summary/findings.md"

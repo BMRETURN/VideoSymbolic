@@ -75,6 +75,9 @@
 - H1.15b 的 Qwen3-32B 前 24 组 screen 通过全部解锁条件。persistent/transient baseline=`24/24→6/24`；L28/L44/L63 full-sequence 都产生 18 damages 并 100% 复现 transient reference，确认多卡 residual patch 可达且对齐有效。
 - 32B token-region harm 呈现阶跃式 handoff：video=`18/18/0`，post-video text=`0/0/18`；early video-minus-text=`0.75`、late text-minus-video=`0.75`、crossover=`1.5`（screen CI `[1.1667,1.8333]`）。
 - 32B 不支持严格 gradual order，因为 L28 与 L44 video harm 相同、text harm 也相同。当前跨模型候选因此从“固定中层过渡”修正为“相对深度上均发生 video-to-text handoff，但转移宽度/位置随架构或规模变化”；必须由后 24 组确认。
+- H1.15c 在完全 held-out 的后 24 组确认 32B 阶跃式 handoff：video=`16/16/0`、post-video text=`0/0/16`。early video dominance=`0.6667`（CI `[0.4583,0.8333]`），late text dominance=`0.6667`（同 CI），crossover=`1.3333`（CI `[0.9167,1.6667]`），全部预注册端点通过。
+- 更强的输出级证据是 exact reference transfer：L28/L44 的 video-only patch，以及 L63 的 post-text-only patch，分别对 held-out `24/24` 精确复现 transient reference 答案；互补区域保持 persistent 输出。这定位的是自然强度的充分 token region 切换，而非平均 logit 扰动。
+- 因而当前可跨模型主张为：temporal identity pointer 先驻留于视频 token residual，后转入文本 token residual 并形成答案。Qwen2.5-7B 的转移区较宽且经过 L19 mixed state；Qwen3-32B 在 L44 仍完全 video-exclusive、到 L63 已完全 text-exclusive。handoff 存在可泛化，但边界和宽度不是固定电路常数。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -84,6 +87,7 @@
 - 模型规模、Thinking 后训练和架构族提供三个自然干预轴，可检验绑定电路是否具有普遍性。
 - 初步结果提示规模可能不仅提高准确率，还使 retrieval-selection-feature 的层次组织变得清晰；但这种“机制相变”必须通过相同模型族、多个 seed 和全头对照验证。
 - Qwen3 的 2B→32B 变化不是平滑准确率增益：同一 persistent pointer 对 2B 有害、对 32B 则修复所有 transient 错误。这将“容量提升”收缩为可检验的 pointer-use 相变候选，下一步关键证据是 32B 是否复现 video-to-text residual handoff。
+- 32B 已复现并强化 handoff，但其阶跃拓扑不同于 7B。这提示“规模使 handoff 更晚且更离散”是新的可检验方向；需要在 L44-L63 内部定位边界，并用新 seed 防止边界选择污染现有 held-out 证据。
 - 持续可见的身份指针选择性恢复属性而非位置，提示 feature retrieval 依赖显式/持续身份索引，而 left-right 失败可能位于独立的空间选择或语言映射阶段。
 - 当前最佳论文骨架是：7B 可使用视觉身份指针完成特征绑定，但指针缺乏时间持久性；2B 尚未稳定形成 pointer-use；空间选择失败属于另一机制。
 - WWW 适配要求真实 Web 多媒体内容场景；合成视频用于机制识别，TOC-Bench/NarrativeTrack 等真实数据用于外部效度。
@@ -116,4 +120,4 @@
 
 ## Optimization Trajectory
 
-H1.15 Phase A 已确认 Qwen3-VL 的尺度依赖 pointer-use：2B 负 gain，32B 完美 persistent ceiling，paired interaction=`1.0`。下一步按预注册门槛仅在 32B 上运行 L28/L44/L63 token-locus screen；若 screen 复现 handoff 符号，再用后 24 组做跨模型 held-out confirmation。
+H1.15c 已跨模型确认 video-to-text residual handoff：7B 为渐进 transition，32B 为 early/middle plateau 后的 terminal switch，且区域 patch 对 held-out 输出实现精确 transfer。下一步 DEEPEN 到 32B L44-L63 边界定位；发现阶段可复用前 24 组，但任何具体 boundary claim 必须用新 seed 确认。

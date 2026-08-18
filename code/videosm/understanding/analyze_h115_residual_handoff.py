@@ -173,7 +173,7 @@ def render_markdown(result: dict[str, Any]) -> str:
     layers = result["layers"]
     baseline = result["baseline"]
     lines = [
-        f"# H1.15b Qwen3-VL-32B Residual Handoff: {split.title()}",
+        f"# H1.15 Qwen3-VL-32B Residual Handoff: {split.title()}",
         "",
         "## Integrity",
         "",
@@ -194,6 +194,11 @@ def render_markdown(result: dict[str, Any]) -> str:
         lines.append(
             f"| {layer} | {video['net_harm']:.4f} | {text['net_harm']:.4f} | {video['damages']} | {text['damages']} | {full['transient_reference_agreement']:.3f} |"
         )
+    threshold_line = (
+        f"- Numerically meets held-out thresholds (non-confirmatory on screen): `{result['confirmatory_endpoints']['all_confirmatory']}`."
+        if split == "screen"
+        else f"- All held-out confirmatory endpoints: `{result['confirmatory_endpoints']['all_confirmatory']}`."
+    )
     lines.extend(
         [
             "",
@@ -214,7 +219,7 @@ def render_markdown(result: dict[str, Any]) -> str:
         [
             "",
             f"- Screen unlock gate: `{result['screen_gate']}`.",
-            f"- Numerically meets held-out thresholds (non-confirmatory on screen): `{result['confirmatory_endpoints']['all_confirmatory']}`.",
+            threshold_line,
             f"- Ordered video decline: `{result['ordered_transition']['video_early_gt_middle_gt_late']}`.",
             f"- Ordered text rise: `{result['ordered_transition']['text_early_lt_middle_lt_late']}`.",
             "- Full-sequence conditions are reachability controls, not localized mechanisms.",

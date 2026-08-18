@@ -86,3 +86,7 @@
 | 80 | 2026-08-18 | inner-loop | 修复 model-specific token 假设后，32B screen 完成 24/24、216 patches、零失败；三层 full-sequence 均与 transient reference 100% 一致。 |
 | 81 | 2026-08-18 | discovery | L28/L44/L63 的 video damages=`18/18/0`、post-text damages=`0/0/18`；crossover=`1.5`、screen CI=`[1.1667,1.8333]`。 |
 | 82 | 2026-08-18 | mechanism | 32B screen 支持 video-to-text handoff，但呈 early/middle plateau→terminal handoff，而非 7B 的严格渐变；符号门槛通过，解锁后 24 组确认。 |
+| 83 | 2026-08-18 | confirmation | Qwen3-32B held-out 完成 24/24、216 patches、零失败；L28/L44/L63 video damages=`16/16/0`、post-text=`0/0/16`。 |
+| 84 | 2026-08-18 | confirmation | early video dominance=`0.6667`、late text dominance=`0.6667`、crossover=`1.3333`，三者 CI 下界分别为 `0.4583/0.4583/0.9167`，四端点全通过。 |
+| 85 | 2026-08-18 | audit | L28/L44 video-only 与 L63 post-text-only patch 各自对 held-out 24/24 精确复现 transient 答案；不是均值扰动或答案塌缩。 |
+| 86 | 2026-08-18 | outer-loop | 跨模型 handoff 正式确认；通用部分是 video→text residual transfer，非通用部分是拓扑：7B 渐进，32B 阶跃。下一步在新确认 seed 前先定位 L44-L63 边界。 |
