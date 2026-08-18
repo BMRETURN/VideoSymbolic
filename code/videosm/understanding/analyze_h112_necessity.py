@@ -98,7 +98,9 @@ def analyze(result: dict[str, Any], seed: int, resamples: int) -> dict[str, Any]
         "joint_head_specificity": bool(joint_specificity["ci_low"] > 0),
     }
     endpoints["all_confirmatory"] = all(endpoints.values())
-    if joint_over_single["ci_low"] > 0:
+    if all(summaries[condition]["net_harm"] == 0 for condition in [H15, H23, JOINT]):
+        interaction = "no_detectable_necessity"
+    elif joint_over_single["ci_low"] > 0:
         interaction = "synergistic"
     elif joint_over_single["ci_high"] <= 0:
         interaction = "redundant"
