@@ -57,6 +57,8 @@
 - 同一 H1.7 set 上 selection-logit marker contrast 是 H23=`0.17969`、H15=`0.08333`，但 attribute-generation repair 是 H15=`9`、H23=`5`。这种稳定交叉支持 L19 内部存在 query/readout-dependent functional specialization，而不是用单一“最重要头”解释全部绑定行为。
 - H1.12 的 generation-level necessity 全部为 null：在 45/48 正确的 persistent baseline 上，将 H15、H23、H15+H23 或五个控制头直接替换为 matched transient 状态，所有八个条件都产生 0 damages、0 repairs、100% parse。
 - 因此 H1.10-H1.11 证明的是 amplified semantic sufficiency 和可操纵 access directions，不是 H15/H23 自然强度的必要性。双头 null 可能来自 L19 内更广泛的冗余、下游 margin 吸收，或自然行为差异并不集中在最后 prompt token；必须通过固定 head-set/整层替换区分。
+- H1.13 排除了简单的 L19-head redundancy 解释：pair、H1.7 scanned8、固定 random8、L19 full32、L18 full32、L20 full32 六个 direct reverse 条件全部保持 `45/48`，均为 0 damages、0 repairs、100% parse。
+- 因而最后 prompt token 的 attention-output state 是可经 alpha=4 放大实现 repair 的控制接口，但不是由自然强度 persistent→transient 替换可识别出的必要 memory locus。后续必须转向 video-token、其他文本 token 或全序列 patching，而不是继续增加最后 token 的 heads/alpha。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -86,7 +88,7 @@
 - 遮挡失败发生在身份写入、跨帧更新、查询检索还是答案选择阶段？
 - Qwen3 的 Interleaved-MRoPE 和 text-timestamp alignment 是否改变索引形态？
 - Instruct 与 Thinking 的视觉绑定电路是否相同，只在语言解码阶段分叉？
-- 直接替换 L19 的固定 8-head set 或全部 32 heads 是否会产生 generation damage，并胜过相邻层整层替换，从而定位分布式必要性？
+- temporal pointer 的自然必要状态位于 L19 的 video tokens、其他 text tokens 还是更早/更晚层，并能否通过全序列 direct reverse patching 复现 persistent→transient 行为差？
 - 受控任务识别的头能否预测并修复真实 Web 视频中的对象一致性错误？
 - 2B 的失败是模型容量/训练不足，还是 2 fps 采样没有稳定捕获目标标记？7B 同协议结果将区分两者。
 - 7B 的阶段顺序能否在 easy/hard 条件、Qwen3-VL-32B 及其他架构上复现？
@@ -97,4 +99,4 @@
 
 ## Optimization Trajectory
 
-H1.12 中 H15、H23、联合和五控制头的自然强度反向替换均完全不改变生成，否定双头必要性。下一步扩大 intervention support：用 H1.7 固定扫描头集合、未扫描随机集合、L19 全层及相邻层全层做 direct reverse transplant，区分组内冗余与 token/layer 定位错误。
+H1.13 的固定集合与 L18/L19/L20 全层 final-token direct replacement 全部零变化，明确否定该 token locus 的自然必要性。下一步先审计 paired multimodal token 对齐，再对 video-token、text-token 和 full-sequence states 做小规模定位 scan；只有定位到自然强度 damage 后才扩展确认样本。

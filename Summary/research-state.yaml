@@ -39,7 +39,7 @@ hypotheses:
     priority: high
   - id: H1
     statement: "VideoLM 使用稀疏且阶段化的时间实体绑定电路，身份检索先于身份选择和属性提取。"
-    status: amplified_l19_access_confirmed_natural_necessity_not_detected
+    status: amplified_access_confirmed_final_prompt_natural_locus_rejected
     priority: high
   - id: H2
     statement: "跨遮挡与交叉运动时，模型错误源于时间实体索引崩溃，而非末端语言解码失败。"
@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 21
+  total_runs: 22
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -237,11 +237,19 @@ experiments:
       controls: "five heads, all 0 damages and 0 repairs"
       outcome: "single-and-pair-natural-necessity-not-detected"
       interpretation: "Direct alpha=1 replacement of the two amplified rescue heads does not alter persistent generation. The access directions are sufficient under amplification but not individually or jointly necessary at natural strength."
+    - run_id: "research_h113_distributed_necessity_20260818_104832"
+      hypothesis: H1.13
+      model: "Qwen2.5-VL-7B-Instruct"
+      baseline: "45/48 attribute correct"
+      conditions: "L19 pair, scanned8, random8, full32; L18 full32; L20 full32"
+      result: "all six conditions: 0 damages, 0 repairs, 100% parse"
+      outcome: "final-prompt-natural-necessity-locus-rejected"
+      interpretation: "Even whole-layer direct reverse replacement at the final prompt token leaves generation unchanged. Amplified repair identifies a control interface, not the natural temporal-memory locus; token-position scanning is required."
 
 outer_loop:
-  cycle: 11
-  last_direction: deepen
-  last_reflection: "H1.12 finds exactly zero generation changes after natural-strength H15, H23, joint, or control reverse transplants. Necessity is not localized to the pair; next test fixed head sets and whole-layer reverse replacement before deciding between distributed redundancy and an incorrect final-token locus."
+  cycle: 12
+  last_direction: broaden-locus
+  last_reflection: "H1.13 finds zero changes even after replacing every L18/L19/L20 attention head at the final prompt token. Reject that token as the located natural memory bottleneck; next audit multimodal token alignment and scan video/text/full-sequence positions at natural strength."
 
 workspace:
   findings: "Summary/findings.md"

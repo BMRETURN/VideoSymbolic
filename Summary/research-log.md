@@ -61,3 +61,8 @@
 | 55 | 2026-08-18 | falsification | 四个 necessity 端点全部失败；H15、H23、联合与五控制头均为 0 damages/0 repairs。不能把 amplified rescue access points 称为自然必要电路。 |
 | 56 | 2026-08-18 | mechanism | null result 不能区分 L19 内广泛冗余、下游 margin 与最后 prompt token 定位不足；审计分类为 no_detectable_necessity，而非直接宣称 redundancy。 |
 | 57 | 2026-08-18 | outer-loop | 方向 DEEPEN：扩大到固定 8-head set、L19 全层和相邻层全层 direct reverse transplant，定位分布式必要性或推翻 final-token locus。 |
+| 58 | 2026-08-18 | protocol | 预注册 H1.13：L19 pair、scanned8、固定 random8、full32，以及 L18/L20 full32；全部 persistent←transient、final-token、alpha=1。 |
+| 59 | 2026-08-18 | inner-loop | H1.13 完成 48/48、288 patched generations、零失败、所有 hook 单次触发。 |
+| 60 | 2026-08-18 | falsification | 四个端点全部失败；六个 head-set/layer 条件均 0 damages/0 repairs，L18/L19/L20 整层替换也完全不改变答案。 |
+| 61 | 2026-08-18 | mechanism | 排除“只需覆盖更多 L19 heads”的简单冗余解释；final prompt token 是 amplified control interface，而非已定位的 natural memory locus。 |
+| 62 | 2026-08-18 | outer-loop | 方向 BROADEN-LOCUS：审计 paired multimodal sequence 对齐，随后扫描 video tokens、text tokens、full sequence 与层位置；停止 final-token alpha/head 扩张。 |
