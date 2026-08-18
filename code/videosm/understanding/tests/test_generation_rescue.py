@@ -54,6 +54,11 @@ class GenerationRescueTests(unittest.TestCase):
         self.assertEqual(sum(spec["condition"] == "candidate_matched_a1" for spec in specs), 1)
         self.assertEqual(sum(spec["alpha"] == 1.0 for spec in specs), 9)
 
+        h110 = condition_specs(assignments, "g00", "h110")
+        self.assertEqual(len(h110), 10)
+        self.assertEqual(sum(spec["alpha"] == 4.0 for spec in h110), 9)
+        self.assertEqual(sum(spec["condition"] == "candidate_matched_a4" for spec in h110), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -86,7 +86,7 @@ def donor_assignments(groups: list[dict[str, Any]]) -> dict[str, dict[str, str]]
     return assignments
 
 
-def condition_specs(assignments: dict[str, dict[str, str]], group_id: str) -> list[dict[str, Any]]:
+def condition_specs_h19(assignments: dict[str, dict[str, str]], group_id: str) -> list[dict[str, Any]]:
     specs = [
         {
             "condition": "candidate_matched_a1",
@@ -130,6 +130,56 @@ def condition_specs(assignments: dict[str, dict[str, str]], group_id: str) -> li
                 }
             )
     return specs
+
+
+def condition_specs_h110(assignments: dict[str, dict[str, str]], group_id: str) -> list[dict[str, Any]]:
+    specs = [
+        {
+            "condition": "candidate_matched_a4",
+            "head": CANDIDATE,
+            "donor_group_id": group_id,
+            "alpha": 4.0,
+        },
+        {
+            "condition": "candidate_shuffled_same_a4",
+            "head": CANDIDATE,
+            "donor_group_id": assignments[group_id]["same"],
+            "alpha": 4.0,
+        },
+        {
+            "condition": "candidate_shuffled_opposite_a4",
+            "head": CANDIDATE,
+            "donor_group_id": assignments[group_id]["opposite"],
+            "alpha": 4.0,
+        },
+        {
+            "condition": "candidate_matched_a1",
+            "head": CANDIDATE,
+            "donor_group_id": group_id,
+            "alpha": 1.0,
+        },
+    ]
+    for label, heads in [("bottom", BOTTOM), ("random", RANDOM)]:
+        for layer, head in heads:
+            specs.append(
+                {
+                    "condition": f"{label}_L{layer}H{head}_matched_a4",
+                    "head": (layer, head),
+                    "donor_group_id": group_id,
+                    "alpha": 4.0,
+                }
+            )
+    return specs
+
+
+def condition_specs(
+    assignments: dict[str, dict[str, str]], group_id: str, profile: str = "h19"
+) -> list[dict[str, Any]]:
+    if profile == "h19":
+        return condition_specs_h19(assignments, group_id)
+    if profile == "h110":
+        return condition_specs_h110(assignments, group_id)
+    raise ValueError(f"Unknown condition profile: {profile}")
 
 
 def decode_generated(runner: VideoModelRunner, inputs: dict[str, Any], generated_ids: Any) -> str:
@@ -201,6 +251,7 @@ def run_rescue(
     output_dir: Path,
     fps: float,
     max_new_tokens: int,
+    condition_profile: str = "h19",
 ) -> dict[str, Any]:
     persistent_by_id = {str(row["group_id"]): row for _, row in pairs}
     assignments = donor_assignments(list(persistent_by_id.values()))
@@ -230,7 +281,7 @@ def run_rescue(
             baseline_parsed = parse_answer_by_space(baseline_text, COLORS)
             expected = str(recipient["a1_feature"]).lower()
             rows = []
-            for spec in condition_specs(assignments, group_id):
+            for spec in condition_specs(assignments, group_id, condition_profile):
                 layer, head = spec["head"]
                 donor_group_id = str(spec["donor_group_id"])
                 patched_text, hook_patches = generate_with_prefill_patch(
@@ -278,6 +329,7 @@ def run_rescue(
         "candidate": "L19H23",
         "bottom_heads": [f"L{layer}H{head}" for layer, head in BOTTOM],
         "random_heads": [f"L{layer}H{head}" for layer, head in RANDOM],
+        "condition_profile": condition_profile,
         "donor_assignments": assignments,
         "rows": rows,
         "failures": failures,
@@ -295,6 +347,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-groups", type=int, default=24)
     parser.add_argument("--fps", type=float, default=4.0)
     parser.add_argument("--max-new-tokens", type=int, default=8)
+    parser.add_argument("--condition-profile", choices=["h19", "h110"], default="h19")
     parser.add_argument("--output-dir", type=Path, required=True)
     return parser.parse_args()
 
@@ -311,7 +364,14 @@ def main() -> None:
     runner = VideoModelRunner(args.model_key, args.checkpoints_root)
     try:
         runner.load()
-        result = run_rescue(runner, pairs, args.output_dir, args.fps, args.max_new_tokens)
+        result = run_rescue(
+            runner,
+            pairs,
+            args.output_dir,
+            args.fps,
+            args.max_new_tokens,
+            args.condition_profile,
+        )
         print(
             json.dumps(
                 {
