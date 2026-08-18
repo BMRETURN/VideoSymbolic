@@ -55,6 +55,8 @@
 - H1.11 在交叉 seed 上确认 L19H15 的生成作用：attribute `11/24→20/24`，9 repairs、0 regressions、one-sided exact `p=0.00195`；相对同样本 H23 alpha=4 的净正确率优势为 `0.16667`（CI `[0.04167, 0.33333]`）。
 - H15 matched-minus-opposite donor 为 `0.41667`（CI `[0.20833, 0.625]`）；same-selection donor 保留 6/9 repairs，而 opposite donor 为 0 repairs、1 regression，跨 seed 支持其语义和内容依赖性。
 - 同一 H1.7 set 上 selection-logit marker contrast 是 H23=`0.17969`、H15=`0.08333`，但 attribute-generation repair 是 H15=`9`、H23=`5`。这种稳定交叉支持 L19 内部存在 query/readout-dependent functional specialization，而不是用单一“最重要头”解释全部绑定行为。
+- H1.12 的 generation-level necessity 全部为 null：在 45/48 正确的 persistent baseline 上，将 H15、H23、H15+H23 或五个控制头直接替换为 matched transient 状态，所有八个条件都产生 0 damages、0 repairs、100% parse。
+- 因此 H1.10-H1.11 证明的是 amplified semantic sufficiency 和可操纵 access directions，不是 H15/H23 自然强度的必要性。双头 null 可能来自 L19 内更广泛的冗余、下游 margin 吸收，或自然行为差异并不集中在最后 prompt token；必须通过固定 head-set/整层替换区分。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -84,7 +86,7 @@
 - 遮挡失败发生在身份写入、跨帧更新、查询检索还是答案选择阶段？
 - Qwen3 的 Interleaved-MRoPE 和 text-timestamp alignment 是否改变索引形态？
 - Instruct 与 Thinking 的视觉绑定电路是否相同，只在语言解码阶段分叉？
-- 在 persistent 视频上反向移植 transient 状态，是否会破坏正确属性生成，从而建立 H15/H23 单独与联合的 generation-level necessity？
+- 直接替换 L19 的固定 8-head set 或全部 32 heads 是否会产生 generation damage，并胜过相邻层整层替换，从而定位分布式必要性？
 - 受控任务识别的头能否预测并修复真实 Web 视频中的对象一致性错误？
 - 2B 的失败是模型容量/训练不足，还是 2 fps 采样没有稳定捕获目标标记？7B 同协议结果将区分两者。
 - 7B 的阶段顺序能否在 easy/hard 条件、Qwen3-VL-32B 及其他架构上复现？
@@ -95,4 +97,4 @@
 
 ## Optimization Trajectory
 
-H1.11 交叉确认 H15 在 attribute generation 上显著强于 H23，而 H23 在 selection logits 上更强，形成可复现的同层功能交叉。下一步转向必要性：在 persistent recipients 中用 transient 状态做 H15、H23 和联合反向替换，检验这两个 access paths 是否对正确答案形成必需、冗余或协同。
+H1.12 中 H15、H23、联合和五控制头的自然强度反向替换均完全不改变生成，否定双头必要性。下一步扩大 intervention support：用 H1.7 固定扫描头集合、未扫描随机集合、L19 全层及相邻层全层做 direct reverse transplant，区分组内冗余与 token/layer 定位错误。

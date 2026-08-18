@@ -56,3 +56,8 @@
 | 50 | 2026-08-18 | confirmation | H15 matched-minus-opposite=0.41667, CI=[0.20833,0.625]；same donor 保留 6 repairs，opposite 为 0 repairs/1 regression。全部 H1.11 端点通过。 |
 | 51 | 2026-08-18 | mechanism | selection-logit 上 H23>H15（0.17969 vs 0.08333），attribute generation repair 上 H15>H23（9 vs 5），支持 L19 内 query-dependent functional crossover。 |
 | 52 | 2026-08-18 | outer-loop | 方向 DEEPEN：从 sufficiency 转向 necessity，在 persistent 视频上反向移植 transient H15/H23 状态，并测试联合替换的冗余/协同。 |
+| 53 | 2026-08-18 | protocol | 预注册 H1.12：H1.10 persistent recipients，matched transient donor；alpha=1 直接替换 H15、H23、联合或五个控制头，指标为 damage/repair。 |
+| 54 | 2026-08-18 | inner-loop | H1.12 完成 48/48、384 patched generations、零失败、所有 hook 单次触发、解析率 100%。 |
+| 55 | 2026-08-18 | falsification | 四个 necessity 端点全部失败；H15、H23、联合与五控制头均为 0 damages/0 repairs。不能把 amplified rescue access points 称为自然必要电路。 |
+| 56 | 2026-08-18 | mechanism | null result 不能区分 L19 内广泛冗余、下游 margin 与最后 prompt token 定位不足；审计分类为 no_detectable_necessity，而非直接宣称 redundancy。 |
+| 57 | 2026-08-18 | outer-loop | 方向 DEEPEN：扩大到固定 8-head set、L19 全层和相邻层全层 direct reverse transplant，定位分布式必要性或推翻 final-token locus。 |

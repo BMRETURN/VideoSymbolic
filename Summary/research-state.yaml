@@ -39,7 +39,7 @@ hypotheses:
     priority: high
   - id: H1
     statement: "VideoLM 使用稀疏且阶段化的时间实体绑定电路，身份检索先于身份选择和属性提取。"
-    status: l19_h15_h23_functional_crossover_confirmed_necessity_pending
+    status: amplified_l19_access_confirmed_natural_necessity_not_detected
     priority: high
   - id: H2
     statement: "跨遮挡与交叉运动时，模型错误源于时间实体索引崩溃，而非末端语言解码失败。"
@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 20
+  total_runs: 21
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -227,11 +227,21 @@ experiments:
       selection_logit_crossover: "H23 marker contrast=0.179688; H15=0.083333"
       outcome: "h15-h23-functional-crossover-confirmed"
       interpretation: "H23 is the stronger selection-logit head while H15 is the stronger attribute-generation actuator. Both are semantic, but behavioral access is query-dependent within L19."
+    - run_id: "research_h112_reverse_necessity_20260818_104227"
+      hypothesis: H1.12
+      model: "Qwen2.5-VL-7B-Instruct"
+      persistent_baseline: "45/48 attribute correct"
+      h15_reverse: "0 damages; 0 repairs"
+      h23_reverse: "0 damages; 0 repairs"
+      joint_reverse: "0 damages; 0 repairs"
+      controls: "five heads, all 0 damages and 0 repairs"
+      outcome: "single-and-pair-natural-necessity-not-detected"
+      interpretation: "Direct alpha=1 replacement of the two amplified rescue heads does not alter persistent generation. The access directions are sufficient under amplification but not individually or jointly necessary at natural strength."
 
 outer_loop:
-  cycle: 10
+  cycle: 11
   last_direction: deepen
-  last_reflection: "H1.11 cross-confirms that H15 is stronger for attribute generation while H23 is stronger for selection logits, with semantic donor specificity in both. Next establish necessity and H15/H23 redundancy by reverse transient-to-persistent replacement."
+  last_reflection: "H1.12 finds exactly zero generation changes after natural-strength H15, H23, joint, or control reverse transplants. Necessity is not localized to the pair; next test fixed head sets and whole-layer reverse replacement before deciding between distributed redundancy and an incorrect final-token locus."
 
 workspace:
   findings: "Summary/findings.md"
