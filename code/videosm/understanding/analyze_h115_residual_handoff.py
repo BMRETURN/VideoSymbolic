@@ -27,6 +27,8 @@ def analyze(
     seed: int,
     resamples: int,
 ) -> dict[str, Any]:
+    if len(layers) != 3:
+        raise ValueError("H1.15 requires exactly three frozen layers")
     if result.get("surface") != "decoder_layer_input_residual":
         raise ValueError("Unexpected intervention surface")
     if result.get("failures"):

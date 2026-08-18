@@ -28,8 +28,8 @@ VIDEO_TOKEN_ID = 151656
 
 def parse_layers(value: str) -> list[int]:
     layers = [int(item.strip()) for item in value.split(",") if item.strip()]
-    if len(layers) != 3 or len(set(layers)) != 3 or layers != sorted(layers):
-        raise argparse.ArgumentTypeError("--layers must contain three unique ascending indices")
+    if not layers or len(set(layers)) != len(layers) or layers != sorted(layers):
+        raise argparse.ArgumentTypeError("--layers must contain unique ascending indices")
     if layers[0] < 0:
         raise argparse.ArgumentTypeError("--layers cannot contain negative indices")
     return layers
