@@ -126,6 +126,10 @@
 - H5.9 将机制形式拓展到 Qwen2.5-VL-7B discovery：22 个敏感组、660 次干预全部通过技术门槛；dominance 从 L0=`1`、L12=`.7727`，经 L15=`0`，到 L18=`-.7273` 和 L27=`-1`，整条曲线单调不升。冻结相邻选择 `(L12,L15]` 仍为 weak，完整 sign switch 应表述为 L12-L18。
 - Qwen2.5 L15 形成强 coherence 候选：9/22 个 neither-partial-but-joint 组覆盖 4 dimensions 和 binary/MC，joint-best-partial=`.4091`、CI `[.2273,.6364]`；L0 joint=`22/22`，说明 video→text handoff 的存在不依赖 Qwen3 的 early DeepStack reinjection。
 - Qwen2.5-7B 的相对阶段位置 `.4286/.5357/.6429` 晚于近似规模的 Qwen3-8B `.3611/.4444/.5278`。若 H5.10 通过，跨代可主张的是 video→coherence→text 的机制形式不变，而层深拓扑不变性被否定；模型代际/训练会移动整合时间。
+- H5.10 在零重叠独立集上确认 Qwen2.5 全链：21 个敏感组覆盖五类语义与两种题型；L12 video dominance=`.6190`、CI `[.4286,.8095]`，L18 text dominance=`.9048`、CI `[.7619,1]`，switch=`1.5238`、CI `[1.2857,1.7619]`，L0/L12/L15/L18 joint 全为 `21/21`。
+- Qwen2.5 L15 coherence 也独立通过：6 个 neither-partial-but-joint 组覆盖 4 dimensions 和 binary/MC，joint-best-partial=`.2857`、CI `[.0952,.4762]`；secondary dominance=`-.0952` 支持但不等同于总体精确零平衡。
+- 预注册跨代结论全部通过：Qwen2.5 相对 Qwen3-8B 的 video/coherence/text 相对深度偏移为 `.0675/.0913/.1151`，均超过 `.05`。因此可区分两个层次：video→joint-coherence→text 的因果机制形式跨 Qwen2.5/Qwen3 保持，而其 decoder-depth topology 随模型代际显著移动。
+- H5.10 的三个长视频曾在共享 GPU 因后来出现的额外 4GB 作业 OOM；失败样本未产生 checkpoint，随后在独占 GPU1 按原条件补齐。最终聚合严格为 100/100、210/210、零失败；这是工程重试，不是实验条件变更。
 - 尺度拓扑候选由此具体化：8B 在约 36%-53% 深度完成所有权转换、coherence 峰在 44%；32B 在约 63%-75% 转换、coherence 区在约 69%。更大模型不是简单复制相对深度电路，而是把跨区域状态整合推迟到更深位置。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
@@ -171,4 +175,4 @@
 
 ## Optimization Trajectory
 
-H5.9 已发现 Qwen2.5-VL-7B 的 L12 video plateau、L15 coherence transition、L18 text dominance，支持跨代机制形式候选，但其相对位置明显晚于 Qwen3-8B。下一步在 H5.1 冻结确认 L12/L15/L18；若通过，主论文可同时陈述“跨规模/跨代机制形式稳定”与“整合拓扑随规模和代际非线性移动”，随后制作主结果图并回到 TOC-Bench。
+H5.10 已确认跨代机制形式稳定与拓扑位置不稳定。当前主论文轴具备三种 Qwen3 规模、Qwen2.5 跨代模型、两个互不重叠 NarrativeTrack 视频集和严格因果干预：所有模型均呈 video ownership→joint coherence→text ownership，但 Qwen3 在 2B/8B 形成相对深度平台并在 32B 阶跃后移，Qwen2.5-7B 又相对 Qwen3-8B 后移。下一步制作主结果图、整理 paper claims，并优先获取 TOC-Bench 或非 Qwen 架构确认。

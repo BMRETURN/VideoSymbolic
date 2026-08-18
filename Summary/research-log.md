@@ -169,3 +169,9 @@
 | 163 | 2026-08-18 | discovery | dominance 从 L0=`1`、L3-L12=`.77-.82`，经 L15=`0` 到 L18=`-.7273`、L27=`-1`，严格单调不升；规则选 `(L12,L15]` weak，完整 sign switch 跨 L12-L18。 |
 | 164 | 2026-08-18 | discovery | L15 coherence 被选中：9 个 neither-partial-but-joint 组覆盖 4 dimensions 与两种格式，gain=`.4091`、CI `[.2273,.6364]`；所有层 joint 均 22/22。 |
 | 165 | 2026-08-18 | synthesis/outer-loop | Qwen2.5 的 video/coherence/text fractions=`.4286/.5357/.6429`，比 Qwen3-8B 更晚，但机制序列一致且 L0 完全可达。生成跨代 mechanism-form invariance、topology non-invariance 候选；方向 CONFIRM H5.10 L12/L15/L18。 |
+| 166 | 2026-08-18 | protocol | 预注册 H5.10：H5.1 100 视频上冻结 Qwen2.5 L12/L15/L18 与 L0 joint；确认 handoff/coherence，并要求相对 Qwen3-8B 三阶段偏移均≥.05 才确认 topology non-invariance。 |
+| 167 | 2026-08-18 | execution | 四分片运行中，外部作业在 GPU4-7 各增加约 4GB 后，三个长视频 QA 因显存不足未写 checkpoint；其余 97 完整保留，三项按原条件在独占 GPU1 重试，最终 100/100、210 interventions、零失败。 |
+| 168 | 2026-08-18 | behavior | Qwen2.5 独立集原序/逆序准确率 `.52/.50`，delta=`-.02`、CI `[-.10,.06]`；instability=`.21`、CI `[.13,.29]`，覆盖 5 dimensions 与 binary/MC。 |
+| 169 | 2026-08-18 | confirmation | handoff 四端点全过：L12 video dominance=`.6190`、CI `[.4286,.8095]`；L18 text dominance=`.9048`、CI `[.7619,1]`；switch=`1.5238`、CI `[1.2857,1.7619]`；四层 joint 均 21/21。 |
+| 170 | 2026-08-18 | confirmation | L15 coherence 三端点全过：6 个 neither-partial-but-joint 组覆盖 4 dimensions 与两种格式，gain=`.2857`、CI `[.0952,.4762]`；secondary hybrid D=`-.0952` 通过。 |
+| 171 | 2026-08-18 | synthesis/outer-loop | 跨代端点全过：Qwen2.5 相对 Qwen3-8B 的 video/coherence/text 深度偏移 `.0675/.0913/.1151`。确认 mechanism-form invariance 与 topology non-invariance；转入论文图表与第二外部数据/非 Qwen 架构优先级。 |

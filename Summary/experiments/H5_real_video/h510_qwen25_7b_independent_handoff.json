@@ -1,0 +1,271 @@
+{
+  "num_groups": 100,
+  "model": "Qwen2.5-VL-7B-Instruct",
+  "bootstrap_seed": 20261003,
+  "bootstrap_resamples": 100000,
+  "execution_gates": {
+    "baseline_completion_and_parse": true,
+    "reversal_sensitive_n_ge_15": true,
+    "reversal_sensitive_breadth": true,
+    "fixed_stimulus_identity": true,
+    "intervention_integrity": true,
+    "all_execution_gates": true,
+    "independent_from_discovery_videos": true
+  },
+  "behavior": {
+    "original_parse_rate": 1.0,
+    "reversed_parse_rate": 1.0,
+    "original_accuracy": 0.52,
+    "reversed_accuracy_on_original_label": 0.5,
+    "paired_accuracy_change_reversed_minus_original": {
+      "mean": -0.02,
+      "ci_low": -0.1,
+      "ci_high": 0.06
+    },
+    "answer_instability": {
+      "mean": 0.21,
+      "ci_low": 0.13,
+      "ci_high": 0.29
+    }
+  },
+  "reversal_sensitive": {
+    "n": 21,
+    "qa_ids": [
+      "131",
+      "137",
+      "141",
+      "157",
+      "180",
+      "22",
+      "293",
+      "325",
+      "356",
+      "375",
+      "426",
+      "561",
+      "57",
+      "582",
+      "638",
+      "648",
+      "722",
+      "80",
+      "902",
+      "927",
+      "939"
+    ],
+    "dimensions": [
+      "entity_action_changes",
+      "entity_ambiguity",
+      "entity_existence",
+      "entity_outfit_changes",
+      "entity_scene_changes"
+    ],
+    "formats": [
+      "binary",
+      "mc"
+    ]
+  },
+  "condition_rates": {
+    "l12_post_video_text": {
+      "original_reference_agreement": 0.14285714285714285,
+      "agreement_ci": {
+        "mean": 0.14285714285714285,
+        "ci_low": 0.0,
+        "ci_high": 0.2857142857142857
+      },
+      "parse_rate": 1.0
+    },
+    "l12_video_all": {
+      "original_reference_agreement": 0.7619047619047619,
+      "agreement_ci": {
+        "mean": 0.7619047619047619,
+        "ci_low": 0.5714285714285714,
+        "ci_high": 0.9047619047619048
+      },
+      "parse_rate": 1.0
+    },
+    "l12_video_and_downstream": {
+      "original_reference_agreement": 1.0,
+      "agreement_ci": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "parse_rate": 1.0
+    },
+    "l15_post_video_text": {
+      "original_reference_agreement": 0.6190476190476191,
+      "agreement_ci": {
+        "mean": 0.6190476190476191,
+        "ci_low": 0.42857142857142855,
+        "ci_high": 0.8095238095238095
+      },
+      "parse_rate": 1.0
+    },
+    "l15_video_all": {
+      "original_reference_agreement": 0.5238095238095238,
+      "agreement_ci": {
+        "mean": 0.5238095238095238,
+        "ci_low": 0.3333333333333333,
+        "ci_high": 0.7142857142857143
+      },
+      "parse_rate": 1.0
+    },
+    "l15_video_and_downstream": {
+      "original_reference_agreement": 1.0,
+      "agreement_ci": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "parse_rate": 1.0
+    },
+    "l18_post_video_text": {
+      "original_reference_agreement": 1.0,
+      "agreement_ci": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "parse_rate": 1.0
+    },
+    "l18_video_all": {
+      "original_reference_agreement": 0.09523809523809523,
+      "agreement_ci": {
+        "mean": 0.09523809523809523,
+        "ci_low": 0.0,
+        "ci_high": 0.23809523809523808
+      },
+      "parse_rate": 1.0
+    },
+    "l18_video_and_downstream": {
+      "original_reference_agreement": 1.0,
+      "agreement_ci": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "parse_rate": 1.0
+    },
+    "l0_video_and_downstream": {
+      "original_reference_agreement": 1.0,
+      "agreement_ci": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "parse_rate": 1.0
+    }
+  },
+  "dominance": {
+    "12": {
+      "mean": 0.6190476190476191,
+      "ci_low": 0.42857142857142855,
+      "ci_high": 0.8095238095238095
+    },
+    "15": {
+      "mean": -0.09523809523809523,
+      "ci_low": -0.3333333333333333,
+      "ci_high": 0.14285714285714285
+    },
+    "18": {
+      "mean": -0.9047619047619048,
+      "ci_low": -1.0,
+      "ci_high": -0.7619047619047619
+    }
+  },
+  "handoff_contrasts": {
+    "l12_video_minus_text": {
+      "mean": 0.6190476190476191,
+      "ci_low": 0.42857142857142855,
+      "ci_high": 0.8095238095238095
+    },
+    "l18_text_minus_video": {
+      "mean": 0.9047619047619048,
+      "ci_low": 0.7619047619047619,
+      "ci_high": 1.0
+    },
+    "l12_to_l18_switch": {
+      "mean": 1.5238095238095237,
+      "ci_low": 1.2857142857142858,
+      "ci_high": 1.7619047619047619
+    }
+  },
+  "handoff_endpoints": {
+    "joint_reachability": true,
+    "l12_video_dominance": true,
+    "l18_text_dominance": true,
+    "full_sign_switch": true,
+    "all_confirmatory": true
+  },
+  "secondary_l15_hybrid": true,
+  "coherence": {
+    "joint_minus_best_partial": {
+      "mean": 0.2857142857142857,
+      "ci_low": 0.09523809523809523,
+      "ci_high": 0.47619047619047616
+    },
+    "best_partial_agreement": 0.7142857142857143,
+    "joint_agreement": 1.0,
+    "num_incompatible_resolved": 6,
+    "qa_ids": [
+      "22",
+      "293",
+      "325",
+      "356",
+      "375",
+      "927"
+    ],
+    "dimensions": [
+      "entity_action_changes",
+      "entity_existence",
+      "entity_outfit_changes",
+      "entity_scene_changes"
+    ],
+    "formats": [
+      "binary",
+      "mc"
+    ]
+  },
+  "coherence_endpoints": {
+    "mechanism_activation": true,
+    "coherence_restoration": true,
+    "l15_joint_reachability": true,
+    "all_confirmatory": true
+  },
+  "cross_generation": {
+    "qwen25_stage_relative_depths": {
+      "video_dominant": 0.42857142857142855,
+      "coherence": 0.5357142857142857,
+      "text_dominant": 0.6428571428571429
+    },
+    "qwen3_8b_stage_relative_depths": {
+      "video_dominant": 0.3611111111111111,
+      "coherence": 0.4444444444444444,
+      "text_dominant": 0.5277777777777778
+    },
+    "absolute_differences": {
+      "video_dominant": 0.06746031746031744,
+      "coherence": 0.09126984126984128,
+      "text_dominant": 0.11507936507936511
+    },
+    "endpoints": {
+      "eligible_after_qwen25_confirmation": true,
+      "mechanism_form_invariance": true,
+      "topology_non_invariance": true,
+      "all_confirmatory": true
+    },
+    "interpretation": "mechanism-form invariance with topology non-invariance"
+  },
+  "cross_model_exploratory": {
+    "sensitive_n": {
+      "qwen25_7b": 21,
+      "qwen3_8b": 21,
+      "qwen3_32b": 27
+    },
+    "sensitive_jaccard_qwen25_qwen3_8b": 0.16666666666666666,
+    "sensitive_jaccard_qwen25_qwen3_32b": 0.09090909090909091,
+    "original_answer_agreement_qwen25_qwen3_8b": 0.7,
+    "reversed_answer_agreement_qwen25_qwen3_8b": 0.67
+  }
+}

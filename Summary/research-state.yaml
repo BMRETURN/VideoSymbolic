@@ -55,7 +55,7 @@ hypotheses:
     priority: medium
   - id: H5
     statement: "受控视频中识别的绑定电路可预测 TOC-Bench/NarrativeTrack 上的真实错误，并可训练时零成本修复一部分错误。"
-    status: qwen3_three_scale_topology_confirmed_qwen25_7b_cross_generation_candidate
+    status: qwen3_three_scale_and_qwen25_cross_generation_form_confirmed_topology_noninvariant
     priority: high
 
 experiments:
@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 41
+  total_runs: 42
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -484,11 +484,28 @@ experiments:
       cross_generation_timing: "video=L12/28=.428571; coherence=L15/28=.535714; text=L18/28=.642857; later than Qwen3-8B .361111/.444444/.527778"
       outcome: "qwen25-cross-generation-handoff-coherence-candidate-discovered"
       interpretation: "Qwen2.5-VL-7B exhibits the same reachable video-to-coherence-to-text sequence, including exact L0 reachability without DeepStack. Its transition is later than Qwen3-VL-8B in relative depth, suggesting mechanism-form generality but generation-dependent topology. Independent H5.10 confirmation is required."
+    - run_id: "research_h510_qwen25_7b_independent_handoff_20260818_220345"
+      hypothesis: H5.10
+      model: "Qwen2.5-VL-7B-Instruct"
+      data: "fixed H5.1 100-video set; zero overlap with H5.9 discovery videos"
+      completion: "100/100 baselines; 21 reversal-sensitive; 210 interventions; final zero failures; all identity/layout/shape/hook/parse gates passed"
+      engineering_retry: "three long-video QAs OOMed on shared 4-7 GPUs after external 4GB allocations appeared; no checkpoints were written for them; all three were rerun unchanged on exclusive GPU1 and final aggregation was complete"
+      behavior: "original accuracy=.52; reversed-on-original-label=.50; delta=-.02 CI=[-.10,.06]; instability=.21 CI=[.13,.29]"
+      sensitive_breadth: "21 groups across five dimensions and both formats"
+      l12_video_dominance: ".619048; CI=[.428571,.809524]; passed"
+      l18_text_dominance: ".904762; CI=[.761905,1]; passed"
+      l12_l18_switch: "1.523810; CI=[1.285714,1.761905]; passed"
+      reachability: "L0/L12/L15/L18 joint original agreement=21/21; passed"
+      l15_coherence: "6 incompatible groups across four dimensions and both formats; joint-best-partial=.285714 CI=[.095238,.476190]; all endpoints passed"
+      secondary_l15_hybrid: "dominance=-.095238 inside frozen [-.20,.20]; passed"
+      cross_generation: "Qwen2.5-Qwen3-8B stage differences=.067460/.091270/.115079; mechanism-form invariance and topology non-invariance endpoints passed"
+      outcome: "cross-generation-mechanism-form-confirmed-topology-noninvariance-confirmed"
+      interpretation: "Qwen2.5 independently reproduces video dominance, transition-zone joint coherence, and later text dominance, while all three stages occur substantially deeper than in similarly sized Qwen3-VL-8B. Mechanism form generalizes across generations; relative-depth topology does not."
 
 outer_loop:
-  cycle: 29
-  last_direction: confirm-qwen25-vl-7b-l12-l15-l18-on-independent-videos
-  last_reflection: "H5.9 finds a technically clean cross-generation sequence in Qwen2.5-VL-7B: dominance is 1.0 at L0, stays .77-.82 through L12, is zero at L15, and becomes -.727 at L18 before reaching -1. The frozen adjacent selection is only weak at (L12,L15], so confirmation must test the full L12-to-L18 sign switch. L15 is the coherence peak with nine incompatible groups across four dimensions and both formats, gain=.409 CI=[.227,.636]. Exact L0 joint reachability shows that the general handoff does not depend on Qwen3 DeepStack. Relative timing .429/.536/.643 is later than Qwen3-8B .361/.444/.528, suggesting cross-generation mechanism-form invariance but architecture/training-dependent topology. Confirm L12/L15/L18 on H5.1."
+  cycle: 30
+  last_direction: synthesize-publication-figures-and-cross-dataset-roadmap
+  last_reflection: "H5.10 independently confirms Qwen2.5-VL-7B L12/L15/L18: video dominance=.619 CI=[.429,.810], text dominance=.905 CI=[.762,1], switch=1.524 CI=[1.286,1.762], and L0/L12/L15/L18 joint reachability is exact. L15 coherence passes with six incompatible groups across four dimensions and both formats, gain=.286 CI=[.095,.476]. All cross-generation endpoints pass: the ordered video->coherence->text form transfers, while relative stage locations differ from Qwen3-8B by .067/.091/.115. Together with H5.8, the paper backbone is now: mechanism form is robust across Qwen generations and three Qwen3 scales, but integration topology is nonlinear across scale and non-invariant across generations. Consolidate publication figures and claims, then prioritize a second external dataset or non-Qwen architecture rather than more same-family layer scans."
 
 workspace:
   findings: "Summary/findings.md"
