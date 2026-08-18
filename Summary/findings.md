@@ -113,6 +113,9 @@
 - H5.5 在固定 23 个 8B-sensitive 组上完成 414 次早层干预，所有层 joint 均为 `23/23`。video-minus-text 在 L4/L7/L10/L13 为 `.9565/.9130/.9565/.9130`，L16=`-.0435`，L19=`-.5652`，L22=`-.9130`，明确定位 video plateau→transition→text plateau。
 - 冻结相邻规则将 `(L13,L16]` 标为 weak boundary，因为 L16 接近零而不是达到 `≤-.20`；但该 interval 的 paired decline=`.9565`、CI `[.6957,1.2174]`，且 L19 已显著文本主导。后续确认应检验 L13 与 L19 的完整符号 switch，而不是把 weak 标签改写成 strong。
 - L16 是 8B 的 coherence 峰：12/23 个 neither-partial-but-joint incompatibilities，跨 4 dimensions 和两种格式；joint-best-partial=`.5217`、CI `[.3043,.7391]`。L19 仍有 7 个，L22 为 0，说明 coherence requirement 随 handoff 出现并在 text state 独立充分后消失。
+- H5.6 在与发现集零视频重叠的 H5.1 100-video set 上独立确认 8B handoff：21 个 reversal-sensitive 组覆盖全部 5 dimensions 和两种格式；L13 video dominance=`.6667`、CI `[.4286,.9048]`，L19 text dominance=`.7143`、CI `[.4762,.9048]`，switch=`1.3810`、CI `[.9048,1.7619]`，四个 joint controls 均为 `21/21`。
+- H5.6 同时独立确认 L16 coherence：11/21 个组只有 joint patch 能恢复原序答案，覆盖全部五类语义和 binary/MC；joint-best-partial=`.5238`、CI `[.3333,.7143]`。secondary L16 hybrid 也通过，dominance=`.0952`，与 discovery 的 `-.0435` 一致支持近零 transition state。
+- 因而 Qwen3-VL 家族现有两条独立确认链：8B 为 L13/L16/L19（相对深度 36%/44%/53%），32B 为 L40/L44/L48（63%/69%/75%）。较大模型把 video-to-text handoff 与 coherence requirement 推迟到更深层；但只有两个规模，严格表述为 scale-associated topology difference，而非普适 scaling law。
 - 尺度拓扑候选由此具体化：8B 在约 36%-53% 深度完成所有权转换、coherence 峰在 44%；32B 在约 63%-75% 转换、coherence 区在约 69%。更大模型不是简单复制相对深度电路，而是把跨区域状态整合推迟到更深位置。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
@@ -158,4 +161,4 @@
 
 ## Optimization Trajectory
 
-H5.5 已定位 8B 的早期 handoff：L13 video plateau、L16 coherence transition、L19 text dominance，与 32B 的 L40/L44/L48 形成显著不同的相对深度拓扑。下一步在 H5.1 的另一批 100 个视频确认 8B 的 L13/L16/L19 机制链；若通过，可形成“规模推迟跨模态状态整合”的论文主线，TOC-Bench 待网络恢复后作为第二外部集。
+H5.6 已在零重叠视频上独立确认 8B 的 L13 video plateau、L16 coherence transition、L19 text dominance；与独立确认的 32B L40/L44/L48 链共同支持“更大规模推迟跨模态状态整合”的两尺度主线。下一步对本地 Qwen3-VL-2B 做预注册全深度 discovery 和独立确认，将两点关联升级为三尺度可证伪趋势；TOC-Bench 待网络恢复后作为第二外部数据集。

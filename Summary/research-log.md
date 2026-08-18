@@ -145,3 +145,9 @@
 | 139 | 2026-08-18 | discovery | dominance 在 L4-L13 保持 `.91-.96` video plateau，L16=`-.0435`、L19=`-.5652`、L22=`-.9130`；规则选 `(L13,L16]` weak，decline=`.9565`、CI `[.6957,1.2174]`。 |
 | 140 | 2026-08-18 | discovery | L16 coherence 峰：12 个 neither-partial-but-joint，跨 4 dimensions 和 binary/MC；joint-best-partial=`.5217`、CI `[.3043,.7391]`。L19 仍有 7 个，L22 降为 0。 |
 | 141 | 2026-08-18 | outer-loop | 8B handoff/coherence 均比 32B 更早，形成 scale-dependent transition timing 候选。方向 CONFIRM：在独立 H5.1 视频冻结 L13/L16/L19 与 post-DeepStack joint control。 |
+| 142 | 2026-08-18 | protocol | 预注册 H5.6：使用从未被 8B 测试且与 H5.3-H5.5 零重叠的 H5.1 100 视频，冻结 L13/L16/L19 与 post-DeepStack L3 joint，独立确认 handoff、L16 coherence 与两尺度拓扑。 |
+| 143 | 2026-08-18 | execution | H5.6 完成 100/100 baselines、21 个 reversal-sensitive、210 interventions、零失败；覆盖全部 5 dimensions 和 binary/MC，frame hash、identity、layout、shape、hook、parse 与 discovery-overlap 门槛全过。 |
+| 144 | 2026-08-18 | behavior | 8B 在独立集上原序/逆序准确率 `.48/.49`，delta=`.01`、CI `[-.07,.09]`，但 instability=`.21`、CI `[.13,.29]`；再次说明 aggregate accuracy 对个体时间顺序翻转不敏感。 |
+| 145 | 2026-08-18 | confirmation | handoff 四端点全过：L13 video dominance=`.6667`、CI `[.4286,.9048]`；L19 text dominance=`.7143`、CI `[.4762,.9048]`；switch=`1.3810`、CI `[.9048,1.7619]`；四层 joint 均 21/21。 |
+| 146 | 2026-08-18 | confirmation | L16 coherence 三端点全过：11 个 neither-partial-but-joint 组覆盖 5 dimensions 与两种格式，gain=`.5238`、CI `[.3333,.7143]`；secondary hybrid 也通过，D=`.0952`。 |
+| 147 | 2026-08-18 | synthesis/outer-loop | 8B L13/L16/L19 与 32B L40/L44/L48 均有独立确认，较大模型的交接在绝对和相对深度上更晚。当前仅为 two-scale association；方向 BROADEN：用本地 Qwen3-VL-2B 做全深度 discovery，再独立确认以检验单调尺度拓扑。 |

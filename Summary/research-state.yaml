@@ -55,7 +55,7 @@ hypotheses:
     priority: medium
   - id: H5
     statement: "受控视频中识别的绑定电路可预测 TOC-Bench/NarrativeTrack 上的真实错误，并可训练时零成本修复一部分错误。"
-    status: 32b_real_handoff_coherence_confirmed_8b_relative_transfer_rejected_earlier_handoff
+    status: 32b_and_8b_real_handoff_coherence_confirmed_scale_dependent_topology
     priority: high
 
 experiments:
@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 37
+  total_runs: 38
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -426,11 +426,27 @@ experiments:
       selected_coherence: "L16; incompatible=12 across four dimensions and both formats; joint-best-partial=.521739 CI=[.304348,.739130]"
       outcome: "early-8b-handoff-and-l16-coherence-zone-discovered"
       interpretation: "8B maintains a video-dominant plateau through L13, enters a high-incompatibility transition at L16, and becomes text-dominant by L19. Compared with 32B, both handoff and coherence occur substantially earlier in relative as well as absolute depth."
+    - run_id: "research_h56_qwen3_8b_independent_handoff_20260818_205955"
+      hypothesis: H5.6
+      model: "Qwen3-VL-8B-Instruct"
+      data: "fixed H5.1 100-video set; zero overlap with H5.3-H5.5 discovery videos"
+      completion: "100/100 baselines; 21 reversal-sensitive; 210 interventions; zero failures; all identity/layout/shape/hook/parse gates passed"
+      behavior: "original accuracy=.48; reversed-on-original-label=.49; delta=.01 CI=[-.07,.09]; instability=.21 CI=[.13,.29]"
+      sensitive_breadth: "21 groups across five dimensions and both formats"
+      l13_video_dominance: ".666667; CI=[.428571,.904762]; passed"
+      l19_text_dominance: ".714286; CI=[.476190,.904762]; passed"
+      l13_l19_switch: "1.380952; CI=[.904762,1.761905]; passed"
+      reachability: "L3/L13/L16/L19 joint original agreement=21/21; passed"
+      l16_coherence: "11 incompatible groups across five dimensions and both formats; joint-best-partial=.523810 CI=[.333333,.714286]; all endpoints passed"
+      secondary_l16_hybrid: "dominance=.095238 inside frozen [-.20,.20]; passed"
+      cross_model: "8B/32B shared sensitive=14; union=34; Jaccard=.411765; original/reversed answer agreement=.80/.82"
+      outcome: "independent-early-8b-handoff-and-l16-coherence-confirmed"
+      interpretation: "The 8B model independently transfers causal answer ownership from video tokens at L13 to post-video text at L19 and requires compatible joint state at L16. Against the 32B L40/L44/L48 chain, transition timing is later for the larger model in absolute and relative depth; with two scales this is an association, not yet a scaling law."
 
 outer_loop:
-  cycle: 25
-  last_direction: confirm-qwen3-vl-8b-l13-l16-l19-on-independent-videos
-  last_reflection: "H5.5 locates the missing 8B transition with complete joint reachability: video dominance stays .91-.96 through L13, falls to -.043 at L16, reaches -.565 at L19, and -.913 at L22. The frozen adjacent rule selects (L13,L16] as weak because L16 is near zero rather than text-dominant. Independently, L16 is a strong coherence zone: 12/23 groups across four dimensions and both formats require joint state replacement, gain=.522 CI=[.304,.739]. This creates a scale-topology hypothesis: 8B transitions around 36%-53% depth with coherence at 44%, whereas 32B transitions around 63%-75% with coherence near 69%. Confirm L13 video dominance, L19 text dominance, their switch, and L16 coherence on the independent H5.1 video set."
+  cycle: 26
+  last_direction: broaden-qwen3-vl-2b-full-depth-handoff-topology
+  last_reflection: "H5.6 independently confirms the entire 8B chain on videos disjoint from discovery: L13 video dominance=.667 CI=[.429,.905], L19 text dominance=.714 CI=[.476,.905], switch=1.381 CI=[.905,1.762], and all joint controls are exact. L16 coherence also replicates strongly with 11/21 incompatible groups across every semantic dimension and both formats, gain=.524 CI=[.333,.714]; the secondary hybrid criterion passes at D=.095. The confirmed 8B L13/L16/L19 chain occurs much earlier than the confirmed 32B L40/L44/L48 chain in both absolute and relative depth. This is a strong two-scale topology association but not a scaling law. Broaden to a pre-registered full-depth Qwen3-VL-2B discovery scan, then independently confirm any frozen chain."
 
 workspace:
   findings: "Summary/findings.md"
