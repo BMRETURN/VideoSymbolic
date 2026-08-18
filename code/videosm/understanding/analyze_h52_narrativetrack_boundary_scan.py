@@ -239,6 +239,11 @@ def analyze(
             "neither_partial_but_joint_count": int(np.sum((best_partial == 0) & (joint == 1))),
         }
 
+    claim_status = (
+        "discovery_only_requires_new_video_confirmation"
+        if integrity["all_gates"]
+        else "technical_gate_failed_boundary_selection_not_actionable"
+    )
     return {
         "num_groups": N,
         "layers": ALL_LAYERS,
@@ -251,10 +256,11 @@ def analyze(
         "layer_profiles": profiles,
         "adjacent_declines": adjacent,
         "selected_boundary": selected,
+        "selection_actionable_for_confirmation": bool(integrity["all_gates"]),
         "monotonicity": monotonicity,
         "exploratory_selected_decline_by_slice": slice_selected_contrasts,
         "exploratory_coherence": coherence,
-        "claim_status": "discovery_only_requires_new_video_confirmation",
+        "claim_status": claim_status,
     }
 
 
@@ -302,12 +308,14 @@ def render_markdown(result: dict[str, Any]) -> str:
     lines.extend(
         [
             "",
-            "## Selected H5.3 Boundary",
+            "## Conditional Boundary Selection",
             "",
             f"- Frozen-rule selection: `{selected['interval']}` (`{selected['strength']}`).",
             f"- Paired dominance decline: `{decline['mean']:.6f}`, CI `[{decline['ci_low']:.6f}, {decline['ci_high']:.6f}]`.",
             f"- Monotonicity: `{result['monotonicity']}`.",
-            "- This result is discovery-only; independent new-video confirmation is required.",
+            f"- Actionable for confirmation: `{result['selection_actionable_for_confirmation']}`.",
+            f"- Claim status: `{result['claim_status']}`.",
+            "- A failed integrity gate makes this selection technically inconclusive under the frozen protocol.",
             "",
             "## Endpoint Joint Controls",
             "",

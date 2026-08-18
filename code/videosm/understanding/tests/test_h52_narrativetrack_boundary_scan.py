@@ -100,6 +100,7 @@ class H52NarrativeTrackBoundaryScanTests(unittest.TestCase):
         self.assertTrue(result["integrity_gates"]["all_gates"])
         self.assertEqual(result["selected_boundary"]["interval"], "(L12, L16]")
         self.assertEqual(result["selected_boundary"]["strength"], "strong")
+        self.assertTrue(result["selection_actionable_for_confirmation"])
         self.assertEqual(result["claim_status"], "discovery_only_requires_new_video_confirmation")
 
 
