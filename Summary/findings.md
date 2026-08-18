@@ -39,6 +39,10 @@
 - L19H23 并非 right-bias 单向效应：原答案 left 的差值为 `0.17188`（11 positive, 1 zero），原答案 right 为 `0.18750`（12/12 positive），两侧置信区间均高于零。
 - discovery→confirmation 的 selection 排名相关 `rho=0.664`，top-8 overlap=4、Jaccard=0.333；稳定性明显高于 H1.6 的跨条件比较。
 - selection 全网格差值 CI 跨零，说明效应稀疏集中于 L19 邻域，而非全层普遍增益。L27 feature 差值 `0.00944` 的 CI `[-0.00391, 0.02116]` 也跨零，因此“晚层 feature readout”没有在 held-out set 得到确认，应从主结论撤回。
+- H1.8 的五个预注册特异性端点全部通过。L19H23 相对三个 discovery-bottom heads 的优势为 `0.16840`（CI `[0.13542, 0.20139]`），相对三个固定随机 heads 的优势为 `0.13889`（CI `[0.10590, 0.17274]`）。
+- L19H23 的匹配正向与反向迁移分别为 `0.22917` 和 `0.20833`，且两个原答案方向的 CI 都高于零，支持双向而非 right-bias 驱动的因果效应。
+- 跨无关视频但目标标签相同的 donor 仍产生 `0.20833` 的迁移，而相反标签 donor 仅为 `0.03385`；二者差值 `0.17448`（CI `[0.13281, 0.21615]`）。这支持 L19H23 携带内容可泛化、由语义目标决定的身份选择信号。
+- H1.7-H1.8 目前建立的是 held-out、逐样本、带头部和 donor 对照的 logit-level circuit evidence；尚未证明单头状态移植足以改变自由生成回答。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -68,6 +72,7 @@
 - 遮挡失败发生在身份写入、跨帧更新、查询检索还是答案选择阶段？
 - Qwen3 的 Interleaved-MRoPE 和 text-timestamp alignment 是否改变索引形态？
 - Instruct 与 Thinking 的视觉绑定电路是否相同，只在语言解码阶段分叉？
+- L19H23 的 persistent-pointer 状态能否在生成级干预中修复 transient 视频的属性绑定错误，而不引入已正确样本回退？
 - 受控任务识别的头能否预测并修复真实 Web 视频中的对象一致性错误？
 - 2B 的失败是模型容量/训练不足，还是 2 fps 采样没有稳定捕获目标标记？7B 同协议结果将区分两者。
 - 7B 的阶段顺序能否在 easy/hard 条件、Qwen3-VL-32B 及其他架构上复现？
@@ -78,4 +83,4 @@
 
 ## Optimization Trajectory
 
-H1.7 在独立 seed 上确认 L19/L19H23 identity-selection gate 与属性行为效应，同时否定把 L27 feature readout 当作已确认机制。下一步 H1.8 只围绕 L19H23 做随机头、底部头、shuffled donor 和双向 patching 特异性检验。
+H1.8 的随机/底部头、语义错配 donor 和双向 patching 全部通过，L19H23 已达到 logit-level selection circuit 的证据标准。下一步 H1.9 做 persistent→transient 的生成级 activation transplant，以净准确率、严格修复/回退和头部对照检验该信号是否具有行为充分性。

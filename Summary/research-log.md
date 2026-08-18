@@ -36,3 +36,7 @@
 | 30 | 2026-08-18 | confirmation | 全部预注册端点通过：L19H23 delta=0.17969, CI=[0.14844,0.21094], rank=1；L19 layer delta=0.04557, CI=[0.02995,0.06152]。 |
 | 31 | 2026-08-18 | audit | L19H23 对 left 与 right 两个原答案方向均为正，排除纯 right-bias 解释。selection grid 与 L27 feature 的 CI 跨零；结论收缩为稀疏 middle-layer selection gate，撤回 held-out late-feature claim。 |
 | 32 | 2026-08-18 | outer-loop | H1.7 确认候选但尚无特异性对照。方向 DEEPEN：H1.8 随机/底部头、shuffled donor、双向 patching；通过前不得称为 circuit。 |
+| 33 | 2026-08-18 | protocol | 预注册 H1.8：固定 discovery 候选 L19H23、三个底部头、三个随机头，并检验 matched forward/reverse、同标签 shuffled donor 和相反标签 donor。所有选择均在读取 H1.8 数值前冻结。 |
+| 34 | 2026-08-18 | confirmation | H1.8 五个端点全部通过：candidate-over-bottom=0.16840、candidate-over-random=0.13889、reverse=0.20833、same-label=0.20833、same-minus-opposite=0.17448；所有 paired-bootstrap CI 均高于零。 |
+| 35 | 2026-08-18 | audit | 同标签 donor 可跨无关视频迁移，而相反标签 donor 接近零；效应在正反 patch 与 left/right 源方向均成立。L19H23 因而满足 logit-level、head-specific、semantic-specific selection circuit 标准，但尚无 generation-level repair。 |
+| 36 | 2026-08-18 | outer-loop | 方向 DEEPEN：H1.9 将 persistent marker 的 L19H23 状态移植进 matched transient 视频，在自由生成中测 attribute binding 的严格 repair、regression 和头部特异性。 |

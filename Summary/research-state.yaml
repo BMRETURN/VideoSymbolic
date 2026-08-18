@@ -39,7 +39,7 @@ hypotheses:
     priority: high
   - id: H1
     statement: "VideoLM 使用稀疏且阶段化的时间实体绑定电路，身份检索先于身份选择和属性提取。"
-    status: heldout_selection_gate_supported_controls_pending
+    status: logit_level_selection_circuit_supported_behavioral_repair_pending
     priority: high
   - id: H2
     statement: "跨遮挡与交叉运动时，模型错误源于时间实体索引崩溃，而非末端语言解码失败。"
@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 14
+  total_runs: 15
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -175,11 +175,22 @@ experiments:
       feature_l27: "delta=0.009440; CI=[-0.003906,0.021159]; not confirmed"
       outcome: "heldout-middle-selection-gate-confirmed-controls-pending"
       interpretation: "A sparse L19 identity-selection gate replicates across seeds and answer directions; late feature readout does not pass held-out uncertainty checks."
+    - run_id: "research_h18_controls_on_h17_persistent_20260818"
+      hypothesis: H1.8
+      model: "Qwen2.5-VL-7B-Instruct"
+      candidate: "L19H23"
+      candidate_over_bottom: "0.168403; CI=[0.135417,0.201389]"
+      candidate_over_random: "0.138889; CI=[0.105903,0.172743]"
+      matched_reverse: "0.208333; CI=[0.143229,0.270833]"
+      shuffled_same_label: "0.208333; CI=[0.169271,0.247396]"
+      semantic_specificity: "same-minus-opposite=0.174479; CI=[0.132812,0.216146]"
+      outcome: "logit-level-selection-circuit-specificity-confirmed"
+      interpretation: "L19H23 is head-specific, bidirectional, and transfers an abstract semantic selection state across unrelated videos; generation-level behavioral sufficiency remains untested."
 
 outer_loop:
-  cycle: 6
+  cycle: 7
   last_direction: deepen
-  last_reflection: "H1.7 held-out confirmatory endpoints all passed for L19/L19H23 across both answer directions; L27 feature failed confirmation. Next require specificity controls before a circuit claim."
+  last_reflection: "H1.8 passed every head, direction, and semantic-donor specificity control, supporting a logit-level L19H23 selection circuit. Next test generation-level persistent-to-transient rescue before claiming behavioral sufficiency."
 
 workspace:
   findings: "Summary/findings.md"
