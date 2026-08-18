@@ -140,3 +140,8 @@
 | 134 | 2026-08-18 | falsification | relative-depth transfer 拒绝：L22 video-minus-text=`-.9130`、CI `[-1,-.7826]`，L27 text dominance=`.9565`，但 L22→L27 switch 仅 `.0435`、CI `[0,.1304]`。joint 四层均 23/23。 |
 | 135 | 2026-08-18 | falsification | L25 text-only 已恢复 23/23，best partial=joint=23/23，incompatibility=0、coherence gain=0；32B transition-zone coherence 不在相对深度迁移到 8B。 |
 | 136 | 2026-08-18 | cross-model/outer-loop | 8B/32B instability 接近 `.23/.24`，但敏感组仅共享 11、Jaccard=`.3056`；原序/逆序答案一致率 `.75/.77`。方向 DEEPEN：旧 8B-sensitive 仅做更早层 discovery，再用 H5.1 视频独立确认。 |
+| 137 | 2026-08-18 | protocol | 预注册 H5.5：固定 23 个 8B-sensitive 组，扫描 post-DeepStack L4/7/10/13/16/19 的 video/text/joint，并复用 L22 anchor；冻结 boundary 与 coherence 选择规则。 |
+| 138 | 2026-08-18 | execution | H5.5 完成 23/23、414 interventions、零失败；所有层 joint=23/23，frame hash、identity、layout、shape、hook 和 parse 全部通过。 |
+| 139 | 2026-08-18 | discovery | dominance 在 L4-L13 保持 `.91-.96` video plateau，L16=`-.0435`、L19=`-.5652`、L22=`-.9130`；规则选 `(L13,L16]` weak，decline=`.9565`、CI `[.6957,1.2174]`。 |
+| 140 | 2026-08-18 | discovery | L16 coherence 峰：12 个 neither-partial-but-joint，跨 4 dimensions 和 binary/MC；joint-best-partial=`.5217`、CI `[.3043,.7391]`。L19 仍有 7 个，L22 降为 0。 |
+| 141 | 2026-08-18 | outer-loop | 8B handoff/coherence 均比 32B 更早，形成 scale-dependent transition timing 候选。方向 CONFIRM：在独立 H5.1 视频冻结 L13/L16/L19 与 post-DeepStack joint control。 |

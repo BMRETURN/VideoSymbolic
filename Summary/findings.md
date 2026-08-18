@@ -110,6 +110,10 @@
 - 32B→8B 的相对深度 handoff 迁移被明确拒绝：8B L22（相对深度 `.611`）已经是 video-minus-text=`-0.9130`、CI `[-1,-0.7826]`；L27 text dominance=`0.9565`，但 L22→L27 switch 仅 `0.0435`、CI `[0,0.1304]`。这不是不可达，因为 L3/L22/L25/L27 joint 都为 `23/23`。
 - L25 coherence 同样不迁移：text-only 已恢复 `23/23`，best partial 与 joint 相同，incompatibility 和 gain 都为零。因而模型族共享 late text sufficiency，但 boundary 与 coherence zone 既不按绝对层也不按相对深度保持不变。
 - 8B 与 32B 的 aggregate instability 几乎相同（`.23` vs `.24`），但 8B 的 23 个和 32B 的 24 个敏感视频只共享 11 个，union=36、Jaccard=`.3056`；相同总体脆弱度可以由高度不同的逐样本失败集合产生。
+- H5.5 在固定 23 个 8B-sensitive 组上完成 414 次早层干预，所有层 joint 均为 `23/23`。video-minus-text 在 L4/L7/L10/L13 为 `.9565/.9130/.9565/.9130`，L16=`-.0435`，L19=`-.5652`，L22=`-.9130`，明确定位 video plateau→transition→text plateau。
+- 冻结相邻规则将 `(L13,L16]` 标为 weak boundary，因为 L16 接近零而不是达到 `≤-.20`；但该 interval 的 paired decline=`.9565`、CI `[.6957,1.2174]`，且 L19 已显著文本主导。后续确认应检验 L13 与 L19 的完整符号 switch，而不是把 weak 标签改写成 strong。
+- L16 是 8B 的 coherence 峰：12/23 个 neither-partial-but-joint incompatibilities，跨 4 dimensions 和两种格式；joint-best-partial=`.5217`、CI `[.3043,.7391]`。L19 仍有 7 个，L22 为 0，说明 coherence requirement 随 handoff 出现并在 text state 独立充分后消失。
+- 尺度拓扑候选由此具体化：8B 在约 36%-53% 深度完成所有权转换、coherence 峰在 44%；32B 在约 63%-75% 转换、coherence 区在约 69%。更大模型不是简单复制相对深度电路，而是把跨区域状态整合推迟到更深位置。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -154,4 +158,4 @@
 
 ## Optimization Trajectory
 
-H5.4 表明 Qwen3-VL 家族共享 late text sufficiency，却不共享尺度不变的 handoff 边界：8B 在相对深度 61% 已进入 text plateau，而 32B 到 62.5% 仍由 video state 主导；transition-zone coherence 也随之移动。下一步在固定 8B-sensitive 组上扫描更早的 post-DeepStack 层作为 discovery，再用 H5.1 的另一批 100 个视频确认 8B 边界；TOC-Bench 待网络恢复后作为第二外部集。
+H5.5 已定位 8B 的早期 handoff：L13 video plateau、L16 coherence transition、L19 text dominance，与 32B 的 L40/L44/L48 形成显著不同的相对深度拓扑。下一步在 H5.1 的另一批 100 个视频确认 8B 的 L13/L16/L19 机制链；若通过，可形成“规模推迟跨模态状态整合”的论文主线，TOC-Bench 待网络恢复后作为第二外部集。

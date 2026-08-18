@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 36
+  total_runs: 37
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -416,11 +416,21 @@ experiments:
       cross_model: "8B/32B instability=.23/.24; shared sensitive=11; union=36; Jaccard=.305556; original/reversed answer agreement=.75/.77"
       outcome: "relative-depth-handoff-and-coherence-transfer-rejected-earlier-8b-text-plateau"
       interpretation: "Qwen3-VL-8B is already strongly text-dominant by relative depth .61 and remains on a text-only plateau through .75. Similar aggregate instability masks low per-video overlap with 32B. The family shares late text sufficiency but not a scale-invariant boundary or transition-zone location."
+    - run_id: "research_h55_qwen3_8b_early_boundary_scan_20260818_204858"
+      hypothesis: H5.5
+      model: "Qwen3-VL-8B-Instruct"
+      data: "frozen 23 H5.4-sensitive groups; discovery only"
+      completion: "23/23 groups; 414 interventions; zero failures; all identity/layout/hook/parse/joint gates passed"
+      dominance_curve: "L4=.956522; L7=.913043; L10=.956522; L13=.913043; L16=-.043478; L19=-.565217; L22=-.913043"
+      selected_boundary: "(L13,L16] weak; decline=.956522 CI=[.695652,1.217391]"
+      selected_coherence: "L16; incompatible=12 across four dimensions and both formats; joint-best-partial=.521739 CI=[.304348,.739130]"
+      outcome: "early-8b-handoff-and-l16-coherence-zone-discovered"
+      interpretation: "8B maintains a video-dominant plateau through L13, enters a high-incompatibility transition at L16, and becomes text-dominant by L19. Compared with 32B, both handoff and coherence occur substantially earlier in relative as well as absolute depth."
 
 outer_loop:
-  cycle: 24
-  last_direction: locate-earlier-qwen3-vl-8b-natural-handoff
-  last_reflection: "H5.4 passes every behavioral, identity, parsing, hook, and joint-reachability gate but decisively rejects relative-depth transfer from 32B: at 8B L22, video-minus-text=-.913 CI=[-1,-.783], and L22-L27 switch=.043 CI=[0,.130]. L25 has no partial incompatibility because text-only already restores 23/23. Thus late text sufficiency generalizes, while absolute and relative boundary locations and coherence zones do not. Aggregate reversal instability is nearly equal (.23 vs .24), yet sensitive-video Jaccard is only .306, exposing model-specific failure allocation. Use the frozen 8B-sensitive groups only as discovery to scan earlier post-DeepStack layers, then confirm the selected 8B boundary on the independent H5.1 video set."
+  cycle: 25
+  last_direction: confirm-qwen3-vl-8b-l13-l16-l19-on-independent-videos
+  last_reflection: "H5.5 locates the missing 8B transition with complete joint reachability: video dominance stays .91-.96 through L13, falls to -.043 at L16, reaches -.565 at L19, and -.913 at L22. The frozen adjacent rule selects (L13,L16] as weak because L16 is near zero rather than text-dominant. Independently, L16 is a strong coherence zone: 12/23 groups across four dimensions and both formats require joint state replacement, gain=.522 CI=[.304,.739]. This creates a scale-topology hypothesis: 8B transitions around 36%-53% depth with coherence at 44%, whereas 32B transitions around 63%-75% with coherence near 69%. Confirm L13 video dominance, L19 text dominance, their switch, and L16 coherence on the independent H5.1 video set."
 
 workspace:
   findings: "Summary/findings.md"
