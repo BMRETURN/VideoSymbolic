@@ -55,7 +55,7 @@ hypotheses:
     priority: medium
   - id: H5
     statement: "受控视频中识别的绑定电路可预测 TOC-Bench/NarrativeTrack 上的真实错误，并可训练时零成本修复一部分错误。"
-    status: 32b_and_8b_confirmed_2b_l9_l12_l15_discovered_nonlinear_scale_candidate
+    status: qwen3_2b_8b_32b_nonlinear_handoff_coherence_topology_confirmed
     priority: high
 
 experiments:
@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 39
+  total_runs: 40
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -455,11 +455,28 @@ experiments:
       cross_model: "sensitive n 2B/8B/32B=24/23/24; 2B-8B Jaccard=.270270; 2B-32B Jaccard=.297297"
       outcome: "2b-l9-l12-l15-chain-discovered-simple-monotonic-scaling-falsified"
       interpretation: "2B shows a sharp, fully reachable video-to-text transition with a coherence peak at L12. Its relative timing is nearly identical to 8B rather than strictly earlier, while 32B is much later. This motivates a nonlinear or threshold-like scale topology, conditional on independent H5.8 confirmation."
+    - run_id: "research_h58_qwen3_2b_independent_handoff_20260818_212932"
+      hypothesis: H5.8
+      model: "Qwen3-VL-2B-Instruct"
+      data: "fixed H5.1 100-video set; zero overlap with H5.7 discovery videos"
+      completion: "100/100 baselines; 20 reversal-sensitive; 200 interventions; zero failures; all identity/layout/shape/hook/parse gates passed"
+      behavior: "original accuracy=.42; reversed-on-original-label=.44; delta=.02 CI=[-.05,.09]; instability=.20 CI=[.12,.28]"
+      sensitive_breadth: "20 groups across five dimensions and both formats"
+      l9_video_dominance: ".90; CI=[.75,1]; passed"
+      l15_text_dominance: ".90; CI=[.75,1]; passed"
+      l9_l15_switch: "1.80; CI=[1.60,1.95]; passed"
+      reachability: "L3/L9/L12/L15 joint original agreement=20/20; passed"
+      l12_coherence: "5 incompatible groups across four dimensions and both formats; joint-best-partial=.25 CI=[.10,.45]; all endpoints passed"
+      secondary_l12_hybrid: "dominance=.20 inside inclusive frozen [-.20,.20]; passed"
+      three_scale_topology: "2B-8B stage differences=.039683/.015873/.007937; 32B deferrals=.263889/.243056/.214286; low-scale plateau and 32B deferral endpoints passed"
+      cross_model: "sensitive n 2B/8B/32B=20/21/27; 2B-8B Jaccard=.138889; 2B-32B Jaccard=.146341"
+      outcome: "independent-2b-handoff-coherence-and-nonlinear-three-scale-topology-confirmed"
+      interpretation: "2B independently reproduces the L9/L12/L15 handoff-coherence chain. Relative transition timing forms a low-scale 2B-8B plateau followed by a large 32B deferral across all three stages. This is a family- and task-specific nonlinear topology, not a universal scaling law."
 
 outer_loop:
-  cycle: 27
-  last_direction: confirm-qwen3-vl-2b-l9-l12-l15-on-independent-videos
-  last_reflection: "H5.7 finds a fully reachable 2B transition: video dominance remains .875 through L9, is exactly zero at L12, and becomes -.875 at L15 before approaching -1. The frozen adjacent rule selects (L9,L12] only as weak, so confirmation must test the full L9-to-L15 sign switch. L12 is independently selected as the coherence peak with 10/24 incompatible groups across four dimensions and both formats, gain=.417 CI=[.208,.625]. The simple monotonic scale prediction fails narrowly because first text dominance is L15/28=.536 versus 8B L19/36=.528, although coherence is slightly earlier (.429 versus .444). The emerging candidate is nonlinear: 2B and 8B have similar relative transition timing, whereas 32B defers integration dramatically. Confirm L9/L12/L15 on H5.1 before elevating this three-scale topology."
+  cycle: 28
+  last_direction: broaden-qwen25-vl-7b-cross-architecture-depth-scan
+  last_reflection: "H5.8 independently confirms the 2B L9/L12/L15 chain: video dominance=.90 CI=[.75,1], text dominance=.90 CI=[.75,1], switch=1.80 CI=[1.60,1.95], and joint reachability is exact. L12 coherence also passes with five incompatible groups across four dimensions and both formats, gain=.25 CI=[.10,.45]. The pre-registered three-scale endpoint passes: 2B-8B relative stage differences are only .040/.016/.008, whereas 32B is delayed by .264/.243/.214. The supported result is a nonlinear low-scale plateau plus 32B transition-depth shift within Qwen3-VL, not a universal scaling law. Broaden to a matched full-depth Qwen2.5-VL-7B scan to test cross-generation architecture generality before tackling Thinking checkpoints."
 
 workspace:
   findings: "Summary/findings.md"

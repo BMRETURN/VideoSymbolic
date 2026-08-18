@@ -119,6 +119,10 @@
 - H5.7 在 2B 上完成首个全深度真实视频扫描，24 个敏感组与 648 次干预全部通过技术门槛。dominance 从 L3/L6/L9 的 `.875` 降到 L12 的 `0`，再到 L15 的 `-.875`，之后接近 `-1`；完整所有权切换跨 L9-L15，冻结相邻规则仅将 `(L9,L12]` 标为 weak，不能改写成 strong boundary。
 - 2B 的 L12 是强 coherence 候选：10/24 个 neither-partial-but-joint 组覆盖 4 dimensions 和两种格式，joint-best-partial=`.4167`、CI `[.2083,.625]`，且所有扫描层 joint=`24/24`。
 - 预注册的简单单调尺度方向被严格推翻：2B first-text fraction=`15/28=.5357`，略深于 8B 的 `19/36=.5278`，虽然 coherence fraction `.4286` 略浅于 `.4444`。若 H5.8 独立确认，合适的新主张是 2B≈8B、32B 显著延后的非线性或阈值式拓扑，而不是随参数量线性推迟。
+- H5.8 在与 H5.7 零视频重叠的独立集上确认 2B 全链：20 个敏感组覆盖五类语义与两种题型；L9 video dominance=`.90`、CI `[.75,1]`，L15 text dominance=`.90`、CI `[.75,1]`，switch=`1.80`、CI `[1.60,1.95]`，L3/L9/L12/L15 joint 全为 `20/20`。
+- 2B L12 coherence 也独立通过：5 个 neither-partial-but-joint 组覆盖 4 dimensions 与 binary/MC，joint-best-partial=`.25`、CI `[.10,.45]`。secondary L12 dominance 恰为冻结区间包含端点的 `.20`，因此 hybrid 通过但不应表述为精确零平衡。
+- 预注册三规模结构全部通过：2B-8B 的 video/coherence/text 相对深度差仅 `.0397/.0159/.0079`，而 32B 相对较深的低规模阶段分别延后 `.2639/.2431/.2143`。当前最强新结论是 Qwen3-VL 在低规模形成稳定的相对深度整合平台，到 32B 出现整体后移；这是 family/task-specific nonlinear topology，不是普适参数 scaling law。
+- 三个规模的 aggregate instability 接近（H5.3 上 2B/8B/32B=`.24/.23/.24`；H5.1 上 `.20/.21/.27`），但敏感样本重叠很低（H5.8 2B-8B Jaccard=`.139`、2B-32B=`.146`）。相同总体脆弱度不能推出相同输入级错误或相同内部整合时序。
 - 尺度拓扑候选由此具体化：8B 在约 36%-53% 深度完成所有权转换、coherence 峰在 44%；32B 在约 63%-75% 转换、coherence 区在约 69%。更大模型不是简单复制相对深度电路，而是把跨区域状态整合推迟到更深位置。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
@@ -164,4 +168,4 @@
 
 ## Optimization Trajectory
 
-H5.7 已发现 2B 的 L9 video plateau、L12 coherence transition、L15 text dominance，但简单单调 scaling prediction 失败，当前更合理的候选是 2B≈8B、32B 阶跃式延后的非线性整合拓扑。下一步在 H5.1 零重叠视频冻结确认 2B L9/L12/L15；若通过，将形成三规模、双独立集的主论文机制轴。TOC-Bench 待网络恢复后作为第二外部数据集。
+H5.8 已完成三规模、双独立集的核心机制轴：2B 与 8B 在相近相对深度完成 video→coherence→text 交接，32B 三阶段整体后移约 21-26 个百分点。下一步用 Qwen2.5-VL-7B 做匹配的跨代全深度扫描，区分 Qwen3 family-specific topology 与更广泛的视频模型机制；随后制作主结果图并回到 TOC-Bench/第二架构确认。

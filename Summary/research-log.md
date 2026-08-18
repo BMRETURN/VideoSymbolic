@@ -157,3 +157,9 @@
 | 151 | 2026-08-18 | discovery | 2B dominance 为 L3/6/9=`.875`、L12=`0`、L15=`-.875`，之后趋近 `-1`；冻结相邻规则选 `(L9,L12]` weak，decline=`.875`、CI `[.625,1.125]`，完整符号 switch 跨 L9-L15。 |
 | 152 | 2026-08-18 | discovery | L12 coherence 被选中：10 个 neither-partial-but-joint 组覆盖 4 dimensions 与两种格式，gain=`.4167`、CI `[.2083,.625]`；所有层 joint 均为 24/24。 |
 | 153 | 2026-08-18 | falsification/outer-loop | 简单单调尺度预测严格失败：2B first-text fraction=`15/28=.5357`，略深于 8B `19/36=.5278`；coherence fraction 则略浅 `.4286<.4444`。候选改为 2B≈8B、32B 延后的非线性/阈值拓扑；方向 CONFIRM H5.8 L9/L12/L15。 |
+| 154 | 2026-08-18 | protocol | 预注册 H5.8：在从未用于 2B 的 H5.1 100 视频冻结 L9/L12/L15 与 L3 joint，确认 2B handoff/coherence；三规模端点冻结为 2B-8B 三阶段差均≤.05、32B 三阶段均延后≥.15。 |
+| 155 | 2026-08-18 | execution | H5.8 完成 100/100 baselines、20 个 reversal-sensitive、200 interventions、零失败；覆盖 5 dimensions 和 binary/MC，10 条件各 20 行，hash/identity/layout/shape/hook/parse/discovery-overlap 全过。 |
+| 156 | 2026-08-18 | behavior | 独立集 2B 原序/逆序准确率 `.42/.44`，delta=`.02`、CI `[-.05,.09]`；instability=`.20`、CI `[.12,.28]`，行为门槛通过。 |
+| 157 | 2026-08-18 | confirmation | 2B handoff 四端点全过：L9 video dominance=`.90`、CI `[.75,1]`；L15 text dominance=`.90`、CI `[.75,1]`；switch=`1.80`、CI `[1.60,1.95]`；四层 joint 均 20/20。 |
+| 158 | 2026-08-18 | confirmation | L12 coherence 三端点全过：5 个 neither-partial-but-joint 组覆盖 4 dimensions 与两种格式，gain=`.25`、CI `[.10,.45]`；secondary hybrid 在包含端点的 `.20` 通过。 |
+| 159 | 2026-08-18 | synthesis/outer-loop | 三规模预注册结构全过：2B-8B video/coherence/text 相对深度差 `.0397/.0159/.0079`，32B 延后 `.2639/.2431/.2143`。确认 Qwen3 family/task 内的 low-scale plateau→32B shift；方向 BROADEN 到 Qwen2.5-VL-7B 跨代扫描。 |
