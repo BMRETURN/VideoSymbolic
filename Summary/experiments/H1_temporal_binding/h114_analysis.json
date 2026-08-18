@@ -1,0 +1,532 @@
+{
+  "num_groups": 24,
+  "baseline": {
+    "n": 24,
+    "persistent_correct": 23,
+    "transient_correct": 11,
+    "persistent_only": 12,
+    "transient_only": 0
+  },
+  "positive_control_valid": true,
+  "condition_summaries": {
+    "l12_full_sequence": {
+      "n": 24,
+      "baseline_correct": 23,
+      "patched_correct": 11,
+      "patched_accuracy": 0.4583333333333333,
+      "parsed_rate": 1.0,
+      "damages": 12,
+      "repairs": 0,
+      "net_harm": 0.5,
+      "sign_test": {
+        "discordant": 12,
+        "one_sided_p": 0.000244140625,
+        "two_sided_p": 0.00048828125
+      },
+      "patched_answer_counts": {
+        "red": 8,
+        "green": 3,
+        "orange": 5,
+        "purple": 5,
+        "yellow": 3
+      },
+      "transitions": {
+        "blue->red": 3,
+        "green->green": 1,
+        "green->purple": 3,
+        "orange->orange": 3,
+        "orange->yellow": 2,
+        "purple->green": 2,
+        "purple->purple": 2,
+        "red->red": 5,
+        "yellow->orange": 2,
+        "yellow->yellow": 1
+      },
+      "transient_reference_agreement": 1.0,
+      "num_positions": [
+        578
+      ]
+    },
+    "l12_post_video_text": {
+      "n": 24,
+      "baseline_correct": 23,
+      "patched_correct": 21,
+      "patched_accuracy": 0.875,
+      "parsed_rate": 1.0,
+      "damages": 2,
+      "repairs": 0,
+      "net_harm": 0.08333333333333333,
+      "sign_test": {
+        "discordant": 2,
+        "one_sided_p": 0.25,
+        "two_sided_p": 0.5
+      },
+      "patched_answer_counts": {
+        "red": 5,
+        "green": 6,
+        "orange": 5,
+        "purple": 2,
+        "blue": 3,
+        "yellow": 3
+      },
+      "transitions": {
+        "blue->blue": 3,
+        "green->green": 4,
+        "orange->orange": 5,
+        "purple->green": 2,
+        "purple->purple": 2,
+        "red->red": 5,
+        "yellow->yellow": 3
+      },
+      "transient_reference_agreement": 0.5833333333333334,
+      "num_positions": [
+        51
+      ]
+    },
+    "l12_video_all": {
+      "n": 24,
+      "baseline_correct": 23,
+      "patched_correct": 12,
+      "patched_accuracy": 0.5,
+      "parsed_rate": 1.0,
+      "damages": 11,
+      "repairs": 0,
+      "net_harm": 0.4583333333333333,
+      "sign_test": {
+        "discordant": 11,
+        "one_sided_p": 0.00048828125,
+        "two_sided_p": 0.0009765625
+      },
+      "patched_answer_counts": {
+        "red": 8,
+        "purple": 8,
+        "orange": 5,
+        "yellow": 3
+      },
+      "transitions": {
+        "blue->red": 3,
+        "green->purple": 4,
+        "orange->orange": 3,
+        "orange->yellow": 2,
+        "purple->purple": 4,
+        "red->red": 5,
+        "yellow->orange": 2,
+        "yellow->yellow": 1
+      },
+      "transient_reference_agreement": 0.875,
+      "num_positions": [
+        512
+      ]
+    },
+    "l19_final_token": {
+      "n": 24,
+      "baseline_correct": 23,
+      "patched_correct": 21,
+      "patched_accuracy": 0.875,
+      "parsed_rate": 1.0,
+      "damages": 2,
+      "repairs": 0,
+      "net_harm": 0.08333333333333333,
+      "sign_test": {
+        "discordant": 2,
+        "one_sided_p": 0.25,
+        "two_sided_p": 0.5
+      },
+      "patched_answer_counts": {
+        "red": 5,
+        "green": 6,
+        "orange": 5,
+        "purple": 2,
+        "blue": 3,
+        "yellow": 3
+      },
+      "transitions": {
+        "blue->blue": 3,
+        "green->green": 4,
+        "orange->orange": 5,
+        "purple->green": 2,
+        "purple->purple": 2,
+        "red->red": 5,
+        "yellow->yellow": 3
+      },
+      "transient_reference_agreement": 0.5833333333333334,
+      "num_positions": [
+        1
+      ]
+    },
+    "l19_full_sequence": {
+      "n": 24,
+      "baseline_correct": 23,
+      "patched_correct": 11,
+      "patched_accuracy": 0.4583333333333333,
+      "parsed_rate": 1.0,
+      "damages": 12,
+      "repairs": 0,
+      "net_harm": 0.5,
+      "sign_test": {
+        "discordant": 12,
+        "one_sided_p": 0.000244140625,
+        "two_sided_p": 0.00048828125
+      },
+      "patched_answer_counts": {
+        "red": 8,
+        "green": 3,
+        "orange": 5,
+        "purple": 5,
+        "yellow": 3
+      },
+      "transitions": {
+        "blue->red": 3,
+        "green->green": 1,
+        "green->purple": 3,
+        "orange->orange": 3,
+        "orange->yellow": 2,
+        "purple->green": 2,
+        "purple->purple": 2,
+        "red->red": 5,
+        "yellow->orange": 2,
+        "yellow->yellow": 1
+      },
+      "transient_reference_agreement": 1.0,
+      "num_positions": [
+        578
+      ]
+    },
+    "l19_post_video_text": {
+      "n": 24,
+      "baseline_correct": 23,
+      "patched_correct": 18,
+      "patched_accuracy": 0.75,
+      "parsed_rate": 1.0,
+      "damages": 5,
+      "repairs": 0,
+      "net_harm": 0.20833333333333334,
+      "sign_test": {
+        "discordant": 5,
+        "one_sided_p": 0.03125,
+        "two_sided_p": 0.0625
+      },
+      "patched_answer_counts": {
+        "red": 8,
+        "green": 6,
+        "orange": 5,
+        "purple": 2,
+        "yellow": 3
+      },
+      "transitions": {
+        "blue->red": 3,
+        "green->green": 4,
+        "orange->orange": 5,
+        "purple->green": 2,
+        "purple->purple": 2,
+        "red->red": 5,
+        "yellow->yellow": 3
+      },
+      "transient_reference_agreement": 0.7083333333333334,
+      "num_positions": [
+        51
+      ]
+    },
+    "l19_video_all": {
+      "n": 24,
+      "baseline_correct": 23,
+      "patched_correct": 21,
+      "patched_accuracy": 0.875,
+      "parsed_rate": 1.0,
+      "damages": 2,
+      "repairs": 0,
+      "net_harm": 0.08333333333333333,
+      "sign_test": {
+        "discordant": 2,
+        "one_sided_p": 0.25,
+        "two_sided_p": 0.5
+      },
+      "patched_answer_counts": {
+        "red": 5,
+        "green": 4,
+        "orange": 3,
+        "purple": 4,
+        "blue": 3,
+        "yellow": 5
+      },
+      "transitions": {
+        "blue->blue": 3,
+        "green->green": 4,
+        "orange->orange": 3,
+        "orange->yellow": 2,
+        "purple->purple": 4,
+        "red->red": 5,
+        "yellow->yellow": 3
+      },
+      "transient_reference_agreement": 0.5833333333333334,
+      "num_positions": [
+        512
+      ]
+    },
+    "l19_video_early_quarter": {
+      "n": 24,
+      "baseline_correct": 23,
+      "patched_correct": 23,
+      "patched_accuracy": 0.9583333333333334,
+      "parsed_rate": 1.0,
+      "damages": 0,
+      "repairs": 0,
+      "net_harm": 0.0,
+      "sign_test": {
+        "discordant": 0,
+        "one_sided_p": 1.0,
+        "two_sided_p": 1.0
+      },
+      "patched_answer_counts": {
+        "red": 5,
+        "green": 4,
+        "orange": 5,
+        "purple": 4,
+        "blue": 3,
+        "yellow": 3
+      },
+      "transitions": {
+        "blue->blue": 3,
+        "green->green": 4,
+        "orange->orange": 5,
+        "purple->purple": 4,
+        "red->red": 5,
+        "yellow->yellow": 3
+      },
+      "transient_reference_agreement": 0.5,
+      "num_positions": [
+        128
+      ]
+    },
+    "l19_video_late_three_quarters": {
+      "n": 24,
+      "baseline_correct": 23,
+      "patched_correct": 21,
+      "patched_accuracy": 0.875,
+      "parsed_rate": 1.0,
+      "damages": 2,
+      "repairs": 0,
+      "net_harm": 0.08333333333333333,
+      "sign_test": {
+        "discordant": 2,
+        "one_sided_p": 0.25,
+        "two_sided_p": 0.5
+      },
+      "patched_answer_counts": {
+        "red": 5,
+        "green": 4,
+        "orange": 3,
+        "purple": 4,
+        "blue": 3,
+        "yellow": 5
+      },
+      "transitions": {
+        "blue->blue": 3,
+        "green->green": 4,
+        "orange->orange": 3,
+        "orange->yellow": 2,
+        "purple->purple": 4,
+        "red->red": 5,
+        "yellow->yellow": 3
+      },
+      "transient_reference_agreement": 0.5833333333333334,
+      "num_positions": [
+        384
+      ]
+    },
+    "l27_full_sequence": {
+      "n": 24,
+      "baseline_correct": 23,
+      "patched_correct": 11,
+      "patched_accuracy": 0.4583333333333333,
+      "parsed_rate": 1.0,
+      "damages": 12,
+      "repairs": 0,
+      "net_harm": 0.5,
+      "sign_test": {
+        "discordant": 12,
+        "one_sided_p": 0.000244140625,
+        "two_sided_p": 0.00048828125
+      },
+      "patched_answer_counts": {
+        "red": 8,
+        "green": 3,
+        "orange": 5,
+        "purple": 5,
+        "yellow": 3
+      },
+      "transitions": {
+        "blue->red": 3,
+        "green->green": 1,
+        "green->purple": 3,
+        "orange->orange": 3,
+        "orange->yellow": 2,
+        "purple->green": 2,
+        "purple->purple": 2,
+        "red->red": 5,
+        "yellow->orange": 2,
+        "yellow->yellow": 1
+      },
+      "transient_reference_agreement": 1.0,
+      "num_positions": [
+        578
+      ]
+    },
+    "l27_post_video_text": {
+      "n": 24,
+      "baseline_correct": 23,
+      "patched_correct": 13,
+      "patched_accuracy": 0.5416666666666666,
+      "parsed_rate": 1.0,
+      "damages": 10,
+      "repairs": 0,
+      "net_harm": 0.4166666666666667,
+      "sign_test": {
+        "discordant": 10,
+        "one_sided_p": 0.0009765625,
+        "two_sided_p": 0.001953125
+      },
+      "patched_answer_counts": {
+        "red": 8,
+        "green": 3,
+        "orange": 7,
+        "purple": 5,
+        "yellow": 1
+      },
+      "transitions": {
+        "blue->red": 3,
+        "green->green": 1,
+        "green->purple": 3,
+        "orange->orange": 5,
+        "purple->green": 2,
+        "purple->purple": 2,
+        "red->red": 5,
+        "yellow->orange": 2,
+        "yellow->yellow": 1
+      },
+      "transient_reference_agreement": 0.9166666666666666,
+      "num_positions": [
+        51
+      ]
+    },
+    "l27_video_all": {
+      "n": 24,
+      "baseline_correct": 23,
+      "patched_correct": 23,
+      "patched_accuracy": 0.9583333333333334,
+      "parsed_rate": 1.0,
+      "damages": 0,
+      "repairs": 0,
+      "net_harm": 0.0,
+      "sign_test": {
+        "discordant": 0,
+        "one_sided_p": 1.0,
+        "two_sided_p": 1.0
+      },
+      "patched_answer_counts": {
+        "red": 5,
+        "green": 4,
+        "orange": 5,
+        "purple": 4,
+        "blue": 3,
+        "yellow": 3
+      },
+      "transitions": {
+        "blue->blue": 3,
+        "green->green": 4,
+        "orange->orange": 5,
+        "purple->purple": 4,
+        "red->red": 5,
+        "yellow->yellow": 3
+      },
+      "transient_reference_agreement": 0.5,
+      "num_positions": [
+        512
+      ]
+    }
+  },
+  "candidate_conditions": [
+    {
+      "condition": "l12_full_sequence",
+      "layer": 12,
+      "region": "full_sequence",
+      "net_harm": 0.5,
+      "damages": 12,
+      "repairs": 0
+    },
+    {
+      "condition": "l19_full_sequence",
+      "layer": 19,
+      "region": "full_sequence",
+      "net_harm": 0.5,
+      "damages": 12,
+      "repairs": 0
+    },
+    {
+      "condition": "l27_full_sequence",
+      "layer": 27,
+      "region": "full_sequence",
+      "net_harm": 0.5,
+      "damages": 12,
+      "repairs": 0
+    },
+    {
+      "condition": "l12_video_all",
+      "layer": 12,
+      "region": "video_all",
+      "net_harm": 0.4583333333333333,
+      "damages": 11,
+      "repairs": 0
+    },
+    {
+      "condition": "l27_post_video_text",
+      "layer": 27,
+      "region": "post_video_text",
+      "net_harm": 0.4166666666666667,
+      "damages": 10,
+      "repairs": 0
+    },
+    {
+      "condition": "l19_post_video_text",
+      "layer": 19,
+      "region": "post_video_text",
+      "net_harm": 0.20833333333333334,
+      "damages": 5,
+      "repairs": 0
+    }
+  ],
+  "selected_candidate": {
+    "condition": "l12_full_sequence",
+    "layer": 12,
+    "region": "full_sequence",
+    "net_harm": 0.5,
+    "damages": 12,
+    "repairs": 0
+  },
+  "heldout_group_ids": [
+    "binding_0024",
+    "binding_0025",
+    "binding_0026",
+    "binding_0027",
+    "binding_0028",
+    "binding_0029",
+    "binding_0030",
+    "binding_0031",
+    "binding_0032",
+    "binding_0033",
+    "binding_0034",
+    "binding_0035",
+    "binding_0036",
+    "binding_0037",
+    "binding_0038",
+    "binding_0039",
+    "binding_0040",
+    "binding_0041",
+    "binding_0042",
+    "binding_0043",
+    "binding_0044",
+    "binding_0045",
+    "binding_0046",
+    "binding_0047"
+  ]
+}

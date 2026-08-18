@@ -39,7 +39,7 @@ hypotheses:
     priority: high
   - id: H1
     statement: "VideoLM 使用稀疏且阶段化的时间实体绑定电路，身份检索先于身份选择和属性提取。"
-    status: amplified_access_confirmed_final_prompt_natural_locus_rejected
+    status: residual_video_to_text_handoff_discovered_heldout_confirmation_pending
     priority: high
   - id: H2
     statement: "跨遮挡与交叉运动时，模型错误源于时间实体索引崩溃，而非末端语言解码失败。"
@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 22
+  total_runs: 23
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -245,11 +245,22 @@ experiments:
       result: "all six conditions: 0 damages, 0 repairs, 100% parse"
       outcome: "final-prompt-natural-necessity-locus-rejected"
       interpretation: "Even whole-layer direct reverse replacement at the final prompt token leaves generation unchanged. Amplified repair identifies a control interface, not the natural temporal-memory locus; token-position scanning is required."
+    - run_id: "research_h114_token_locus_screen_20260818_111913"
+      hypothesis: H1.14a
+      model: "Qwen2.5-VL-7B-Instruct"
+      split: "binding_0000 through binding_0023; remaining 24 held out"
+      alignment: "578 total tokens; 512 video tokens; all 48 pair layouts identical"
+      baseline: "persistent 23/24; transient 11/24"
+      full_sequence_control: "L12/L19/L27 each 12 damages, 0 repairs, transient agreement=1.0"
+      video_harm_by_layer: "L12=11; L19=2; L27=0"
+      post_text_harm_by_layer: "L12=2; L19=5; L27=10"
+      outcome: "residual-video-to-text-handoff-discovered"
+      interpretation: "Natural pointer necessity moves from video-token residuals at L12 to post-video text residuals at L27, with L19 as a transition. Held-out crossover confirmation is required."
 
 outer_loop:
-  cycle: 12
-  last_direction: broaden-locus
-  last_reflection: "H1.13 finds zero changes even after replacing every L18/L19/L20 attention head at the final prompt token. Reject that token as the located natural memory bottleneck; next audit multimodal token alignment and scan video/text/full-sequence positions at natural strength."
+  cycle: 13
+  last_direction: deepen
+  last_reflection: "H1.14a validates sequence-level patching and discovers a sharp residual handoff: L12 video-token necessity falls as L27 post-text necessity rises. Confirm the frozen crossover on the untouched second half before making a mechanism claim."
 
 workspace:
   findings: "Summary/findings.md"

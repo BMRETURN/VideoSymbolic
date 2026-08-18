@@ -66,3 +66,9 @@
 | 60 | 2026-08-18 | falsification | 四个端点全部失败；六个 head-set/layer 条件均 0 damages/0 repairs，L18/L19/L20 整层替换也完全不改变答案。 |
 | 61 | 2026-08-18 | mechanism | 排除“只需覆盖更多 L19 heads”的简单冗余解释；final prompt token 是 amplified control interface，而非已定位的 natural memory locus。 |
 | 62 | 2026-08-18 | outer-loop | 方向 BROADEN-LOCUS：审计 paired multimodal sequence 对齐，随后扫描 video tokens、text tokens、full sequence 与层位置；停止 final-token alpha/head 扩张。 |
+| 63 | 2026-08-18 | audit | H1.14 对齐审计：48/48 pairs 的 input IDs、512 video-token positions、video grid 和 pixel shapes 全部一致；序列长度固定 578。 |
+| 64 | 2026-08-18 | protocol | 预注册 H1.14a：前 24 groups 做 L12/L19/L27 residual token-locus screen，后 24 完全保留；full-sequence 为正对照。 |
+| 65 | 2026-08-18 | inner-loop | H1.14a 完成 24/24、288 patches、零失败；三层 full-sequence 均 100% 复现 transient reference。 |
+| 66 | 2026-08-18 | discovery | video/post-text damages 随层变化为 L12 11/2、L19 2/5、L27 0/10，生成 video-to-text residual handoff 候选机制。 |
+| 67 | 2026-08-18 | audit | 预注册排序选中 L12 full-sequence，但该条件是 reachability 正对照而非局部机制；确认目标冻结为 held-out video-vs-text crossover。 |
+| 68 | 2026-08-18 | outer-loop | 方向 DEEPEN：仅在 binding_0024-0047 上确认 L12 video dominance、L27 text dominance、difference-in-differences 和层序 handoff。 |
