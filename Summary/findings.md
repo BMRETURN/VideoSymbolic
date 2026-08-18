@@ -81,6 +81,11 @@
 - H1.16 在冻结的 discovery groups 上将 32B 边界收缩到 `(L48,L52]`。L44/L48/L52/L56/L60/L63 的 video harm 为 `.75/.75/0/0/0/0`，text harm 为 `0/.083/.75/.75/.75/.75`；两条曲线分别单调不增和不减。
 - L48→L52 的 video-minus-text dominance change=`1.4167`，CI `[1.0417,1.75]`。L48 video patch 对 22/24 精确复制 transient，L52 text patch 达 24/24 且该 exact profile 持续到 L63，支持窄层间 phase switch 候选。
 - `(L48,L52]` 是在 H1.16 discovery 输出上选择的，不能用既有后 24 组事后确认。论文级 boundary claim 需要新 seed 先复现 32B 行为门槛，再冻结只测 L48/L52。
+- H1.16b 在全新 seed 20260915 上再次建立 32B 行为门槛：attribute `12/48→48/48`，36 repairs、0 regressions、双侧 `p=2.91e-11`，两臂解析 100%、运行零失败。
+- 新 seed 的 L48 video dominance=`0.6458`（CI `[0.5,0.7708]`）、L52 text dominance=`0.75`（CI `[0.625,0.875]`）、相邻 dominance switch=`1.3958`（CI `[1.1458,1.625]`）；三项和 full-sequence reachability 都通过，强复制 causal ownership 在 L48-L52 间切换。
+- H1.16b 的预注册 all-confirmatory 判据仍为失败：L48 video exact agreement=`43/48=.8958`，比 90% 阈值低一个样本。不得把它四舍五入成通过，也不得称“完整边界确认”。
+- 五个 exact-transfer 失败不是随机：全部为 persistent=`yellow`、transient=`orange`，L48 video-only 和 text-only patch 都生成 out-of-palette `gray`；同组 full-sequence 与 L52 text-only patch 均恢复 `orange`。其他颜色对的 L48 video patch 正常转移 transient 答案。
+- 因而更准确的 32B 机制是窄 coherence transition：主导因果状态在 L48-L52 间从 video 转向 text，但 L48 的两侧状态仍相互依赖，部分移植可形成离分布答案；到 L52 文本状态才独立充分。这是 strict endpoint failure 暴露出的新机制，而不是需要隐藏的噪声。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -91,6 +96,7 @@
 - 初步结果提示规模可能不仅提高准确率，还使 retrieval-selection-feature 的层次组织变得清晰；但这种“机制相变”必须通过相同模型族、多个 seed 和全头对照验证。
 - Qwen3 的 2B→32B 变化不是平滑准确率增益：同一 persistent pointer 对 2B 有害、对 32B 则修复所有 transient 错误。这将“容量提升”收缩为可检验的 pointer-use 相变候选，下一步关键证据是 32B 是否复现 video-to-text residual handoff。
 - 32B 已复现并强化 handoff，但其阶跃拓扑不同于 7B。这提示“规模使 handoff 更晚且更离散”是新的可检验方向；需要在 L44-L63 内部定位边界，并用新 seed 防止边界选择污染现有 held-out 证据。
+- 新 seed 支持“更晚、更窄”的 dominance switch，但否定“边界两侧立刻完全模块化”的过强版本。handoff 应区分 causal ownership 与 cross-region coherence 两个轴。
 - 持续可见的身份指针选择性恢复属性而非位置，提示 feature retrieval 依赖显式/持续身份索引，而 left-right 失败可能位于独立的空间选择或语言映射阶段。
 - 当前最佳论文骨架是：7B 可使用视觉身份指针完成特征绑定，但指针缺乏时间持久性；2B 尚未稳定形成 pointer-use；空间选择失败属于另一机制。
 - WWW 适配要求真实 Web 多媒体内容场景；合成视频用于机制识别，TOC-Bench/NarrativeTrack 等真实数据用于外部效度。
@@ -123,4 +129,4 @@
 
 ## Optimization Trajectory
 
-H1.16 已把 32B handoff 候选边界定位到 `(L48,L52]`，dominance change 的 discovery CI 明确高于零。下一步生成全新 48-group seed，先复现 32B pointer-use gate，再对冻结的 L48/L52 做独立 residual confirmation；现有 held-out 数据不参与边界确认。
+H1.16b 新 seed 强复制 L48→L52 dominance switch，但 exact-transfer 端点以 `43/48` 严格失败，并发现 yellow/orange→gray 的系统性 partial-patch signature。下一步 DEEPEN 到 handoff coherence：预注册 joint-vs-partial token-region patch 和颜色关系对照，检验离分布输出是否由 video/text 状态不一致因果产生。

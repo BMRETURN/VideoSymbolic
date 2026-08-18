@@ -94,3 +94,9 @@
 | 88 | 2026-08-18 | inner-loop | H1.16 完成 24/24、288 patches、零失败；L44/L48/L52/L56/L60/L63 的 video harm=`.75/.75/0/0/0/0`，text harm=`0/.083/.75/.75/.75/.75`。 |
 | 89 | 2026-08-18 | discovery | candidate boundary=`(L48,L52]`；dominance change=`1.4167`、CI=`[1.0417,1.75]`，video/text harm 分别单调不增/不减。 |
 | 90 | 2026-08-18 | mechanism | L48 是唯一弱 hybrid 层；L52 起 video patch 完全无效、text patch 24/24 精确复制 transient，并保持到 L63。方向：新 seed 确认冻结的 L48/L52。 |
+| 91 | 2026-08-18 | protocol | 预注册 H1.16b：全新 seed 20260915、48 groups，先过 32B 行为门槛，再冻结只测 L48/L52；五个 residual 端点必须全过。 |
+| 92 | 2026-08-18 | behavior | 新 seed attribute=`12/48→48/48`，36 repairs、0 regressions、双侧 `p=2.91e-11`、解析 100%，行为门槛完整复现。 |
+| 93 | 2026-08-18 | confirmation | L48 video dominance=`0.6458`、L52 text dominance=`0.75`、switch=`1.3958`，CI 下界 `.5/.625/1.1458`；三项与 full reachability 通过。 |
+| 94 | 2026-08-18 | falsification | exact transfer=`43/48=.8958`，低于预注册 `.90` 一个样本；all-confirmatory=False，不能把边界写成全端点确认。 |
+| 95 | 2026-08-18 | discovery | 5 个失败均为 persistent yellow / transient orange；L48 只 patch video 或 text 都输出 gray，full patch 与 L52 text patch 恢复 orange。 |
+| 96 | 2026-08-18 | outer-loop | dominance ownership switch 被独立强复制，但 L48 独立可转移状态假设被拒绝；新机制候选为 handoff 层的跨区域 coherence transition。 |

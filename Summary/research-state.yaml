@@ -39,7 +39,7 @@ hypotheses:
     priority: high
   - id: H1
     statement: "VideoLM 使用稀疏且阶段化的时间实体绑定电路，身份检索先于身份选择和属性提取。"
-    status: qwen3_32b_handoff_boundary_l48_l52_discovered_newseed_pending
+    status: l48_l52_dominance_switch_confirmed_exact_transfer_failed_hybrid_coherence_discovered
     priority: high
   - id: H2
     statement: "跨遮挡与交叉运动时，模型错误源于时间实体索引崩溃，而非末端语言解码失败。"
@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 28
+  total_runs: 29
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -313,11 +313,24 @@ experiments:
       monotonicity: "video nonincreasing=true; text nondecreasing=true"
       outcome: "narrow-qwen3-32b-handoff-boundary-discovered"
       interpretation: "The confirmed 32B handoff is concentrated within four layers. L48 is a small hybrid instability; L52-L63 is an exact text-exclusive plateau. Boundary selection requires a fresh-seed confirmation."
+    - run_id: "research_h116b_qwen3_32b_boundary_confirmation_20260818_120105"
+      hypothesis: H1.16b
+      model: "Qwen3-VL-32B-Instruct"
+      data: "48 new paired groups; seed 20260915"
+      behavior: "attribute 12/48->48/48; persistent_only=36; transient_only=0; p=2.91e-11; both parse=1.0"
+      l48_video_dominance: "0.645833; CI=[0.5,0.770833]; passed"
+      l52_text_dominance: "0.75; CI=[0.625,0.875]; passed"
+      boundary_switch: "1.395833; CI=[1.145833,1.625]; passed"
+      reachability: "both full-sequence transient agreement=1.0; passed"
+      exact_transfer: "L48 video agreement=43/48=0.895833; threshold 0.90; failed"
+      failure_signature: "five yellow persistent / orange transient pairs produce gray under either L48 partial-region patch"
+      outcome: "overall-confirmation-failed-dominance-switch-confirmed-hybrid-coherence-discovered"
+      interpretation: "The selected L48-to-L52 causal-ownership switch replicates strongly, but L48 is not an independently transferable video state. Pair-specific partial patches expose an off-manifold gray answer, identifying a narrow cross-region coherence transition."
 
 outer_loop:
-  cycle: 17
-  last_direction: deepen-transition-boundary
-  last_reflection: "H1.16 discovers a monotonic narrow Qwen3-32B transition in (L48,L52], with dominance changing by 1.4167 and CI above zero. Because L48/L52 were selected on the discovery groups, generate a fresh 48-group seed, re-establish the 32B behavior gate, and confirm only this frozen boundary pair."
+  cycle: 18
+  last_direction: deepen-handoff-coherence
+  last_reflection: "H1.16b confirms all three L48/L52 dominance contrasts and reachability on a fresh seed, but the all-endpoint decision fails because L48 exact transfer is 43/48, just below 90%. The five failures are a deterministic yellow/orange-to-gray signature under either partial-region patch. Pivot from layer localization to testing cross-region state coherence at the handoff."
 
 workspace:
   findings: "Summary/findings.md"
