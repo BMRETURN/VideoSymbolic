@@ -41,15 +41,19 @@ def _task_map(rows: list[dict[str, Any]], task: str) -> dict[str, dict[str, Any]
 
 
 def paired_model_summary(
-    transient: list[dict[str, Any]], persistent: list[dict[str, Any]]
+    transient: list[dict[str, Any]],
+    persistent: list[dict[str, Any]],
+    expected_n: int = 48,
 ) -> dict[str, Any]:
     result: dict[str, Any] = {}
     for task in TASKS:
         left = _task_map(transient, task)
         right = _task_map(persistent, task)
         group_ids = sorted(set(left) & set(right))
-        if set(left) != set(right) or len(group_ids) != 48:
-            raise ValueError(f"Behavior arms must contain the same 48 {task} groups")
+        if set(left) != set(right) or len(group_ids) != expected_n:
+            raise ValueError(
+                f"Behavior arms must contain the same {expected_n} {task} groups"
+            )
         transient_ok = np.array([_correct(left[x]) for x in group_ids], dtype=bool)
         persistent_ok = np.array([_correct(right[x]) for x in group_ids], dtype=bool)
         persistent_only = int(np.sum(~transient_ok & persistent_ok))
