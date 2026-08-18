@@ -116,6 +116,9 @@
 - H5.6 在与发现集零视频重叠的 H5.1 100-video set 上独立确认 8B handoff：21 个 reversal-sensitive 组覆盖全部 5 dimensions 和两种格式；L13 video dominance=`.6667`、CI `[.4286,.9048]`，L19 text dominance=`.7143`、CI `[.4762,.9048]`，switch=`1.3810`、CI `[.9048,1.7619]`，四个 joint controls 均为 `21/21`。
 - H5.6 同时独立确认 L16 coherence：11/21 个组只有 joint patch 能恢复原序答案，覆盖全部五类语义和 binary/MC；joint-best-partial=`.5238`、CI `[.3333,.7143]`。secondary L16 hybrid 也通过，dominance=`.0952`，与 discovery 的 `-.0435` 一致支持近零 transition state。
 - 因而 Qwen3-VL 家族现有两条独立确认链：8B 为 L13/L16/L19（相对深度 36%/44%/53%），32B 为 L40/L44/L48（63%/69%/75%）。较大模型把 video-to-text handoff 与 coherence requirement 推迟到更深层；但只有两个规模，严格表述为 scale-associated topology difference，而非普适 scaling law。
+- H5.7 在 2B 上完成首个全深度真实视频扫描，24 个敏感组与 648 次干预全部通过技术门槛。dominance 从 L3/L6/L9 的 `.875` 降到 L12 的 `0`，再到 L15 的 `-.875`，之后接近 `-1`；完整所有权切换跨 L9-L15，冻结相邻规则仅将 `(L9,L12]` 标为 weak，不能改写成 strong boundary。
+- 2B 的 L12 是强 coherence 候选：10/24 个 neither-partial-but-joint 组覆盖 4 dimensions 和两种格式，joint-best-partial=`.4167`、CI `[.2083,.625]`，且所有扫描层 joint=`24/24`。
+- 预注册的简单单调尺度方向被严格推翻：2B first-text fraction=`15/28=.5357`，略深于 8B 的 `19/36=.5278`，虽然 coherence fraction `.4286` 略浅于 `.4444`。若 H5.8 独立确认，合适的新主张是 2B≈8B、32B 显著延后的非线性或阈值式拓扑，而不是随参数量线性推迟。
 - 尺度拓扑候选由此具体化：8B 在约 36%-53% 深度完成所有权转换、coherence 峰在 44%；32B 在约 63%-75% 转换、coherence 区在约 69%。更大模型不是简单复制相对深度电路，而是把跨区域状态整合推迟到更深位置。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
@@ -161,4 +164,4 @@
 
 ## Optimization Trajectory
 
-H5.6 已在零重叠视频上独立确认 8B 的 L13 video plateau、L16 coherence transition、L19 text dominance；与独立确认的 32B L40/L44/L48 链共同支持“更大规模推迟跨模态状态整合”的两尺度主线。下一步对本地 Qwen3-VL-2B 做预注册全深度 discovery 和独立确认，将两点关联升级为三尺度可证伪趋势；TOC-Bench 待网络恢复后作为第二外部数据集。
+H5.7 已发现 2B 的 L9 video plateau、L12 coherence transition、L15 text dominance，但简单单调 scaling prediction 失败，当前更合理的候选是 2B≈8B、32B 阶跃式延后的非线性整合拓扑。下一步在 H5.1 零重叠视频冻结确认 2B L9/L12/L15；若通过，将形成三规模、双独立集的主论文机制轴。TOC-Bench 待网络恢复后作为第二外部数据集。

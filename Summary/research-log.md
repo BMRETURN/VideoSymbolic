@@ -151,3 +151,9 @@
 | 145 | 2026-08-18 | confirmation | handoff 四端点全过：L13 video dominance=`.6667`、CI `[.4286,.9048]`；L19 text dominance=`.7143`、CI `[.4762,.9048]`；switch=`1.3810`、CI `[.9048,1.7619]`；四层 joint 均 21/21。 |
 | 146 | 2026-08-18 | confirmation | L16 coherence 三端点全过：11 个 neither-partial-but-joint 组覆盖 5 dimensions 与两种格式，gain=`.5238`、CI `[.3333,.7143]`；secondary hybrid 也通过，D=`.0952`。 |
 | 147 | 2026-08-18 | synthesis/outer-loop | 8B L13/L16/L19 与 32B L40/L44/L48 均有独立确认，较大模型的交接在绝对和相对深度上更晚。当前仅为 two-scale association；方向 BROADEN：用本地 Qwen3-VL-2B 做全深度 discovery，再独立确认以检验单调尺度拓扑。 |
+| 148 | 2026-08-18 | protocol | 预注册 H5.7：在固定 H5.3 100 视频上首次运行 Qwen3-VL-2B，扫描 post-DeepStack L3 到末层 L27 的九个 video/text/joint 层位；冻结 strong/weak boundary、coherence 与 scale-direction 规则。 |
+| 149 | 2026-08-18 | execution | H5.7 完成 100/100 baselines、24 个 reversal-sensitive、648 interventions、零失败；覆盖 5 dimensions 和 binary/MC，27 个条件各 24 行，hash/identity/layout/shape/hook/parse/joint 全过。 |
+| 150 | 2026-08-18 | behavior | 2B 原序/逆序准确率 `.50/.45`，delta=`-.05`、CI `[-.13,.03]`；instability=`.24`、CI `[.16,.33]`，行为激发充分。 |
+| 151 | 2026-08-18 | discovery | 2B dominance 为 L3/6/9=`.875`、L12=`0`、L15=`-.875`，之后趋近 `-1`；冻结相邻规则选 `(L9,L12]` weak，decline=`.875`、CI `[.625,1.125]`，完整符号 switch 跨 L9-L15。 |
+| 152 | 2026-08-18 | discovery | L12 coherence 被选中：10 个 neither-partial-but-joint 组覆盖 4 dimensions 与两种格式，gain=`.4167`、CI `[.2083,.625]`；所有层 joint 均为 24/24。 |
+| 153 | 2026-08-18 | falsification/outer-loop | 简单单调尺度预测严格失败：2B first-text fraction=`15/28=.5357`，略深于 8B `19/36=.5278`；coherence fraction 则略浅 `.4286<.4444`。候选改为 2B≈8B、32B 延后的非线性/阈值拓扑；方向 CONFIRM H5.8 L9/L12/L15。 |

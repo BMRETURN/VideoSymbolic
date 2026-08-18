@@ -55,7 +55,7 @@ hypotheses:
     priority: medium
   - id: H5
     statement: "受控视频中识别的绑定电路可预测 TOC-Bench/NarrativeTrack 上的真实错误，并可训练时零成本修复一部分错误。"
-    status: 32b_and_8b_real_handoff_coherence_confirmed_scale_dependent_topology
+    status: 32b_and_8b_confirmed_2b_l9_l12_l15_discovered_nonlinear_scale_candidate
     priority: high
 
 experiments:
@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 38
+  total_runs: 39
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -442,11 +442,24 @@ experiments:
       cross_model: "8B/32B shared sensitive=14; union=34; Jaccard=.411765; original/reversed answer agreement=.80/.82"
       outcome: "independent-early-8b-handoff-and-l16-coherence-confirmed"
       interpretation: "The 8B model independently transfers causal answer ownership from video tokens at L13 to post-video text at L19 and requires compatible joint state at L16. Against the 32B L40/L44/L48 chain, transition timing is later for the larger model in absolute and relative depth; with two scales this is an association, not yet a scaling law."
+    - run_id: "research_h57_qwen3_2b_depth_scan_20260818_211448"
+      hypothesis: H5.7
+      model: "Qwen3-VL-2B-Instruct"
+      data: "fixed H5.3 100-video set; first 2B NarrativeTrack evaluation; discovery only"
+      completion: "100/100 baselines; 24 reversal-sensitive; 648 interventions; zero failures; all identity/layout/shape/hook/parse/joint gates passed"
+      behavior: "original accuracy=.50; reversed-on-original-label=.45; delta=-.05 CI=[-.13,.03]; instability=.24 CI=[.16,.33]"
+      dominance_curve: "L3=.875; L6=.875; L9=.875; L12=0; L15=-.875; L18=-.916667; L21=-.958333; L24=-1; L27=-.958333"
+      selected_boundary: "(L9,L12] weak; decline=.875 CI=[.625,1.125]; full sign switch spans L9-L15"
+      selected_coherence: "L12; incompatible=10 across four dimensions and both formats; joint-best-partial=.416667 CI=[.208333,.625]"
+      scale_direction: "deepest video=L9/28=.321429; coherence=L12/28=.428571; first text=L15/28=.535714; simple no-deeper-than-8B prediction failed because .535714>.527778"
+      cross_model: "sensitive n 2B/8B/32B=24/23/24; 2B-8B Jaccard=.270270; 2B-32B Jaccard=.297297"
+      outcome: "2b-l9-l12-l15-chain-discovered-simple-monotonic-scaling-falsified"
+      interpretation: "2B shows a sharp, fully reachable video-to-text transition with a coherence peak at L12. Its relative timing is nearly identical to 8B rather than strictly earlier, while 32B is much later. This motivates a nonlinear or threshold-like scale topology, conditional on independent H5.8 confirmation."
 
 outer_loop:
-  cycle: 26
-  last_direction: broaden-qwen3-vl-2b-full-depth-handoff-topology
-  last_reflection: "H5.6 independently confirms the entire 8B chain on videos disjoint from discovery: L13 video dominance=.667 CI=[.429,.905], L19 text dominance=.714 CI=[.476,.905], switch=1.381 CI=[.905,1.762], and all joint controls are exact. L16 coherence also replicates strongly with 11/21 incompatible groups across every semantic dimension and both formats, gain=.524 CI=[.333,.714]; the secondary hybrid criterion passes at D=.095. The confirmed 8B L13/L16/L19 chain occurs much earlier than the confirmed 32B L40/L44/L48 chain in both absolute and relative depth. This is a strong two-scale topology association but not a scaling law. Broaden to a pre-registered full-depth Qwen3-VL-2B discovery scan, then independently confirm any frozen chain."
+  cycle: 27
+  last_direction: confirm-qwen3-vl-2b-l9-l12-l15-on-independent-videos
+  last_reflection: "H5.7 finds a fully reachable 2B transition: video dominance remains .875 through L9, is exactly zero at L12, and becomes -.875 at L15 before approaching -1. The frozen adjacent rule selects (L9,L12] only as weak, so confirmation must test the full L9-to-L15 sign switch. L12 is independently selected as the coherence peak with 10/24 incompatible groups across four dimensions and both formats, gain=.417 CI=[.208,.625]. The simple monotonic scale prediction fails narrowly because first text dominance is L15/28=.536 versus 8B L19/36=.528, although coherence is slightly earlier (.429 versus .444). The emerging candidate is nonlinear: 2B and 8B have similar relative transition timing, whereas 32B defers integration dramatically. Confirm L9/L12/L15 on H5.1 before elevating this three-scale topology."
 
 workspace:
   findings: "Summary/findings.md"
