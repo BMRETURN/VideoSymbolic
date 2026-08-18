@@ -55,7 +55,7 @@ hypotheses:
     priority: medium
   - id: H5
     statement: "受控视频中识别的绑定电路可预测 TOC-Bench/NarrativeTrack 上的真实错误，并可训练时零成本修复一部分错误。"
-    status: early_natural_handoff_discovered_deepstack_surface_dependency_confirmed
+    status: independent_real_handoff_and_coherence_confirmed_l44_exact_hybrid_rejected
     priority: high
 
 experiments:
@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 34
+  total_runs: 35
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -386,11 +386,26 @@ experiments:
       endpoints: "injection-exit reachability, ordered recovery, and recovery gain all passed"
       outcome: "post-layer-deepstack-reinjection-explanation-confirmed"
       interpretation: "Qwen3-VL injects three recipient-derived deepstack visual states after language layers 0-2. Residual replacement before those additions is not a full-state intervention; causal reachability becomes exact immediately after the final injection at L3. H5.2 remains technically inconclusive."
+    - run_id: "research_h53_independent_handoff_coherence_20260818_200318"
+      hypothesis: H5.3
+      model: "Qwen3-VL-32B-Instruct"
+      data: "100 new NarrativeTrack QA over 100 unique videos; zero video overlap with H5.1; 10 per binary/MC x five-dimension stratum"
+      completion: "100/100 baselines; 24 reversal-sensitive; 240 interventions; zero failures; all parse/layout/shape/hook gates passed"
+      behavior: "original accuracy=.62; reversed-on-original-label=.58; delta=-.04 CI=[-.13,.05]; instability=.24 CI=[.16,.33]"
+      sensitive_breadth: "24 groups across five dimensions and both formats"
+      l40_video_dominance: ".75; CI=[.583333,.916667]; passed"
+      l48_text_dominance: ".75; CI=[.541667,.916667]; passed"
+      l40_l48_switch: "1.5; CI=[1.166667,1.791667]; passed"
+      reachability: "L3/L40/L44/L48 joint original agreement=24/24; passed"
+      l44_coherence: "8 incompatible groups across four dimensions and both formats; joint-best-partial=.333333 CI=[.166667,.541667]; all endpoints passed"
+      secondary_l44_hybrid: "dominance=-.208333 outside frozen [-.20,.20] by one group; failed"
+      outcome: "independent-natural-video-handoff-and-coherence-confirmed-exact-l44-hybrid-rejected"
+      interpretation: "On fully independent videos, causal ownership switches sharply from video tokens at L40 to post-video text at L48, while joint state compatibility is independently required at L44. L44 is a variable transition zone with mild text dominance rather than a population-exact balance point."
 
 outer_loop:
-  cycle: 22
-  last_direction: confirm-architecture-aware-real-video-handoff-on-new-videos
-  last_reflection: "H5.2 discovers a large natural-video dominance decline from L40 (.7778) through hybrid L44 (0) to text-dominant L48 (-.7407), but its frozen L0 joint reachability gate fails and makes the selected (L40,L44] weak interval non-actionable. H5.2a confirms that this failure is intervention-surface dependent: joint donor recovery rises 17/27->21/27->25/27->27/27 across L0-L3 exactly as three recipient deepstack visual additions are crossed. This is a new architecture-aware interpretability constraint, not permission to relabel H5.2. Confirm L40/L44/L48 on new unique NarrativeTrack videos with joint controls after deepstack injection; independently test natural-video coherence and resume TOC-Bench acquisition when networking permits."
+  cycle: 23
+  last_direction: broaden-architecture-aware-handoff-to-qwen3-vl-8b
+  last_reflection: "H5.3 independently confirms the architecture-aware natural-video handoff on 100 new unique videos: L40 video dominance=.75, L48 text dominance=.75, and switch=1.5, with all paired-bootstrap CI lower bounds positive and all post-DeepStack joint controls exact. It also independently confirms L44 cross-region coherence: eight incompatibilities across four dimensions and both formats are resolved, joint-best-partial=.3333 CI=[.1667,.5417]. The secondary exact-hybrid endpoint narrowly fails because L44 dominance=-.2083, refining L44 into a variable mildly text-leading transition zone rather than an exact balance point. Broaden next to the available 36-layer Qwen3-VL-8B-Instruct using a behavior gate and architecture-relative layers; keep TOC-Bench as the second external dataset when acquisition resumes."
 
 workspace:
   findings: "Summary/findings.md"

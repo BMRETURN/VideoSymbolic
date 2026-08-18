@@ -128,3 +128,9 @@
 | 122 | 2026-08-18 | protocol | 源码显示 Qwen3-VL 在语言层 0/1/2 输出后依次加入三组 deepstack visual states；预注册 H5.2a，仅新增 L1/L2/L3 joint 并复用 L0，检验 post-hook recipient reinjection 解释。 |
 | 123 | 2026-08-18 | confirmation | H5.2a 完成 27/27、81 interventions、零失败；joint 原序恢复率 L0→L3 为 `17→21→25→27/27`，严格不降，L3 达 100%。 |
 | 124 | 2026-08-18 | mechanism | L3-L0 gain=`.37037`、CI `[.18519,.55556]`，三项端点全过：early residual patch 的因果语义受后续 multimodal reinjection 影响。H5.2 仍严格失败；下一步在新视频确认 architecture-aware L40/L44/L48 曲线。 |
+| 125 | 2026-08-18 | protocol | 预注册 H5.3：排除 H5.1 全部视频后按 seed 20260924 新取 100 个唯一视频；冻结 L40/L44/L48 video/text/joint 与 post-DeepStack L3 joint，分别确认 handoff 与 L44 coherence。 |
+| 126 | 2026-08-18 | execution | H5.3 完成 100/100 新视频、与 H5.1 overlap=0；24 个 reversal-sensitive 覆盖全部 5 dimensions 和 binary/MC，240 interventions 零失败，所有解析/layout/shape/hook 门槛通过。 |
+| 127 | 2026-08-18 | behavior | 新集原序准确率 `.62`、逆序按原标签 `.58`，delta=`-.04`、CI `[-.13,.05]`；答案 instability=`.24`、CI `[.16,.33]`，再次显示 aggregate accuracy 掩盖大量输出翻转。 |
+| 128 | 2026-08-18 | confirmation | L40 video dominance=`.75`、CI `[.5833,.9167]`；L48 text dominance=`.75`、CI `[.5417,.9167]`；switch=`1.5`、CI `[1.1667,1.7917]`，L3/L40/L44/L48 joint 均 24/24，handoff 四端点全过。 |
+| 129 | 2026-08-18 | confirmation | L44 有 8 个 neither-partial-but-joint 组，跨 4 dimensions 和两种格式；joint-best-partial=`.3333`、CI `[.1667,.5417]`，真实视频 coherence 三端点独立确认。 |
+| 130 | 2026-08-18 | falsification/outer-loop | secondary exact-hybrid 严格失败：L44 dominance=`-.20833`，比冻结下界 `-.20` 多一个样本。主张收缩为 variable transition zone；方向 BROADEN 到本地 Qwen3-VL-8B-Instruct 的架构相对层复验。 |

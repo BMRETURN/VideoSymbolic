@@ -102,6 +102,10 @@
 - H5.2 不能视为成功边界扫描：冻结的 L0 joint reachability 只有 `17/27=.6296`，未达 `.95`，因此预注册规则给出的 `(L40,L44]` 只是 weak、non-actionable selection。L44 joint 为 `27/27`，说明失败局限于极早干预表面，而非全局 donor 不可达。
 - H5.2a 在看到 L0 失败后、任何新增推理前冻结了架构解释。Qwen3-VL 在语言层 0、1、2 输出后分别重注入 recipient-derived deepstack visual state；joint patch 的原序恢复率随穿过这些注入点呈 `17/27→21/27→25/27→27/27`，L3-L0=`0.37037`、CI `[0.18519,0.55556]`，三项确认端点全过。
 - 这产生一个独立于具体边界的新机制约束：activation patching 只有在覆盖干预点之后的全部模态注入时才近似 full-state intervention。对含 deepstack/cross-attention/resampler reinjection 的 VLM，仅报告“第几层 patch”会混淆残差位置与尚未执行的模态写入。
+- H5.3 在与 H5.1 完全无视频重叠的 100 个新 NarrativeTrack 视频上通过全部执行门槛：24 个 reversal-sensitive 组覆盖 5 dimensions 和 binary/MC，240 次干预零失败、解析 100%，L3/L40/L44/L48 joint 均为 `24/24`。
+- 独立 handoff 四端点全部通过：L40 video dominance=`0.75`、CI `[0.5833,0.9167]`；L48 text dominance=`0.75`、CI `[0.5417,0.9167]`；L40→L48 switch=`1.50`、CI `[1.1667,1.7917]`。这把 H5.2 的探索曲线升级为新视频上的 architecture-aware causal confirmation。
+- 独立 real-video coherence 三端点也全部通过：L44 有 8 个 neither-partial-but-joint incompatibilities，覆盖 4 dimensions 和两种格式；joint 从 per-group best partial 的 `16/24` 提升到 `24/24`，gain=`0.3333`、CI `[0.1667,0.5417]`。
+- secondary exact-hybrid endpoint 严格失败：L44 video-minus-text=`-0.2083`，仅比预注册 `[-0.20,+0.20]` 下界多一个组，CI `[-0.4583,0.0417]`。因此 L44 应称为跨样本变化且轻微 text-leading 的 transition zone，不能称 population-exact balance point。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -146,4 +150,4 @@
 
 ## Optimization Trajectory
 
-H5.2/H5.2a 把机制主张推进为 architecture-aware handoff：真实 NarrativeTrack 的 video-to-text ownership 在 L40-L48 急剧转移，但早层 residual patch 会被 Qwen3-VL 的三次 deepstack visual reinjection 覆盖。下一步在未进入 H5.1 的新唯一视频上预注册 L40/L44/L48 三点确认，并将 joint reachability 放在最后一次模态注入之后；自然视频 coherence 需用独立组确认，TOC-Bench 待网络恢复后作为第二外部集。
+H5.3 已在新唯一视频上同时确认 architecture-aware handoff 与 L44 cross-region coherence：L40 视觉所有权、L48 文本所有权和 L44 joint compatibility 形成连贯的真实视频机制链。精确 L44 hybrid 被拒绝，提示 transition timing 随样本变化。下一步用 36 层 `Qwen3-VL-8B-Instruct` 做行为门槛与相对深度复验，区分该机制是 32B 特性还是 Qwen3-VL 家族规律；TOC-Bench 待网络恢复后作为第二外部集。
