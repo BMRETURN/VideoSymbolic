@@ -28,7 +28,9 @@ NarrativeTrack is an external-validity set, not a replacement for controlled cau
 
 ## Pending resources
 
-- TOC-Bench is scientifically relevant, but an official downloadable resource has not yet been located. It remains optional until an authoritative release is available.
+- TOC-Bench was officially released in May 2026: 2,323 human-verified QA pairs over 1,951 videos, with code at `https://github.com/cjzcjz666/toc_bench` and media at `anonymous-video-benchmark/toc_bench` on Hugging Face.
+- Full acquisition was started at dataset commit `da3065053d958c38151304e33a42e138b1899eaf`. Nine videos (20 MB) are currently present under `/home/lthpc/student/xwb/VideoSymbolic/data/TOC-Bench`; the resumable download is incomplete because the compute node cannot route to `huggingface.co` and `hf-mirror.com` timed out.
+- This network failure does not block H5.1 because the complete, verified NarrativeTrack dataset is local. TOC-Bench remains the preferred second external benchmark once the mirror is reachable.
 - Additional user action is needed only if a private/licensed Web-video corpus is later selected for broader WWW-specific validation.
 
 ## Storage policy

@@ -111,3 +111,6 @@
 | 105 | 2026-08-18 | confirmation | 14 组两个 partial 都不能复现 transient，覆盖 5 种 target 和 10 个有向关系；interpretability gate 通过。joint=`60/60`，best partial=`46/60`，gain=`.23333`、CI=`[.13333,.35]`。 |
 | 106 | 2026-08-18 | mechanism | joint 修复 14/14 incompatibilities；prefix 保持 persistent 60/60 且 residual max diff=0。5 个 gray 组跨 red→green、orange→green、green→orange，排除 yellow→orange 特例。 |
 | 107 | 2026-08-18 | outer-loop | H1.17b 两门槛和五端点全过，确认颜色关系普适的 L48 cross-region coherence requirement。方向 BROADEN：转入真实 Web 视频外部效度与可修复性。 |
+| 108 | 2026-08-18 | literature/data | TOC-Bench 官方资源现已发布：2,323 QA、1,951 videos、10 dimensions；GitHub 与 Hugging Face 数据页均核验可用，旧“未发布”状态作废。 |
+| 109 | 2026-08-18 | engineering | TOC-Bench 全量下载在 9/1,951 videos 后中断：官方域名路由不可达，镜像发生读取超时；20 MB partial 保留以便续传，不将网络失败误记为数据缺失。 |
+| 110 | 2026-08-18 | outer-loop | H5.1 先使用已完整验证的 NarrativeTrack；冻结 100 个唯一视频和原序/逆序帧数组，检验 L48→L52 handoff 是否迁移到真实视频。TOC-Bench 镜像恢复后作为第二外部集。 |
