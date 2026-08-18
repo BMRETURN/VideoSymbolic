@@ -39,7 +39,7 @@ hypotheses:
     priority: high
   - id: H1
     statement: "VideoLM 使用稀疏且阶段化的时间实体绑定电路，身份检索先于身份选择和属性提取。"
-    status: l48_l52_dominance_switch_confirmed_exact_transfer_failed_hybrid_coherence_discovered
+    status: l48_cross_region_coherence_restoration_confirmed_color_generalization_pending
     priority: high
   - id: H2
     statement: "跨遮挡与交叉运动时，模型错误源于时间实体索引崩溃，而非末端语言解码失败。"
@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 29
+  total_runs: 30
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -326,11 +326,23 @@ experiments:
       failure_signature: "five yellow persistent / orange transient pairs produce gray under either L48 partial-region patch"
       outcome: "overall-confirmation-failed-dominance-switch-confirmed-hybrid-coherence-discovered"
       interpretation: "The selected L48-to-L52 causal-ownership switch replicates strongly, but L48 is not an independently transferable video state. Pair-specific partial patches expose an off-manifold gray answer, identifying a narrow cross-region coherence transition."
+    - run_id: "research_h117_l48_coherence_20260818_122218"
+      hypothesis: H1.17
+      model: "Qwen3-VL-32B-Instruct"
+      data: "frozen 48-group H1.16b seed 20260915"
+      completion: "48/48 groups; zero failures"
+      best_partial_transient_agreement: "43/48=0.895833"
+      joint_transient_agreement: "48/48=1.0"
+      coherence_restoration: "0.104167; paired-bootstrap CI=[0.020833,0.1875]"
+      frozen_gray_resolution: "5/5"
+      prefix_control: "persistent agreement=48/48; off-palette=0; residual max_abs_diff=0"
+      outcome: "l48-cross-region-coherence-restoration-confirmed"
+      interpretation: "At the L48 handoff, donor video state is not always independently sufficient: jointly replacing video and downstream text restores all transient outputs and resolves every frozen off-palette case. Color-relation generality remains unconfirmed."
 
 outer_loop:
-  cycle: 18
-  last_direction: deepen-handoff-coherence
-  last_reflection: "H1.16b confirms all three L48/L52 dominance contrasts and reachability on a fresh seed, but the all-endpoint decision fails because L48 exact transfer is 43/48, just below 90%. The five failures are a deterministic yellow/orange-to-gray signature under either partial-region patch. Pivot from layer localization to testing cross-region state coherence at the handoff."
+  cycle: 19
+  last_direction: deepen-color-balanced-coherence
+  last_reflection: "H1.17 passes all five preregistered endpoints: joint video-plus-downstream replacement improves exact transient transfer from 43/48 to 48/48, paired-bootstrap CI excludes zero, and resolves all five frozen gray cases while a numerically invariant causal prefix is inert. Cross-region coherence at L48 is confirmed on the frozen set; the color-specific failure signature still requires an independent balanced replication before it can support a general code-compatibility claim."
 
 workspace:
   findings: "Summary/findings.md"

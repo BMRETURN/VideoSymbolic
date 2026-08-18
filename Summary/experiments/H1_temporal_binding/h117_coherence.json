@@ -1,0 +1,34 @@
+{
+  "num_groups": 48,
+  "bootstrap_seed": 20260917,
+  "bootstrap_resamples": 100000,
+  "gray_group_ids": [
+    "binding_0014",
+    "binding_0017",
+    "binding_0026",
+    "binding_0032",
+    "binding_0035"
+  ],
+  "rates": {
+    "best_partial_transient_agreement": 0.8958333333333334,
+    "joint_transient_agreement": 1.0,
+    "joint_parse_rate": 1.0,
+    "prefix_persistent_agreement": 1.0,
+    "prefix_off_palette_count": 0
+  },
+  "coherence_restoration_contrast": {
+    "mean": 0.10416666666666667,
+    "ci_low": 0.020833333333333332,
+    "ci_high": 0.1875
+  },
+  "prefix_max_abs_diff": 0.0,
+  "partition_valid": true,
+  "endpoints": {
+    "causal_prefix_negative_control": true,
+    "joint_region_reachability": true,
+    "coherence_restoration": true,
+    "gray_case_resolution": true,
+    "prefix_invariance": true,
+    "all_confirmatory": true
+  }
+}

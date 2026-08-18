@@ -100,3 +100,8 @@
 | 94 | 2026-08-18 | falsification | exact transfer=`43/48=.8958`，低于预注册 `.90` 一个样本；all-confirmatory=False，不能把边界写成全端点确认。 |
 | 95 | 2026-08-18 | discovery | 5 个失败均为 persistent yellow / transient orange；L48 只 patch video 或 text 都输出 gray，full patch 与 L52 text patch 恢复 orange。 |
 | 96 | 2026-08-18 | outer-loop | dominance ownership switch 被独立强复制，但 L48 独立可转移状态假设被拒绝；新机制候选为 handoff 层的跨区域 coherence transition。 |
+| 97 | 2026-08-18 | protocol | 预注册 H1.17：冻结 H1.16b 的 48 组与 5 个 gray case，在 L48 比较 prefix-only、video-only、text-only 和 joint video+downstream patch；五项判据必须全过。 |
+| 98 | 2026-08-18 | inner-loop | H1.17 完成 48/48、零失败。prefix-only 保持 persistent `48/48` 且无 off-palette；pre-video 残差最大差为 `0`，区域划分有效。 |
+| 99 | 2026-08-18 | confirmation | joint patch 对 transient 精确一致 `48/48`，最佳 partial 为 `43/48`；paired gain=`0.10417`，100k bootstrap CI=`[0.02083,0.1875]`。 |
+| 100 | 2026-08-18 | mechanism | 预先冻结的 5 个 gray case 在 joint patch 下全部恢复 transient orange，证明异常由 L48 donor video 与 recipient downstream text 的状态不相容引起，而不是任一局部状态单独编码 gray。 |
+| 101 | 2026-08-18 | outer-loop | H1.17 五端点全过，确认 L48 handoff 的跨区域 coherence requirement。方向 DEEPEN：用独立且颜色关系平衡的数据检验该机制是否超越 yellow→orange 特例。 |

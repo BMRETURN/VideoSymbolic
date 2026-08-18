@@ -86,6 +86,9 @@
 - H1.16b 的预注册 all-confirmatory 判据仍为失败：L48 video exact agreement=`43/48=.8958`，比 90% 阈值低一个样本。不得把它四舍五入成通过，也不得称“完整边界确认”。
 - 五个 exact-transfer 失败不是随机：全部为 persistent=`yellow`、transient=`orange`，L48 video-only 和 text-only patch 都生成 out-of-palette `gray`；同组 full-sequence 与 L52 text-only patch 均恢复 `orange`。其他颜色对的 L48 video patch 正常转移 transient 答案。
 - 因而更准确的 32B 机制是窄 coherence transition：主导因果状态在 L48-L52 间从 video 转向 text，但 L48 的两侧状态仍相互依赖，部分移植可形成离分布答案；到 L52 文本状态才独立充分。这是 strict endpoint failure 暴露出的新机制，而不是需要隐藏的噪声。
+- H1.17 在冻结的同一 48 组上通过全部五项确认端点。L48 joint video+downstream patch 对 transient 的精确一致率为 `48/48`，相对逐组最佳 partial 的 `43/48` 提升 `0.10417`，100,000 次配对 bootstrap CI `[0.02083,0.1875]`。
+- 5 个预先冻结的 off-palette `gray` case 在 joint patch 下全部恢复 transient `orange`；prefix-only 对照保持 persistent `48/48`、无 off-palette，且 transient/persistent 的 pre-video residual 最大绝对差为 `0`。这确认收益来自恢复 video/text 状态相容性，而不是更宽 patch 的一般扰动。
+- 当前证据把 32B handoff 从“单一区域所有权切换”推进为“所有权切换伴随短暂的跨区域 coherence requirement”：L48 的视觉与文本状态需要联合匹配，L52 的文本状态才独立充分。gray 签名仍只出现在 yellow→orange，必须做独立颜色平衡复验后才能主张通用的 code-compatibility failure。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -129,4 +132,4 @@
 
 ## Optimization Trajectory
 
-H1.16b 新 seed 强复制 L48→L52 dominance switch，但 exact-transfer 端点以 `43/48` 严格失败，并发现 yellow/orange→gray 的系统性 partial-patch signature。下一步 DEEPEN 到 handoff coherence：预注册 joint-vs-partial token-region patch 和颜色关系对照，检验离分布输出是否由 video/text 状态不一致因果产生。
+H1.17 用 joint-vs-partial 干预确认 L48 的跨区域 coherence requirement：联合状态完整恢复 `48/48` transient 输出并消除 5/5 gray case。下一步 DEEPEN 到独立颜色平衡复验，区分普遍的状态相容性机制与 yellow→orange 特定表征几何。
