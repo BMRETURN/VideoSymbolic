@@ -39,7 +39,7 @@ hypotheses:
     priority: high
   - id: H1
     statement: "VideoLM 使用稀疏且阶段化的时间实体绑定电路，身份检索先于身份选择和属性提取。"
-    status: logit_level_selection_circuit_supported_behavioral_repair_pending
+    status: logit_circuit_supported_single_head_behavioral_sufficiency_not_confirmed
     priority: high
   - id: H2
     statement: "跨遮挡与交叉运动时，模型错误源于时间实体索引崩溃，而非末端语言解码失败。"
@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 15
+  total_runs: 16
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -186,11 +186,20 @@ experiments:
       semantic_specificity: "same-minus-opposite=0.174479; CI=[0.132812,0.216146]"
       outcome: "logit-level-selection-circuit-specificity-confirmed"
       interpretation: "L19H23 is head-specific, bidirectional, and transfers an abstract semantic selection state across unrelated videos; generation-level behavioral sufficiency remains untested."
+    - run_id: "research_h19_generation_rescue_20260818_102252"
+      hypothesis: H1.9
+      model: "Qwen2.5-VL-7B-Instruct"
+      alpha1_candidate: "11/24 -> 14/24; repairs=3; regressions=0; one-sided p=0.125"
+      alpha1_head_specificity: "candidate-minus-six-controls=0.0625; CI=[0,0.125]; failed"
+      alpha1_semantic_specificity: "matched-minus-opposite=0.125; CI=[0,0.25]; failed"
+      alpha4_exploratory: "11/24 -> 16/24; repairs=5; regressions=0; one-sided p=0.03125"
+      outcome: "confirmatory-generation-sufficiency-failed-amplified-rescue-discovered"
+      interpretation: "Direct single-head replacement gives a weak non-specific rescue shared by three control heads. Alpha=4 crosses generation thresholds without color collapse but requires independent-seed, same-strength controls."
 
 outer_loop:
-  cycle: 7
+  cycle: 8
   last_direction: deepen
-  last_reflection: "H1.8 passed every head, direction, and semantic-donor specificity control, supporting a logit-level L19H23 selection circuit. Next test generation-level persistent-to-transient rescue before claiming behavioral sufficiency."
+  last_reflection: "H1.9 failed all alpha=1 confirmatory endpoints and exposed generation-stage head redundancy. The pre-specified alpha=4 probe repaired 5/13 errors without regressions, but needs a new seed and alpha-matched head/donor controls."
 
 workspace:
   findings: "Summary/findings.md"

@@ -40,3 +40,8 @@
 | 34 | 2026-08-18 | confirmation | H1.8 五个端点全部通过：candidate-over-bottom=0.16840、candidate-over-random=0.13889、reverse=0.20833、same-label=0.20833、same-minus-opposite=0.17448；所有 paired-bootstrap CI 均高于零。 |
 | 35 | 2026-08-18 | audit | 同标签 donor 可跨无关视频迁移，而相反标签 donor 接近零；效应在正反 patch 与 left/right 源方向均成立。L19H23 因而满足 logit-level、head-specific、semantic-specific selection circuit 标准，但尚无 generation-level repair。 |
 | 36 | 2026-08-18 | outer-loop | 方向 DEEPEN：H1.9 将 persistent marker 的 L19H23 状态移植进 matched transient 视频，在自由生成中测 attribute binding 的严格 repair、regression 和头部特异性。 |
+| 37 | 2026-08-18 | protocol | 预注册 H1.9：24 个 H1.7 transient recipients，persistent donor 状态仅在 prefill 最后 token 替换一次；alpha=1 为确认分析，alpha=2/4 仅为剂量探索。 |
+| 38 | 2026-08-18 | inner-loop | H1.9 完成 24/24 groups、264 patched generations、零失败，所有 hook 恰好替换一次且答案解析率 100%。 |
+| 39 | 2026-08-18 | audit | 三个确认端点均失败：L19H23 alpha=1 为 3 repairs/0 regressions、p=0.125；head contrast CI=[0,0.125]；matched-minus-opposite CI=[0,0.25]。L19H0/H15/H19 也各产生相同 3 repairs，单头特异性不成立。 |
+| 40 | 2026-08-18 | discovery | 预声明的 alpha=4 探索为 5 repairs/0 regressions、11→16/24、one-sided p=0.03125，且双向改变 green/purple、无单色塌缩；alpha=2 无变化，因此不构成平滑剂量响应。 |
+| 41 | 2026-08-18 | outer-loop | 方向 DEEPEN：在独立 seed 上冻结 alpha=4，并加入同强度六控制头与 opposite donor；只有复制修复且胜过控制，才支持 generation-level sufficiency。 |

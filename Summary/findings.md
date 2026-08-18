@@ -43,6 +43,10 @@
 - L19H23 的匹配正向与反向迁移分别为 `0.22917` 和 `0.20833`，且两个原答案方向的 CI 都高于零，支持双向而非 right-bias 驱动的因果效应。
 - 跨无关视频但目标标签相同的 donor 仍产生 `0.20833` 的迁移，而相反标签 donor 仅为 `0.03385`；二者差值 `0.17448`（CI `[0.13281, 0.21615]`）。这支持 L19H23 携带内容可泛化、由语义目标决定的身份选择信号。
 - H1.7-H1.8 目前建立的是 held-out、逐样本、带头部和 donor 对照的 logit-level circuit evidence；尚未证明单头状态移植足以改变自由生成回答。
+- H1.9 的 generation-level confirmatory endpoints 全部失败。L19H23 直接替换（`alpha=1`）将 transient attribute 从 `11/24` 提至 `14/24`，产生 3 repairs、0 regressions，但 one-sided exact `p=0.125`；相对六个控制头的差值为 `0.0625`，CI `[0, 0.125]`。
+- H1.9 的 matched-minus-opposite donor 净准确率差为 `0.125`，CI `[0, 0.25]`，同样未通过确认；same-selection shuffled donor 也产生 3 repairs、0 regressions，只能保留为语义选择信号的弱提示。
+- 三个控制头 L19H0、L19H15、L19H19 在 `alpha=1` 下各复现同样的 3 repairs，说明属性自由生成中的可用选择状态可能跨头冗余，不能把生成修复归因于 L19H23 单头。
+- 预先声明的探索性 `alpha=4` 得到 5 repairs、0 regressions、`11/24→16/24`，one-sided exact `p=0.03125`；修复覆盖 green→purple 与 purple→green，未发生单色塌缩。由于 `alpha=2` 为零变化且 alpha=4 未配同强度控制头，这只是新的 held-out 复验假设。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -72,7 +76,7 @@
 - 遮挡失败发生在身份写入、跨帧更新、查询检索还是答案选择阶段？
 - Qwen3 的 Interleaved-MRoPE 和 text-timestamp alignment 是否改变索引形态？
 - Instruct 与 Thinking 的视觉绑定电路是否相同，只在语言解码阶段分叉？
-- L19H23 的 persistent-pointer 状态能否在生成级干预中修复 transient 视频的属性绑定错误，而不引入已正确样本回退？
+- `alpha=4` 的 persistent-pointer 状态能否在独立 seed 上复现生成修复，并胜过同强度底部/随机头和相反标签 donor？
 - 受控任务识别的头能否预测并修复真实 Web 视频中的对象一致性错误？
 - 2B 的失败是模型容量/训练不足，还是 2 fps 采样没有稳定捕获目标标记？7B 同协议结果将区分两者。
 - 7B 的阶段顺序能否在 easy/hard 条件、Qwen3-VL-32B 及其他架构上复现？
@@ -83,4 +87,4 @@
 
 ## Optimization Trajectory
 
-H1.8 的随机/底部头、语义错配 donor 和双向 patching 全部通过，L19H23 已达到 logit-level selection circuit 的证据标准。下一步 H1.9 做 persistent→transient 的生成级 activation transplant，以净准确率、严格修复/回退和头部对照检验该信号是否具有行为充分性。
+H1.9 未确认 `alpha=1` 单头行为充分性，并发现多个控制头在 attribute generation 上产生相同修复。探索性 `alpha=4` 有 5 次无回退修复；下一步用独立 seed、同强度头部和 donor 对照检验这是可复现的选择状态放大，还是当前样本的解码阈值现象。
