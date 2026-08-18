@@ -55,7 +55,7 @@ hypotheses:
     priority: medium
   - id: H5
     statement: "受控视频中识别的绑定电路可预测 TOC-Bench/NarrativeTrack 上的真实错误，并可训练时零成本修复一部分错误。"
-    status: pending
+    status: same_layer_transfer_rejected_earlier_text_handoff_and_real_coherence_discovered
     priority: high
 
 experiments:
@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 31
+  total_runs: 32
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -352,11 +352,25 @@ experiments:
       prefix_control: "persistent agreement=60/60; off-palette=0; residual max_abs_diff=0"
       outcome: "color-relation-general-l48-cross-region-coherence-confirmed"
       interpretation: "Joint video-plus-downstream state replacement resolves every partial incompatibility across diverse color relations. The handoff requires compatible visual and textual states; partial mismatch can either preserve the recipient answer or yield an off-manifold color."
+    - run_id: "research_h51_narrativetrack_handoff_20260818_154600"
+      hypothesis: H5.1
+      model: "Qwen3-VL-32B-Instruct"
+      data: "100 NarrativeTrack QA over 100 unique videos; 10 per binary/MC x five-dimension stratum"
+      completion: "100/100 groups; zero failures; parse=1.0; aligned layouts"
+      behavior: "original 52/100; reversed 51/100; 27 answer changes; instability CI=[0.18,0.36]"
+      reversal_sensitive_breadth: "27 groups across five dimensions and both formats"
+      l48_video_minus_text: "-0.740741; CI=[-0.888889,-0.555556]; opposite preregistered direction"
+      l52_text_minus_video: "0.962963; CI=[0.888889,1.0]; passed"
+      cross_layer_handoff: "0.222222; CI=[0.037037,0.407407]; below frozen 0.30 threshold"
+      reachability: "L48/L52 joint original agreement=27/27; prefix max_abs_diff=0"
+      exploratory_coherence: "L48 joint-minus-best-partial=0.148148; CI=[0.037037,0.296296]; four groups, four dimensions, both formats"
+      outcome: "confirmatory-same-layer-transfer-failed-earlier-natural-handoff-discovered"
+      interpretation: "Natural temporal-order state is already text-dominant by L48, so the controlled boundary is task-dependent rather than fixed. Joint reachability and exploratory partial incompatibilities motivate earlier-layer localization and independent real-video coherence confirmation."
 
 outer_loop:
-  cycle: 20
-  last_direction: broaden-real-video-external-validity
-  last_reflection: "H1.17b independently confirms the L48 coherence mechanism under exhaustive directed color-pair balance: joint transfer improves 46/60 to 60/60, CI excludes zero, and resolves 14 incompatibilities spanning five target colors and ten relations. Gray outputs also generalize beyond yellow/orange. The synthetic mechanism package is now strong enough; further color-case selection has diminishing value. Pivot to testing whether controlled-task circuit measures predict and repair real Web-video consistency errors."
+  cycle: 21
+  last_direction: deepen-real-handoff-boundary-and-coherence
+  last_reflection: "H5.1 passes all execution and reachability gates but strictly falsifies transfer of the controlled L48 video-dominant state: NarrativeTrack is already text-dominant at L48 and remains so at L52. Accuracy changes only one point despite 27% answer instability, exposing aggregate-score cancellation. Four cross-region incompatibilities resolved only by joint patch reproduce the coherence pattern exploratorily across four natural-video dimensions. Scan earlier layers on this discovery set, then confirm the shifted boundary and coherence on new unique videos/TOC-Bench."
 
 workspace:
   findings: "Summary/findings.md"

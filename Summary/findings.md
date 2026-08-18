@@ -93,6 +93,11 @@
 - 机制激发门槛也通过：14 个组的 video-only 与 text-only patch 都无法复现 transient，覆盖 5 种目标颜色和 10 个有向 target→distractor 关系。joint patch 将 exact transfer 从 `46/60` 提到 `60/60`，差值 `0.23333`、CI `[0.13333,0.35]`，并修复 14/14 incompatibilities。
 - off-manifold `gray` 在 5 组中出现，跨 `red→green`、`orange→green`、`green→orange` 三种关系；其余 incompatibility 多保留 persistent 答案。因此 cross-region state mismatch 有至少两种可观测表型：离分布解码与 donor answer transfer failure。
 - prefix-only 保持 persistent `60/60`、无 off-palette，且 donor/recipient prefix residual 最大差为 `0`。H1.17b 因而确认 Qwen3-32B L48 的颜色关系普适 coherence requirement，而不是 patch 宽度或无关 prefix 扰动效应。
+- H5.1 在 100 个唯一 NarrativeTrack 视频上实现 100/100 完成、零失败和 100% 解析；27 个原序/逆序答案不同，覆盖全部 5 个语义维度和 binary/MC，满足预注册的真实视频机制激发门槛。
+- 原序准确率 `52/100`、逆序按原标签 `51/100`，paired delta=`-0.01`、CI `[-0.10,0.08]`；但答案不稳定率为 `0.27`、CI `[0.18,0.36]`，包含 11 correct→wrong、10 wrong→correct 和 6 wrong→wrong。净准确率几乎不变是相反方向翻转互相抵消，不能说明模型对时间顺序稳定。
+- H5.1 严格拒绝受控层位置的直接迁移：reversal-sensitive 上 L48 video-only 仅 `3/27` 恢复原序答案，post-text 为 `23/27`，video-minus-text=`-0.7407`、CI `[-0.8889,-0.5556]`，与受控 L48 video dominance 方向相反。
+- L52 保留极强 text dominance：text/video=`26/27` vs `0/27`，差值 `0.9630`、CI `[0.8889,1]`。cross-layer change=`0.2222` 的 CI 高于零但低于冻结 `.30` 阈值；两层 joint 都 `27/27` 且 prefix diff=0，排除不可达或错位。自然任务的 handoff 在 L48 前已基本完成，绝对层边界具有 task/perturbation dependence。
+- 探索性 real-video coherence 在 L48 出现：4 个组的两个 partial 都保持逆序答案，joint 全部恢复原序，覆盖 4 dimensions 和两种格式；joint-minus-best-partial=`0.1481`、CI `[0.0370,0.2963]`。它生成独立复验假设，但不是 H5.1 预注册确认结论。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -136,4 +141,4 @@
 
 ## Optimization Trajectory
 
-H1.17b 在独立、穷举颜色关系平衡数据上确认 L48 coherence requirement，并把 gray 从单一颜色特例扩展到三种有向关系。合成机制证据已形成“行为 pointer gap→跨模型 video-to-text handoff→32B 窄边界→handoff coherence”的完整链条。下一步 BROADEN 到真实 Web 视频，检验受控电路指标能否预测并修复对象一致性错误。
+H5.1 将机制主张进一步校准为“video-to-text handoff 与 cross-region coherence 可能通用，但绝对层边界随任务改变”：真实 NarrativeTrack 在 L48 已文本主导，直接层迁移失败；joint coherence 则探索性复现。下一步在 H5.1 旧样本扫描更早层定位自然边界，并在新唯一视频或 TOC-Bench 上严格确认，同时把 answer instability 作为超越 aggregate accuracy 的关键外部指标。

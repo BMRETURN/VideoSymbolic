@@ -114,3 +114,10 @@
 | 108 | 2026-08-18 | literature/data | TOC-Bench 官方资源现已发布：2,323 QA、1,951 videos、10 dimensions；GitHub 与 Hugging Face 数据页均核验可用，旧“未发布”状态作废。 |
 | 109 | 2026-08-18 | engineering | TOC-Bench 全量下载在 9/1,951 videos 后中断：官方域名路由不可达，镜像发生读取超时；20 MB partial 保留以便续传，不将网络失败误记为数据缺失。 |
 | 110 | 2026-08-18 | outer-loop | H5.1 先使用已完整验证的 NarrativeTrack；冻结 100 个唯一视频和原序/逆序帧数组，检验 L48→L52 handoff 是否迁移到真实视频。TOC-Bench 镜像恢复后作为第二外部集。 |
+| 111 | 2026-08-18 | protocol | 预注册 H5.1：100 个唯一 NarrativeTrack 视频，binary/MC×5 dimensions 各 10；16 帧原序 donor→精确逆序 recipient，冻结 L48/L52 video/text/joint。 |
+| 112 | 2026-08-18 | execution | 100/100 groups、零失败、两臂解析 100%、layout 全对齐、hook 全为一次；27 个答案对逆序敏感，覆盖 5 dimensions 和两种格式，全部执行门槛通过。 |
+| 113 | 2026-08-18 | behavior | 原序 `52/100`、逆序按原标签 `51/100`，但 27% 答案翻转（11 correct→wrong、10 wrong→correct、6 wrong→wrong）；accuracy delta=-.01、CI=[-.10,.08] 掩盖 instability=.27、CI=[.18,.36]。 |
+| 114 | 2026-08-18 | falsification | L48 video/text 原序恢复率=`3/27` vs `23/27`，video-minus-text=`-.7407`、CI=[-.8889,-.5556]，方向与受控预测相反；same-layer transfer 严格失败。 |
+| 115 | 2026-08-18 | partial-confirmation | L52 text/video=`26/27` vs `0/27`，text dominance=`.9630`、CI=[.8889,1]；cross-layer=.2222、CI=[.0370,.4074] 但未达预注册 .30。joint 两层均 27/27，prefix diff=0。 |
+| 116 | 2026-08-18 | discovery | L48 有 4 组两个 partial 均保持逆序答案而 joint 恢复原序，跨 4 dimensions 和 binary/MC；joint-best-partial=.1481、CI=[.0370,.2963]，real-video coherence 候选。 |
+| 117 | 2026-08-18 | outer-loop | 固定层边界不迁移，真实视频在 L48 前已进入 text；coherence 可能比绝对边界更通用。方向 DEEPEN：旧 100 仅做早层 discovery，新唯一视频确认 shifted boundary 与 coherence。 |
