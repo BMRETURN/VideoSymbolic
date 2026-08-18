@@ -78,6 +78,9 @@
 - H1.15c 在完全 held-out 的后 24 组确认 32B 阶跃式 handoff：video=`16/16/0`、post-video text=`0/0/16`。early video dominance=`0.6667`（CI `[0.4583,0.8333]`），late text dominance=`0.6667`（同 CI），crossover=`1.3333`（CI `[0.9167,1.6667]`），全部预注册端点通过。
 - 更强的输出级证据是 exact reference transfer：L28/L44 的 video-only patch，以及 L63 的 post-text-only patch，分别对 held-out `24/24` 精确复现 transient reference 答案；互补区域保持 persistent 输出。这定位的是自然强度的充分 token region 切换，而非平均 logit 扰动。
 - 因而当前可跨模型主张为：temporal identity pointer 先驻留于视频 token residual，后转入文本 token residual 并形成答案。Qwen2.5-7B 的转移区较宽且经过 L19 mixed state；Qwen3-32B 在 L44 仍完全 video-exclusive、到 L63 已完全 text-exclusive。handoff 存在可泛化，但边界和宽度不是固定电路常数。
+- H1.16 在冻结的 discovery groups 上将 32B 边界收缩到 `(L48,L52]`。L44/L48/L52/L56/L60/L63 的 video harm 为 `.75/.75/0/0/0/0`，text harm 为 `0/.083/.75/.75/.75/.75`；两条曲线分别单调不增和不减。
+- L48→L52 的 video-minus-text dominance change=`1.4167`，CI `[1.0417,1.75]`。L48 video patch 对 22/24 精确复制 transient，L52 text patch 达 24/24 且该 exact profile 持续到 L63，支持窄层间 phase switch 候选。
+- `(L48,L52]` 是在 H1.16 discovery 输出上选择的，不能用既有后 24 组事后确认。论文级 boundary claim 需要新 seed 先复现 32B 行为门槛，再冻结只测 L48/L52。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -120,4 +123,4 @@
 
 ## Optimization Trajectory
 
-H1.15c 已跨模型确认 video-to-text residual handoff：7B 为渐进 transition，32B 为 early/middle plateau 后的 terminal switch，且区域 patch 对 held-out 输出实现精确 transfer。下一步 DEEPEN 到 32B L44-L63 边界定位；发现阶段可复用前 24 组，但任何具体 boundary claim 必须用新 seed 确认。
+H1.16 已把 32B handoff 候选边界定位到 `(L48,L52]`，dominance change 的 discovery CI 明确高于零。下一步生成全新 48-group seed，先复现 32B pointer-use gate，再对冻结的 L48/L52 做独立 residual confirmation；现有 held-out 数据不参与边界确认。

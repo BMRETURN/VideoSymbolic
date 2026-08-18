@@ -39,7 +39,7 @@ hypotheses:
     priority: high
   - id: H1
     statement: "VideoLM 使用稀疏且阶段化的时间实体绑定电路，身份检索先于身份选择和属性提取。"
-    status: residual_video_to_text_handoff_crossmodel_confirmed_topology_varies
+    status: qwen3_32b_handoff_boundary_l48_l52_discovered_newseed_pending
     priority: high
   - id: H2
     statement: "跨遮挡与交叉运动时，模型错误源于时间实体索引崩溃，而非末端语言解码失败。"
@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 27
+  total_runs: 28
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -301,11 +301,23 @@ experiments:
       ordered_harm: "video 16->16->0; post-text 0->0->16 across L28/L44/L63"
       outcome: "heldout-qwen3-32b-abrupt-residual-handoff-confirmed"
       interpretation: "The video-to-text residual handoff generalizes across Qwen2.5-7B and Qwen3-32B, while its topology changes from gradual to abrupt. Region-only patches exactly transfer the paired reference output."
+    - run_id: "research_h116_qwen3_32b_boundary_scan_20260818_115711"
+      hypothesis: H1.16
+      model: "Qwen3-VL-32B-Instruct"
+      split: "binding_0000 through binding_0023 discovery only"
+      scanned_layers: "L48,L52,L56,L60 with fixed L44,L63 anchors"
+      video_harm: "0.75,0.75,0,0,0,0 across L44,L48,L52,L56,L60,L63"
+      post_text_harm: "0,0.08333,0.75,0.75,0.75,0.75"
+      candidate_boundary: "(L48,L52]"
+      boundary_dominance_change: "1.416667; CI=[1.041667,1.75]"
+      monotonicity: "video nonincreasing=true; text nondecreasing=true"
+      outcome: "narrow-qwen3-32b-handoff-boundary-discovered"
+      interpretation: "The confirmed 32B handoff is concentrated within four layers. L48 is a small hybrid instability; L52-L63 is an exact text-exclusive plateau. Boundary selection requires a fresh-seed confirmation."
 
 outer_loop:
-  cycle: 16
+  cycle: 17
   last_direction: deepen-transition-boundary
-  last_reflection: "H1.15c confirms a cross-model residual video-to-text handoff with exact output transfer. Qwen2.5-7B transitions gradually, but Qwen3-32B is video-exclusive through L44 and text-exclusive by L63. Next localize the frozen 32B transition interval on a discovery split, then confirm its boundary on a fresh seed rather than reusing held-out groups for selection."
+  last_reflection: "H1.16 discovers a monotonic narrow Qwen3-32B transition in (L48,L52], with dominance changing by 1.4167 and CI above zero. Because L48/L52 were selected on the discovery groups, generate a fresh 48-group seed, re-establish the 32B behavior gate, and confirm only this frozen boundary pair."
 
 workspace:
   findings: "Summary/findings.md"

@@ -90,3 +90,7 @@
 | 84 | 2026-08-18 | confirmation | early video dominance=`0.6667`、late text dominance=`0.6667`、crossover=`1.3333`，三者 CI 下界分别为 `0.4583/0.4583/0.9167`，四端点全通过。 |
 | 85 | 2026-08-18 | audit | L28/L44 video-only 与 L63 post-text-only patch 各自对 held-out 24/24 精确复现 transient 答案；不是均值扰动或答案塌缩。 |
 | 86 | 2026-08-18 | outer-loop | 跨模型 handoff 正式确认；通用部分是 video→text residual transfer，非通用部分是拓扑：7B 渐进，32B 阶跃。下一步在新确认 seed 前先定位 L44-L63 边界。 |
+| 87 | 2026-08-18 | protocol | 预注册 H1.16：仅在前 24 discovery groups 等距扫描 L48/L52/L56/L60，并与固定 L44/L63 anchors 合并；所选边界必须新 seed 确认。 |
+| 88 | 2026-08-18 | inner-loop | H1.16 完成 24/24、288 patches、零失败；L44/L48/L52/L56/L60/L63 的 video harm=`.75/.75/0/0/0/0`，text harm=`0/.083/.75/.75/.75/.75`。 |
+| 89 | 2026-08-18 | discovery | candidate boundary=`(L48,L52]`；dominance change=`1.4167`、CI=`[1.0417,1.75]`，video/text harm 分别单调不增/不减。 |
+| 90 | 2026-08-18 | mechanism | L48 是唯一弱 hybrid 层；L52 起 video patch 完全无效、text patch 24/24 精确复制 transient，并保持到 L63。方向：新 seed 确认冻结的 L48/L52。 |
