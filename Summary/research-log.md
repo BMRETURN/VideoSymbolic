@@ -45,3 +45,9 @@
 | 39 | 2026-08-18 | audit | 三个确认端点均失败：L19H23 alpha=1 为 3 repairs/0 regressions、p=0.125；head contrast CI=[0,0.125]；matched-minus-opposite CI=[0,0.25]。L19H0/H15/H19 也各产生相同 3 repairs，单头特异性不成立。 |
 | 40 | 2026-08-18 | discovery | 预声明的 alpha=4 探索为 5 repairs/0 regressions、11→16/24、one-sided p=0.03125，且双向改变 green/purple、无单色塌缩；alpha=2 无变化，因此不构成平滑剂量响应。 |
 | 41 | 2026-08-18 | outer-loop | 方向 DEEPEN：在独立 seed 上冻结 alpha=4，并加入同强度六控制头与 opposite donor；只有复制修复且胜过控制，才支持 generation-level sufficiency。 |
+| 42 | 2026-08-18 | protocol | 预注册 H1.10：独立 seed 20260904、48 groups、冻结 alpha=4；候选、六控制头和 same/opposite donor 均使用同强度。 |
+| 43 | 2026-08-18 | inner-loop | 新 seed 行为 attribute 25→45/48，persistent-only=20、transient-only=0、p=1.91e-6；spatial 两臂均 24/48 且全 right。 |
+| 44 | 2026-08-18 | confirmation | H1.10 三个数值端点通过：L19H23 alpha=4 为 12 repairs/0 regressions、p=0.000244；candidate-over-control-mean=0.12847, CI=[0.04861,0.21875]；matched-over-opposite=0.39583, CI=[0.27083,0.54167]。 |
+| 45 | 2026-08-18 | audit | strongest-control guardrail 失败：L19H15 为 15 repairs/0 regressions，超过 H23；candidate-minus-H15=-0.0625, CI=[-0.14583,0]。确认的是 L19 多头生成修复，不是 H23 单头唯一性。 |
+| 46 | 2026-08-18 | mechanism | same-selection shuffled donor 仅 2 repairs，而 matched 为 12；opposite donor 有 8 regressions。selection prompt 的抽象迁移与 attribute generation 的 content-matched sufficiency 出现粒度分离。 |
+| 47 | 2026-08-18 | outer-loop | 方向 DEEPEN：使用 H1.7 seed 中尚未运行的 H15 alpha=4 做交叉确认，并比较 H15/H23 与 donor 特异性，检验同层功能分化。 |

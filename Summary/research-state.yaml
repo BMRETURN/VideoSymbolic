@@ -39,7 +39,7 @@ hypotheses:
     priority: high
   - id: H1
     statement: "VideoLM 使用稀疏且阶段化的时间实体绑定电路，身份检索先于身份选择和属性提取。"
-    status: logit_circuit_supported_single_head_behavioral_sufficiency_not_confirmed
+    status: l19_generation_rescue_confirmed_single_head_uniqueness_rejected
     priority: high
   - id: H2
     statement: "跨遮挡与交叉运动时，模型错误源于时间实体索引崩溃，而非末端语言解码失败。"
@@ -64,7 +64,7 @@ experiments:
     - "top-head effect minus matched random-head effect"
     - "cross-seed head-set stability (Jaccard and rank correlation)"
     - "behavioral accuracy by shortcut-resistant condition"
-  total_runs: 16
+  total_runs: 19
   trajectory:
     - run_id: "research_h0_behavioral_smoke_20260817_234407"
       hypothesis: H0
@@ -195,11 +195,34 @@ experiments:
       alpha4_exploratory: "11/24 -> 16/24; repairs=5; regressions=0; one-sided p=0.03125"
       outcome: "confirmatory-generation-sufficiency-failed-amplified-rescue-discovered"
       interpretation: "Direct single-head replacement gives a weak non-specific rescue shared by three control heads. Alpha=4 crosses generation thresholds without color collapse but requires independent-seed, same-strength controls."
+    - run_id: "research_h110_heldout_transient_20260818_102845"
+      hypothesis: H1.10a
+      model: "Qwen2.5-VL-7B-Instruct"
+      attribute_accuracy: "25/48"
+      spatial_accuracy: "24/48; all predictions right"
+      outcome: "independent-transient-arm-complete"
+    - run_id: "research_h110_heldout_persistent_20260818_102845"
+      hypothesis: H1.10b
+      model: "Qwen2.5-VL-7B-Instruct"
+      attribute_accuracy: "45/48"
+      paired_attribute: "persistent_only=20; transient_only=0; two-sided p=1.907e-6"
+      spatial_accuracy: "24/48; all predictions right"
+      outcome: "independent-pointer-effect-confirmed"
+    - run_id: "research_h110_amplified_rescue_20260818_103026"
+      hypothesis: H1.10
+      model: "Qwen2.5-VL-7B-Instruct"
+      candidate_alpha4: "25/48 -> 37/48; repairs=12; regressions=0; one-sided p=0.000244"
+      mean_head_specificity: "candidate-minus-six-control-mean=0.128472; CI=[0.048611,0.218750]; preregistered endpoint passed"
+      semantic_specificity: "matched-minus-opposite=0.395833; CI=[0.270833,0.541667]"
+      strongest_control: "L19H15; 15 repairs; 0 regressions; candidate-minus-H15=-0.0625; CI=[-0.145833,0]"
+      same_selection_transfer: "2 repairs; 0 regressions"
+      outcome: "generation-rescue-and-donor-specificity-confirmed-single-head-uniqueness-rejected"
+      interpretation: "Amplified persistent states causally repair attribute generation without regressions, but the strongest head is H15 rather than H23. Behavioral access is distributed within L19 and requires content-matched donors."
 
 outer_loop:
-  cycle: 8
+  cycle: 9
   last_direction: deepen
-  last_reflection: "H1.9 failed all alpha=1 confirmatory endpoints and exposed generation-stage head redundancy. The pre-specified alpha=4 probe repaired 5/13 errors without regressions, but needs a new seed and alpha-matched head/donor controls."
+  last_reflection: "H1.10 independently confirms alpha=4 generation rescue and strong donor semantics, closing 60% of the transient-to-persistent gap. L19H15 outperforms H23, so the mechanism is a distributed L19 pathway rather than a unique head; cross-confirm H15 next."
 
 workspace:
   findings: "Summary/findings.md"

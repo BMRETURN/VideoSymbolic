@@ -47,6 +47,11 @@
 - H1.9 的 matched-minus-opposite donor 净准确率差为 `0.125`，CI `[0, 0.25]`，同样未通过确认；same-selection shuffled donor 也产生 3 repairs、0 regressions，只能保留为语义选择信号的弱提示。
 - 三个控制头 L19H0、L19H15、L19H19 在 `alpha=1` 下各复现同样的 3 repairs，说明属性自由生成中的可用选择状态可能跨头冗余，不能把生成修复归因于 L19H23 单头。
 - 预先声明的探索性 `alpha=4` 得到 5 repairs、0 regressions、`11/24→16/24`，one-sided exact `p=0.03125`；修复覆盖 green→purple 与 purple→green，未发生单色塌缩。由于 `alpha=2` 为零变化且 alpha=4 未配同强度控制头，这只是新的 held-out 复验假设。
+- H1.10 在独立 seed、48 组上第三次确认 persistent-pointer 行为差距：attribute `25/48→45/48`，persistent-only=20、transient-only=0、two-sided exact `p=1.91e-6`；spatial 仍为 `24/48→24/48` 且两臂全部输出 `right`。
+- 冻结的 L19H23 `alpha=4` 生成干预通过复制端点：`25/48→37/48`，修复 12/23 个 baseline 错误、0 regressions、one-sided exact `p=0.000244`，恢复了 persistent ceiling gap 的 60%。
+- L19H23 相对六个同强度控制头的平均优势为 `0.12847`（CI `[0.04861, 0.21875]`）；matched 相对 opposite-selection donor 的优势为 `0.39583`（CI `[0.27083, 0.54167]`）。opposite donor 导致 8 regressions、仅 1 repair，表明激活方向携带可破坏行为的语义内容，而非只增加通用激活幅度。
+- matched donor 有 12 repairs，而 same-selection shuffled donor 仅 2 repairs；属性生成修复需要与当前视频内容/实体匹配的状态，不能由抽象 left/right 选择标签完全替代。这与 H1.8 selection-logit 上的 content-general transfer 形成 query-dependent code granularity 候选。
+- 预注册的 control-mean 端点通过，但 strongest-control guardrail 失败：固定随机头 L19H15 产生 15 repairs、0 regressions，强于 L19H23；candidate-minus-H15=`-0.0625`，CI `[-0.14583, 0]`。因此证据支持 L19 层多头生成修复，不支持 L19H23 是唯一或最强 behavioral head。
 - 工程先验：旧 100-group 输出中 Qwen2.5-VL controlled accuracy 为 0.7914、flip 为 0.68；Qwen3-VL controlled accuracy 为 0.8171、flip 为 0.54。仅用于估计实验可行性。
 - 数据审计：`attribute_tracking` 的答案可由提示词直接读取，相关旧结果被标记为 contaminated。
 
@@ -76,7 +81,7 @@
 - 遮挡失败发生在身份写入、跨帧更新、查询检索还是答案选择阶段？
 - Qwen3 的 Interleaved-MRoPE 和 text-timestamp alignment 是否改变索引形态？
 - Instruct 与 Thinking 的视觉绑定电路是否相同，只在语言解码阶段分叉？
-- `alpha=4` 的 persistent-pointer 状态能否在独立 seed 上复现生成修复，并胜过同强度底部/随机头和相反标签 donor？
+- L19H15 的强生成修复能否在 H1.7 seed 的未查看 `alpha=4` 条件上交叉确认，并保持 matched-over-opposite donor 特异性？
 - 受控任务识别的头能否预测并修复真实 Web 视频中的对象一致性错误？
 - 2B 的失败是模型容量/训练不足，还是 2 fps 采样没有稳定捕获目标标记？7B 同协议结果将区分两者。
 - 7B 的阶段顺序能否在 easy/hard 条件、Qwen3-VL-32B 及其他架构上复现？
@@ -87,4 +92,4 @@
 
 ## Optimization Trajectory
 
-H1.9 未确认 `alpha=1` 单头行为充分性，并发现多个控制头在 attribute generation 上产生相同修复。探索性 `alpha=4` 有 5 次无回退修复；下一步用独立 seed、同强度头部和 donor 对照检验这是可复现的选择状态放大，还是当前样本的解码阈值现象。
+H1.10 在独立 seed 上确认 persistent-state 放大可无回退修复 12/23 个属性错误，并对 opposite donor 高度敏感；但 L19H15 比 L19H23 修复更多，否定单头唯一性。下一步在 H1.7 seed 上交叉确认 H15 的未查看 alpha=4 行为与 donor 特异性，建立 selection-logit H23 与 attribute-generation H15 的功能分化是否可复现。
