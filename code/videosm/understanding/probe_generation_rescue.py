@@ -172,6 +172,36 @@ def condition_specs_h110(assignments: dict[str, dict[str, str]], group_id: str) 
     return specs
 
 
+def condition_specs_h111(assignments: dict[str, dict[str, str]], group_id: str) -> list[dict[str, Any]]:
+    head = (19, 15)
+    return [
+        {
+            "condition": "h15_matched_a4",
+            "head": head,
+            "donor_group_id": group_id,
+            "alpha": 4.0,
+        },
+        {
+            "condition": "h15_shuffled_same_a4",
+            "head": head,
+            "donor_group_id": assignments[group_id]["same"],
+            "alpha": 4.0,
+        },
+        {
+            "condition": "h15_shuffled_opposite_a4",
+            "head": head,
+            "donor_group_id": assignments[group_id]["opposite"],
+            "alpha": 4.0,
+        },
+        {
+            "condition": "h15_matched_a1",
+            "head": head,
+            "donor_group_id": group_id,
+            "alpha": 1.0,
+        },
+    ]
+
+
 def condition_specs(
     assignments: dict[str, dict[str, str]], group_id: str, profile: str = "h19"
 ) -> list[dict[str, Any]]:
@@ -179,6 +209,8 @@ def condition_specs(
         return condition_specs_h19(assignments, group_id)
     if profile == "h110":
         return condition_specs_h110(assignments, group_id)
+    if profile == "h111":
+        return condition_specs_h111(assignments, group_id)
     raise ValueError(f"Unknown condition profile: {profile}")
 
 
@@ -347,7 +379,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-groups", type=int, default=24)
     parser.add_argument("--fps", type=float, default=4.0)
     parser.add_argument("--max-new-tokens", type=int, default=8)
-    parser.add_argument("--condition-profile", choices=["h19", "h110"], default="h19")
+    parser.add_argument("--condition-profile", choices=["h19", "h110", "h111"], default="h19")
     parser.add_argument("--output-dir", type=Path, required=True)
     return parser.parse_args()
 
