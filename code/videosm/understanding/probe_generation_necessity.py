@@ -33,6 +33,17 @@ CONDITIONS = {
     "control_L19H8": [(19, 8)],
 }
 
+SCANNED8 = [0, 4, 8, 12, 15, 19, 23, 27]
+RANDOM8 = [6, 9, 10, 11, 16, 20, 29, 30]
+CONDITIONS_H113 = {
+    "l19_pair": [(19, 15), (19, 23)],
+    "l19_scanned8": [(19, head) for head in SCANNED8],
+    "l19_random8": [(19, head) for head in RANDOM8],
+    "l19_full32": [(19, head) for head in range(32)],
+    "l18_full32": [(18, head) for head in range(32)],
+    "l20_full32": [(20, head) for head in range(32)],
+}
+
 
 def generate_with_reverse_patch(
     runner: VideoModelRunner,
@@ -88,16 +99,20 @@ def run_necessity(
     output_dir: Path,
     fps: float,
     max_new_tokens: int,
+    condition_profile: str = "h112",
 ) -> dict[str, Any]:
     checkpoint_dir = output_dir / "group_checkpoints"
     checkpoint_dir.mkdir(parents=True, exist_ok=True)
     failures = []
-    transient_cache: dict[str, np.ndarray] = {}
+    conditions = CONDITIONS if condition_profile == "h112" else CONDITIONS_H113
+    required_layers = sorted({layer for heads in conditions.values() for layer, _head in heads})
+    transient_cache: dict[str, dict[int, np.ndarray]] = {}
 
     for transient, _persistent in pairs:
         group_id = str(transient["group_id"])
         inputs = runner.make_inputs(str(transient["clean_video"]), str(transient["prompt_feature"]), fps=fps)
-        transient_cache[group_id] = runner.capture_layer_attn_input(inputs, token_index=-1)[19]
+        captured = runner.capture_layer_attn_input(inputs, token_index=-1)
+        transient_cache[group_id] = {layer: captured[layer] for layer in required_layers}
 
     for transient, persistent in pairs:
         group_id = str(persistent["group_id"])
@@ -108,18 +123,20 @@ def run_necessity(
             inputs = runner.make_inputs(
                 str(persistent["clean_video"]), str(persistent["prompt_feature"]), fps=fps
             )
-            persistent_vec = runner.capture_layer_attn_input(inputs, token_index=-1)[19]
+            captured = runner.capture_layer_attn_input(inputs, token_index=-1)
+            persistent_cache = {layer: captured[layer] for layer in required_layers}
             baseline_text = generate_unpatched(runner, inputs, max_new_tokens)
             baseline_parsed = parse_answer_by_space(baseline_text, COLORS)
             expected = str(persistent["a1_feature"]).lower()
             rows = []
-            for condition, heads in CONDITIONS.items():
+            for condition, heads in conditions.items():
+                layer = heads[0][0]
                 patched_text, hook_patches = generate_with_reverse_patch(
                     runner,
                     inputs,
                     heads,
-                    persistent_vec,
-                    transient_cache[group_id],
+                    persistent_cache[layer],
+                    transient_cache[group_id][layer],
                     max_new_tokens,
                 )
                 patched_parsed = parse_answer_by_space(patched_text, COLORS)
@@ -151,7 +168,8 @@ def run_necessity(
         "answer_space": COLORS,
         "direction": "persistent_recipient_transient_donor",
         "alpha": 1.0,
-        "conditions": {key: [f"L{layer}H{head}" for layer, head in value] for key, value in CONDITIONS.items()},
+        "condition_profile": condition_profile,
+        "conditions": {key: [f"L{layer}H{head}" for layer, head in value] for key, value in conditions.items()},
         "rows": rows,
         "failures": failures,
     }
@@ -168,6 +186,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-groups", type=int, default=48)
     parser.add_argument("--fps", type=float, default=4.0)
     parser.add_argument("--max-new-tokens", type=int, default=8)
+    parser.add_argument("--condition-profile", choices=["h112", "h113"], default="h112")
     parser.add_argument("--output-dir", type=Path, required=True)
     return parser.parse_args()
 
@@ -184,7 +203,14 @@ def main() -> None:
     runner = VideoModelRunner(args.model_key, args.checkpoints_root)
     try:
         runner.load()
-        result = run_necessity(runner, pairs, args.output_dir, args.fps, args.max_new_tokens)
+        result = run_necessity(
+            runner,
+            pairs,
+            args.output_dir,
+            args.fps,
+            args.max_new_tokens,
+            args.condition_profile,
+        )
         print(
             json.dumps(
                 {key: result[key] for key in ["num_groups", "num_completed_groups", "failures"]},
