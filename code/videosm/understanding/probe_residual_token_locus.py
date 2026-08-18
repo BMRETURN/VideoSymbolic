@@ -41,8 +41,8 @@ def condition_specs(
     layers: list[int] | None = None,
     include_middle_controls: bool = True,
 ) -> list[dict[str, Any]]:
-    if len(video_positions) != 512:
-        raise ValueError(f"Expected 512 video positions, found {len(video_positions)}")
+    if len(video_positions) < 4 or np.any(np.diff(video_positions) <= 0):
+        raise ValueError("Video positions must be a non-empty ascending token span")
     layers = LAYERS if layers is None else layers
     post_video = np.arange(int(video_positions[-1]) + 1, sequence_length, dtype=np.int64)
     full = np.arange(sequence_length, dtype=np.int64)
@@ -57,17 +57,18 @@ def condition_specs(
         )
     if include_middle_controls:
         middle = layers[1]
+        first_quarter = len(video_positions) // 4
         specs.extend(
             [
                 {
                     "condition": f"l{middle}_video_early_quarter",
                     "layer": middle,
-                    "positions": video_positions[:128],
+                    "positions": video_positions[:first_quarter],
                 },
                 {
                     "condition": f"l{middle}_video_late_three_quarters",
                     "layer": middle,
-                    "positions": video_positions[128:],
+                    "positions": video_positions[first_quarter:],
                 },
                 {
                     "condition": f"l{middle}_final_token",

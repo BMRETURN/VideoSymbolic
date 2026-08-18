@@ -26,10 +26,11 @@ class H114TokenLocusTests(unittest.TestCase):
         self.assertEqual(len(specs["l19_final_token"]["positions"]), 1)
 
     def test_dynamic_core_conditions(self) -> None:
-        video = np.arange(2, 514, dtype=np.int64)
+        video = np.arange(2, 394, dtype=np.int64)
         specs = condition_specs(video, 578, layers=[28, 44, 63], include_middle_controls=False)
         self.assertEqual(len(specs), 9)
         self.assertEqual({row["layer"] for row in specs}, {28, 44, 63})
+        self.assertEqual(len(specs[0]["positions"]), 392)
         self.assertEqual(parse_layers("28,44,63"), [28, 44, 63])
 
     def test_synthetic_screen_selects_video_locus(self) -> None:
