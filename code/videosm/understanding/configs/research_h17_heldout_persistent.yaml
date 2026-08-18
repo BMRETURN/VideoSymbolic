@@ -1,0 +1,45 @@
+runtime:
+  experiment_name: "research_h17_heldout_persistent"
+  output_dir: "/home/lthpc/student/xwb/VideoSymbolic/code/videosm/understanding/outputs"
+  cuda_visible_devices: "3"
+  resume: true
+research:
+  title: "H1.7b - Held-out persistent CMA confirmation"
+  hypothesis: "A persistent pointer enables the discovery-selected middle-layer identity-selection gate."
+  prediction: "This arm has stronger L19H23 and L19 selection CMA than the paired transient arm."
+  classification: "confirmatory"
+  protocol: "Evaluate 24 held-out paired groups and retain per-example CMA on the fixed H1.6 grid."
+  interpretation_note: "Analyze only after both arms complete using the pre-registered H1.7 endpoints."
+reporting:
+  summary_dir: "/home/lthpc/student/xwb/VideoSymbolic/Summary"
+pipeline: {run_controlled_eval: true, run_rsa: false, run_cma: true, run_intervention: false, run_real_eval: false, run_pca: false, build_report: false}
+model:
+  checkpoints_root: "/home/lthpc/student/xwb/Checkpoints"
+  models: ["qwen2_5_vl"]
+  dtype: "bfloat16"
+video: {fps: 4.0}
+data:
+  controlled:
+    generator: "temporal_binding_v2"
+    seed: 20260901
+    width: 224
+    height: 224
+    fps: 4
+    num_frames: 16
+    num_groups: 24
+    marker_mode: "persistent"
+    prompt_style: "neutral"
+    color_reveal_frame: 10
+    occlusion_mode: "none"
+    camera_modes: ["static"]
+    colors: ["red", "blue", "green", "purple", "orange", "yellow"]
+    motion_templates: ["linear_h"]
+    motion_template_weights: [1]
+evaluation: {max_new_tokens: 64, max_controlled_samples: -1}
+cma:
+  max_samples: 24
+  max_layers: 8
+  max_heads: 8
+  head_stride: 1
+  top_k: 64
+  checkpoint_every_groups: 1
