@@ -31,12 +31,19 @@ def condition_specs(
     video_positions: np.ndarray,
     sequence_length: int,
     mechanism_layers: list[int] = MECHANISM_LAYERS,
+    reachability_layer: int = 3,
 ) -> list[dict[str, Any]]:
     if len(video_positions) < 1 or np.any(np.diff(video_positions) <= 0):
         raise ValueError("Video positions must be non-empty and ascending")
     post_video = np.arange(int(video_positions[-1]) + 1, sequence_length, dtype=np.int64)
     joint = np.arange(int(video_positions[0]), sequence_length, dtype=np.int64)
-    specs = [{"condition": "l3_video_and_downstream", "layer": 3, "positions": joint}]
+    specs = [
+        {
+            "condition": f"l{reachability_layer}_video_and_downstream",
+            "layer": reachability_layer,
+            "positions": joint,
+        }
+    ]
     for layer in mechanism_layers:
         specs.extend(
             [
@@ -91,6 +98,8 @@ def run_probe(
     mechanism_layers: list[int] = MECHANISM_LAYERS,
     profile: str = "h56_qwen3_8b_independent_handoff",
     model_name: str = "qwen3_vl_8b_instruct",
+    reachability_layer: int = 3,
+    allowed_qa_ids: set[str] | None = None,
 ) -> dict[str, Any]:
     if len(selection_rows) != N or len({row["relative_video_path"] for row in selection_rows}) != N:
         raise ValueError("H5.6 requires the fixed 100 unique H5.1 videos")
@@ -107,6 +116,8 @@ def run_probe(
 
     for selection in selection_rows:
         qa_id = str(selection["qa_id"])
+        if allowed_qa_ids is not None and qa_id not in allowed_qa_ids:
+            continue
         checkpoint = checkpoint_dir / f"{qa_id}.json"
         if checkpoint.exists():
             continue
@@ -182,7 +193,9 @@ def run_probe(
                 input_ids = original_inputs["input_ids"][0].detach().cpu().numpy()
                 video_positions = np.flatnonzero(input_ids == VIDEO_TOKEN_ID).astype(np.int64)
                 original_cache = capture_residual_inputs(runner, original_inputs, layers)
-                for spec in condition_specs(video_positions, len(input_ids), mechanism_layers):
+                for spec in condition_specs(
+                    video_positions, len(input_ids), mechanism_layers, reachability_layer
+                ):
                     patched_text, hook_patches = generate_with_residual_patch(
                         runner,
                         reversed_inputs,
