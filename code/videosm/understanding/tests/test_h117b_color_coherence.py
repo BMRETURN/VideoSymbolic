@@ -9,7 +9,15 @@ MODULE_DIR = HERE.parent
 if str(MODULE_DIR) not in sys.path:
     sys.path.insert(0, str(MODULE_DIR))
 
-from analyze_h117b_color_coherence import CONDITIONS, JOINT, PREFIX, TEXT, VIDEO, analyze
+from analyze_h117b_color_coherence import (
+    CONDITIONS,
+    JOINT,
+    PREFIX,
+    TEXT,
+    VIDEO,
+    analyze,
+    display_answer,
+)
 
 
 COLORS = ["red", "blue", "green", "purple", "orange", "yellow"]
@@ -72,6 +80,12 @@ def _probe(num_incompatible: int) -> dict[str, object]:
 
 
 class H117bColorCoherenceTest(unittest.TestCase):
+    def test_display_answer_preserves_off_palette_text(self) -> None:
+        self.assertEqual(
+            display_answer({"parsed": "", "text": "gray"}, "parsed", "text"),
+            "gray (off-palette)",
+        )
+
     def test_positive_replication_passes_all_endpoints(self) -> None:
         result = analyze(_predictions(False), _predictions(True), _probe(6), 19, 10_000)
         self.assertTrue(result["behavior"]["gates"]["all_behavior_gates"])

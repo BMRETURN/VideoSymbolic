@@ -24,6 +24,14 @@ JOINT = "l48_video_and_downstream"
 CONDITIONS = {VIDEO, TEXT, PREFIX, JOINT}
 
 
+def display_answer(row: dict[str, Any], parsed_key: str, text_key: str) -> str:
+    parsed = str(row.get(parsed_key, "")).strip()
+    if parsed:
+        return parsed
+    raw = str(row.get(text_key, "")).strip()
+    return f"{raw} (off-palette)" if raw else "(unparsed)"
+
+
 def analyze(
     transient_predictions: list[dict[str, Any]],
     persistent_predictions: list[dict[str, Any]],
@@ -134,11 +142,13 @@ def analyze(
                 "target_color": video["target_color"],
                 "distractor_color": video["distractor_color"],
                 "color_relation": video["color_relation"],
-                "persistent_answer": video["baseline_parsed"],
-                "transient_answer": video["transient_reference_parsed"],
-                "video_patch_answer": video["patched_parsed"],
-                "text_patch_answer": text["patched_parsed"],
-                "joint_patch_answer": joint["patched_parsed"],
+                "persistent_answer": display_answer(video, "baseline_parsed", "baseline_text"),
+                "transient_answer": display_answer(
+                    video, "transient_reference_parsed", "transient_reference_text"
+                ),
+                "video_patch_answer": display_answer(video, "patched_parsed", "patched_text"),
+                "text_patch_answer": display_answer(text, "patched_parsed", "patched_text"),
+                "joint_patch_answer": display_answer(joint, "patched_parsed", "patched_text"),
                 "resolved": bool(joint["matches_transient_reference"]),
             }
         )
