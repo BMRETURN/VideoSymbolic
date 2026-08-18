@@ -175,3 +175,4 @@
 | 169 | 2026-08-18 | confirmation | handoff 四端点全过：L12 video dominance=`.6190`、CI `[.4286,.8095]`；L18 text dominance=`.9048`、CI `[.7619,1]`；switch=`1.5238`、CI `[1.2857,1.7619]`；四层 joint 均 21/21。 |
 | 170 | 2026-08-18 | confirmation | L15 coherence 三端点全过：6 个 neither-partial-but-joint 组覆盖 4 dimensions 与两种格式，gain=`.2857`、CI `[.0952,.4762]`；secondary hybrid D=`-.0952` 通过。 |
 | 171 | 2026-08-18 | synthesis/outer-loop | 跨代端点全过：Qwen2.5 相对 Qwen3-8B 的 video/coherence/text 深度偏移 `.0675/.0913/.1151`。确认 mechanism-form invariance 与 topology non-invariance；转入论文图表与第二外部数据/非 Qwen 架构优先级。 |
+| 172 | 2026-08-18 | figure | 生成论文主结果三联图 `Summary/figures/fig_handoff_topology.{pdf,png}`：确认阶段相对深度、handoff dominance CI、coherence gain CI 与 incompatible n；保存可复现脚本和 caption，完成视觉与字体嵌入检查。 |

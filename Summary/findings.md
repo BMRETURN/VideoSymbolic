@@ -176,3 +176,5 @@
 ## Optimization Trajectory
 
 H5.10 已确认跨代机制形式稳定与拓扑位置不稳定。当前主论文轴具备三种 Qwen3 规模、Qwen2.5 跨代模型、两个互不重叠 NarrativeTrack 视频集和严格因果干预：所有模型均呈 video ownership→joint coherence→text ownership，但 Qwen3 在 2B/8B 形成相对深度平台并在 32B 阶跃后移，Qwen2.5-7B 又相对 Qwen3-8B 后移。下一步制作主结果图、整理 paper claims，并优先获取 TOC-Bench 或非 Qwen 架构确认。
+
+主结果图已生成于 `Summary/figures/fig_handoff_topology.pdf`，集中呈现四模型确认链、dominance 置信区间和 coherence gain；后续新增模型或数据集时应复用同一脚本与视觉编码，避免改变阈值或阶段定义。
