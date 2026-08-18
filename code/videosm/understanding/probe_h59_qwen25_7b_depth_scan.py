@@ -23,6 +23,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--checkpoints-root", type=Path, required=True)
     parser.add_argument("--model-key", default="qwen2_5_vl")
     parser.add_argument("--max-new-tokens", type=int, default=16)
+    parser.add_argument("--num-shards", type=int, default=1)
+    parser.add_argument("--shard-index", type=int, default=0)
     parser.add_argument("--output-dir", type=Path, required=True)
     return parser.parse_args()
 
@@ -31,6 +33,13 @@ def main() -> None:
     args = parse_args()
     selection = json.loads(args.selection_input.read_text(encoding="utf-8"))["rows"]
     reference = json.loads(args.h53_reference_input.read_text(encoding="utf-8"))
+    if args.num_shards < 1 or not 0 <= args.shard_index < args.num_shards:
+        raise ValueError("Invalid shard configuration")
+    allowed_qa_ids = {
+        str(row["qa_id"])
+        for index, row in enumerate(selection)
+        if index % args.num_shards == args.shard_index
+    }
     runner = VideoModelRunner(args.model_key, args.checkpoints_root)
     try:
         runner.load()
@@ -46,6 +55,7 @@ def main() -> None:
             layers=LAYERS,
             profile="h59_qwen25_7b_depth_scan",
             model_name="qwen2_5_vl",
+            allowed_qa_ids=allowed_qa_ids,
         )
         print(
             json.dumps(

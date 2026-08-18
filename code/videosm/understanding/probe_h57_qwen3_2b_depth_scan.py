@@ -66,6 +66,7 @@ def run_probe(
     layers: list[int] = LAYERS,
     profile: str = "h57_qwen3_2b_depth_scan",
     model_name: str = "qwen3_vl_2b_instruct",
+    allowed_qa_ids: set[str] | None = None,
 ) -> dict[str, Any]:
     if len(selection_rows) != N or len({row["relative_video_path"] for row in selection_rows}) != N:
         raise ValueError("H5.7 requires the fixed 100 unique H5.3 videos")
@@ -80,6 +81,8 @@ def run_probe(
 
     for selection in selection_rows:
         qa_id = str(selection["qa_id"])
+        if allowed_qa_ids is not None and qa_id not in allowed_qa_ids:
+            continue
         checkpoint = checkpoint_dir / f"{qa_id}.json"
         if checkpoint.exists():
             continue
