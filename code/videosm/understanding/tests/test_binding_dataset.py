@@ -3,6 +3,7 @@ from __future__ import annotations
 import sys
 import tempfile
 import unittest
+import random
 from pathlib import Path
 
 import av
@@ -13,7 +14,11 @@ MODULE_DIR = HERE.parent
 if str(MODULE_DIR) not in sys.path:
     sys.path.insert(0, str(MODULE_DIR))
 
-from data_binding_controlled import _prompts, generate_temporal_binding_dataset
+from data_binding_controlled import (
+    _ordered_color_schedule,
+    _prompts,
+    generate_temporal_binding_dataset,
+)
 from eval_tasks import parse_answer_by_space
 from probe_cma_video import _index_subset, _load_ckpt, _save_ckpt
 from video_runner import _fetch_videos_pyav
@@ -25,6 +30,17 @@ def _decode(path: Path) -> np.ndarray:
 
 
 class TemporalBindingDatasetTest(unittest.TestCase):
+    def test_ordered_color_schedule_balances_every_direction(self) -> None:
+        colors = ["red", "blue", "green"]
+        schedule = _ordered_color_schedule(colors, 12, random.Random(7))
+        counts = {pair: schedule.count(pair) for pair in set(schedule)}
+        self.assertEqual(len(counts), 6)
+        self.assertEqual(set(counts.values()), {2})
+        self.assertTrue(all(target != other for target, other in schedule))
+
+        with self.assertRaisesRegex(ValueError, "multiple of 6"):
+            _ordered_color_schedule(colors, 10, random.Random(7))
+
     def test_thinking_parser_requires_final_answer(self) -> None:
         choices = ["left", "right"]
         self.assertEqual(parse_answer_by_space("maybe left", choices, True), "")

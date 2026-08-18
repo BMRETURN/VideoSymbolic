@@ -56,6 +56,21 @@ def _balanced_binary(n: int, left: Any, right: Any, rng: random.Random) -> list[
     return values
 
 
+def _ordered_color_schedule(
+    colors: list[str], num_groups: int, rng: random.Random
+) -> list[tuple[str, str]]:
+    """Balance every directed target/distractor color relation exactly."""
+    ordered_pairs = [(target, other) for target in colors for other in colors if other != target]
+    if num_groups % len(ordered_pairs):
+        raise ValueError(
+            "ordered_pair_balanced requires num_groups to be a multiple of "
+            f"{len(ordered_pairs)}, got {num_groups}"
+        )
+    schedule = ordered_pairs * (num_groups // len(ordered_pairs))
+    rng.shuffle(schedule)
+    return schedule
+
+
 def _draw_entity(
     draw: ImageDraw.ImageDraw,
     center: tuple[float, float],
@@ -160,8 +175,13 @@ def generate_temporal_binding_dataset(output_dir: Path, config: dict[str, Any]) 
     color_reveal_frame = int(config.get("color_reveal_frame", num_frames // 2))
     camera_modes = list(config.get("camera_modes", ["static", "pan", "jitter"]))
     colors = list(config.get("colors", ["red", "blue", "green", "purple", "orange", "yellow"]))
+    color_pair_mode = str(config.get("color_pair_mode", "adjacent")).strip().lower()
     if len(colors) < 2:
         raise ValueError("temporal_binding_v2 requires at least two colors")
+    if len(set(colors)) != len(colors):
+        raise ValueError("temporal_binding_v2 colors must be unique")
+    if color_pair_mode not in {"adjacent", "ordered_pair_balanced"}:
+        raise ValueError("color_pair_mode must be adjacent or ordered_pair_balanced")
     if not camera_modes:
         raise ValueError("temporal_binding_v2 requires at least one camera mode")
     if not 1 <= color_reveal_frame < num_frames:
@@ -189,6 +209,11 @@ def generate_temporal_binding_dataset(output_dir: Path, config: dict[str, Any]) 
     if prompt_style not in {"condition_specific", "neutral"}:
         raise ValueError("prompt_style must be one of: condition_specific, neutral")
     prompts = _prompts(marker_persists=marker_persists, prompt_style=prompt_style)
+    ordered_color_schedule = (
+        _ordered_color_schedule(colors, num_groups, rng)
+        if color_pair_mode == "ordered_pair_balanced"
+        else None
+    )
 
     ensure_dir(output_dir)
     videos_dir = output_dir / "controlled_videos"
@@ -221,12 +246,18 @@ def generate_temporal_binding_dataset(output_dir: Path, config: dict[str, Any]) 
         )
         jitter_offsets = [(rng.randint(-4, 4), rng.randint(-4, 4)) for _ in range(num_frames)]
 
-        color_a = colors[(2 * group_idx) % len(colors)]
-        color_b = colors[(2 * group_idx + 1) % len(colors)]
-        if color_a == color_b:
-            color_b = colors[(2 * group_idx + 2) % len(colors)]
-        target_color = color_a if target_id == 0 else color_b
-        other_color = color_b if target_id == 0 else color_a
+        if ordered_color_schedule is None:
+            color_a = colors[(2 * group_idx) % len(colors)]
+            color_b = colors[(2 * group_idx + 1) % len(colors)]
+            if color_a == color_b:
+                color_b = colors[(2 * group_idx + 2) % len(colors)]
+            target_color = color_a if target_id == 0 else color_b
+            other_color = color_b if target_id == 0 else color_a
+        else:
+            target_color, other_color = ordered_color_schedule[group_idx]
+            color_a, color_b = (
+                (target_color, other_color) if target_id == 0 else (other_color, target_color)
+            )
 
         variants = {
             "clean": (target_id, color_a, color_b),
@@ -340,6 +371,7 @@ def generate_temporal_binding_dataset(output_dir: Path, config: dict[str, Any]) 
             "lossless_counterfactual_encoding": True,
             "target_marker_disappears_before_color_reveal": not marker_persists,
             "target_marker_persists": marker_persists,
+            "color_pair_mode": color_pair_mode,
         },
     }
     (output_dir / "controlled_generation_summary.json").write_text(

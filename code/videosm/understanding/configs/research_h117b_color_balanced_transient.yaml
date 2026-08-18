@@ -1,0 +1,39 @@
+runtime:
+  experiment_name: "research_h117b_color_balanced_transient"
+  output_dir: "/home/lthpc/student/xwb/VideoSymbolic/code/videosm/understanding/outputs"
+  cuda_visible_devices: "4,5,6,7"
+  resume: true
+research:
+  title: "H1.17b - Color-balanced transient coherence baseline"
+  hypothesis: "L48 cross-region coherence failures generalize across directed color relations."
+  prediction: "The independent 32B paired behavior gate passes before residual intervention."
+  classification: "confirmatory"
+  protocol: "Seed 20260918 and all 30 directed color relations were frozen before inference."
+reporting:
+  summary_dir: "/home/lthpc/student/xwb/VideoSymbolic/Summary"
+pipeline: {run_controlled_eval: true, run_rsa: false, run_cma: false, run_intervention: false, run_real_eval: false, run_pca: false, run_pca_relative_absolute: false, build_report: false}
+model:
+  checkpoints_root: "/home/lthpc/student/xwb/Checkpoints"
+  models: ["qwen3_vl_32b_instruct"]
+  dtype: "bfloat16"
+video: {fps: 4.0}
+data:
+  controlled:
+    generator: "temporal_binding_v2"
+    seed: 20260918
+    width: 224
+    height: 224
+    fps: 4
+    num_frames: 16
+    num_groups: 60
+    marker_mode: "transient"
+    marker_frames: 4
+    prompt_style: "neutral"
+    color_reveal_frame: 10
+    occlusion_mode: "none"
+    camera_modes: ["static"]
+    colors: ["red", "blue", "green", "purple", "orange", "yellow"]
+    color_pair_mode: "ordered_pair_balanced"
+    motion_templates: ["linear_h"]
+    motion_template_weights: [1]
+evaluation: {max_new_tokens: 64, max_controlled_samples: -1}
