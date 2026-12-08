@@ -28,7 +28,11 @@ Thumbs.db
 *.swp
 *.swo
 
-# Large local model/data directories, if created inside the repo later
+# Large local model/data directories
 checkpoints/
+Checkpoints/
 models/
 data/
+
+# Raw generated research run outputs (aggregate results are tracked in Summary/experiments/)
+code/videosm/understanding/outputs/research_*/

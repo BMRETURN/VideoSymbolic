@@ -1,0 +1,38 @@
+# Core Python dependencies for VideoSymbolic (exported from verified `vsm` conda env)
+# Recommended Python: 3.10.x (tested on 3.10.20)
+#
+# Install PyTorch (CUDA 12.4) first:
+#   pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
+# Then install the remaining dependencies:
+#   pip install -r requirements.txt
+
+transformers==5.3.0
+accelerate==1.13.0
+tokenizers==0.22.2
+safetensors==0.8.0
+huggingface_hub==1.27.0
+hf-xet==1.6.0
+
+# Video & image processing (PyAV backend is required for long-video decoding)
+av==17.0.0
+pillow==12.0.0
+ImageIO==2.37.4
+
+# Scientific computing & visualization
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.7.2
+matplotlib==3.10.8
+seaborn==0.13.2
+
+# Config & utilities
+PyYAML==6.0.3
+tqdm==4.67.3
+psutil==7.2.2
+rich==15.0.0
+regex==2026.7.19
+packaging==26.2
+filelock==3.32.3
+fsspec==2026.7.0
+httpx==0.28.1
